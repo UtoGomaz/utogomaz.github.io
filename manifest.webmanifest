@@ -1,0 +1,62 @@
+{
+  "name": "Utogomaz — outils et jeux faits maison",
+  "short_name": "Utogomaz",
+  "description": "Outils pratiques et jeux de stratégie, utilisables hors connexion.",
+  "lang": "fr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000091",
+  "categories": [
+    "games",
+    "utilities",
+    "travel"
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Simulateur km-effort",
+      "url": "outils/km-effort/"
+    },
+    {
+      "name": "Schuss",
+      "url": "jeux/schuss/"
+    },
+    {
+      "name": "Front 1916",
+      "url": "jeux/front-1916/"
+    },
+    {
+      "name": "Conquête",
+      "url": "jeux/conquete/"
+    },
+    {
+      "name": "La Bataille de l’Élysée",
+      "url": "jeux/bataille-elysee/"
+    },
+    {
+      "name": "Hall B",
+      "url": "jeux/hall-b/"
+    }
+  ]
+}

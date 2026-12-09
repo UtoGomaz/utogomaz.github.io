@@ -1,0 +1,1877 @@
+<!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="description" content="La durée d’une rando calculée en kilomètres-effort (méthode Topopyrénées), pauses et heure d’arrivée comprises, étalonnée sur de vraies sorties.">
+<meta name="theme-color" content="#000091">
+<link rel="canonical" href="https://utogomaz.github.io/outils/km-effort/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Utogomaz">
+<meta property="og:title" content="Simulateur km-effort">
+<meta property="og:description" content="La durée d’une rando calculée en kilomètres-effort (méthode Topopyrénées), pauses et heure d’arrivée comprises, étalonnée sur de vraies sorties.">
+<meta property="og:url" content="https://utogomaz.github.io/outils/km-effort/">
+<meta property="og:image" content="https://utogomaz.github.io/assets/img/km-effort.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+</head><body>
+<title>Simulateur km-effort</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+/* Mise en page : carnet de topo. À gauche l’itinéraire et le rythme, à droite le panneau directionnel et le détail du calcul ; en pleine largeur, l’étalonnage sur tes sorties puis la méthode. */
+:root {
+  --bg: #F5F7FB;
+  --surface: #FFFFFF;
+  --panel: #DEEBF7;
+  --ink: #0F1B2D;
+  --ink-soft: #46566F;
+  --ink-faint: #5F6E86;
+  --line: #D3DCE8;
+  --line-strong: #A7B6CB;
+  --accent: #002060;
+  --ui: #1D53AD;
+  --plate: #002060;
+  --on-plate: #FFFFFF;
+  --on-plate-soft: #BCCDEA;
+  --plate-rule: rgba(255, 255, 255, 0.22);
+  --contour: #B27A45;
+  --seg-dist: #002060;
+  --seg-up: #B5652F;
+  --seg-down: #6CA5D8;
+  --good: #2C7A4E;
+  --warn: #A55F14;
+  --shadow: rgba(0, 32, 96, 0.16);
+
+  --font-display: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-label: 0.8125rem;
+  --radius: 10px;
+
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A1222;
+    --surface: #0F1A2E;
+    --panel: #152849;
+    --ink: #E6EDF7;
+    --ink-soft: #A6B5CD;
+    --ink-faint: #8191AA;
+    --line: #223451;
+    --line-strong: #3A5374;
+    --accent: #B6CFF2;
+    --ui: #8DB8F2;
+    --plate: #1D4C9E;
+    --on-plate: #FFFFFF;
+    --on-plate-soft: #C6D7F3;
+    --contour: #C99360;
+    --seg-dist: #CADBF3;
+    --seg-up: #E39A5E;
+    --seg-down: #4C95D8;
+    --good: #74D19D;
+    --warn: #EDB45B;
+    --shadow: rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0A1222;
+  --surface: #0F1A2E;
+  --panel: #152849;
+  --ink: #E6EDF7;
+  --ink-soft: #A6B5CD;
+  --ink-faint: #8191AA;
+  --line: #223451;
+  --line-strong: #3A5374;
+  --accent: #B6CFF2;
+  --ui: #8DB8F2;
+  --plate: #1D4C9E;
+  --on-plate: #FFFFFF;
+  --on-plate-soft: #C6D7F3;
+  --contour: #C99360;
+  --seg-dist: #CADBF3;
+  --seg-up: #E39A5E;
+  --seg-down: #4C95D8;
+  --good: #74D19D;
+  --warn: #EDB45B;
+  --shadow: rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+a { color: var(--ui); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--ui); outline-offset: 2px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.wrap {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Bandeau ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.topo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 40%, #000 75%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 40%, #000 75%);
+}
+.hero-inner { position: relative; padding-block: 36px 30px; }
+.eyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 3.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  text-wrap: balance;
+}
+.lede { margin: 14px 0 0; max-width: 48ch; font-size: 1.0625rem; color: var(--ink-soft); }
+.equiv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+.tok {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px 3px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.eq { color: var(--ink-faint); font-weight: 500; }
+.sw { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.sw-dist { background: var(--seg-dist); }
+.sw-up { background: var(--seg-up); }
+.sw-down { background: var(--seg-down); }
+
+/* ---------- Calculateur ---------- */
+main { padding-block: 32px 64px; }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-content: start; min-width: 0; }
+.col > * { min-width: 0; }
+@media (min-width: 880px) {
+  .calc { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; }
+}
+.sec-title {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.fields { display: grid; gap: 22px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.field-label { display: grid; gap: 1px; min-width: 0; font-weight: 600; }
+.sym { margin-left: 4px; font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 500; color: var(--ink-soft); }
+.hint { font-size: 0.8125rem; font-weight: 400; line-height: 1.35; color: var(--ink-faint); }
+.num { display: inline-flex; flex: none; align-items: baseline; gap: 6px; }
+.num input {
+  width: 5.2em;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.num input[type="time"] { width: auto; min-width: 6.2em; text-align: left; }
+.num input:disabled { opacity: 0.55; }
+.num input[aria-invalid="true"] { border-color: var(--warn); color: var(--warn); }
+.unit { width: 3.9em; font-size: 0.9375rem; color: var(--ink-soft); white-space: nowrap; }
+input[type="range"] {
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  background: transparent;
+  accent-color: var(--ui);
+  cursor: pointer;
+}
+input[type="range"]:disabled { opacity: 0.4; cursor: default; }
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.check input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ui); }
+.check-lead { margin-top: 0; font-size: 1rem; font-weight: 600; color: var(--ink); }
+.fat-body { display: grid; gap: 6px; margin-top: 10px; }
+
+.chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.chip {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 6px 4px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip b { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.chip span { font-size: 0.75rem; color: var(--ink-soft); }
+.chip:hover { border-color: var(--ui); }
+.chip[aria-pressed="true"] { background: var(--plate); border-color: var(--plate); color: var(--on-plate); }
+.chip[aria-pressed="true"] span { color: var(--on-plate-soft); }
+
+.adv { padding-top: 14px; border-top: 1px solid var(--line); }
+.adv summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.adv summary::-webkit-details-marker { display: none; }
+.adv summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 2px 0 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+.adv[open] summary::before { transform: rotate(45deg); }
+.badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.adv-body { display: grid; gap: 20px; padding-top: 18px; }
+.link-btn {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ui);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* ---------- Paramètres de référence (panneau caché) ---------- */
+h1 {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.profile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 26px; padding: 16px 18px 18px; border-radius: var(--radius); background: var(--panel); }
+.profile > * { min-width: 0; }
+.profile-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.profile-head h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.profile .badge { background: var(--plate); color: var(--on-plate); }
+.profile-src { font-size: 0.8125rem; color: var(--ink-faint); }
+.profile-v { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+.profile-v b { font-family: var(--font-display); font-weight: 700; font-size: 2.25rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.profile-v span { color: var(--ink-soft); }
+.profile-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.profile-list b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.profile-actions .btn { padding: 8px 14px; }
+.profile-more summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.profile-more summary::-webkit-details-marker { display: none; }
+.profile-more summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+.profile-more[open] summary::before { transform: rotate(45deg); }
+.table-wrap { margin-top: 12px; overflow-x: auto; }
+.prof-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prof-table th {
+  padding: 0 6px 6px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--ink-faint);
+}
+.prof-table td { padding: 6px; border-bottom: 1px solid var(--line-strong); text-align: right; }
+.prof-table th:first-child, .prof-table td:first-child { padding-left: 0; text-align: left; }
+.profile-notes { display: grid; gap: 6px; margin: 12px 0 10px; padding-left: 1.1em; font-size: 0.875rem; color: var(--ink-soft); }
+.profile-foot { font-size: 0.8125rem; color: var(--ink-faint); }
+
+/* ---------- Panneau directionnel ---------- */
+.plate {
+  position: relative;
+  margin-right: 52px;
+  padding: 20px 20px 22px 24px;
+  border-radius: 6px 0 0 6px;
+  background: var(--plate);
+  color: var(--on-plate);
+}
+.plate::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -52px;
+  width: 53px;
+  background: var(--plate);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.plate p { margin: 0; }
+.plate-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-plate-soft);
+}
+.plate .plate-time {
+  margin: 4px 0 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 14vw, 5.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.plate-detail { font-size: 0.9375rem; color: var(--on-plate-soft); }
+.plate .plate-trip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--plate-rule);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+}
+.plate-trip b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.plate-trip .arr { color: var(--on-plate-soft); }
+
+/* ---------- Effort ---------- */
+.effort { padding: 18px 20px 16px; border-radius: var(--radius); background: var(--panel); }
+.effort .sec-title { border-bottom-color: var(--line-strong); }
+.effort-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0 0 12px; }
+.effort-total b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.effort-total span { font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; color: var(--ink-soft); }
+.bar { display: flex; gap: 2px; height: 14px; overflow: hidden; border-radius: 4px; background: var(--line); }
+.seg { flex: 1 1 0; min-width: 0; transition: flex-grow 0.25s ease; }
+.seg-dist { background: var(--seg-dist); }
+.seg-up { background: var(--seg-up); }
+.seg-down { background: var(--seg-down); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+.legend li { display: inline-flex; align-items: center; gap: 7px; }
+.legend b { font-variant-numeric: tabular-nums; }
+.pct { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.formula { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-strong); overflow-x: auto; }
+.formula code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+.formula code b { font-weight: 500; color: var(--ink); }
+
+/* ---------- Rythmes ---------- */
+.rh-head, .rh {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.9em 4.6em 4.6em;
+  gap: 8px;
+  align-items: baseline;
+}
+.rh-head {
+  padding: 0 10px 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.rh-head span { white-space: nowrap; }
+.rh-head span:not(:first-child) { text-align: right; }
+.rh-list { display: grid; border-top: 1px solid var(--line); }
+.rh {
+  width: 100%;
+  padding: 11px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.rh:hover { background: var(--surface); }
+.rh[aria-pressed="true"] { background: var(--panel); }
+.rh-name { min-width: 0; font-weight: 600; }
+.rh-name small { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--ink-faint); }
+.rh .n { text-align: right; font-variant-numeric: tabular-nums; }
+.rh .tot { font-weight: 700; }
+.note { margin: 10px 0 0; font-size: 0.8125rem; color: var(--ink-faint); }
+
+/* ---------- Randos de référence ---------- */
+.big {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4.6vw, 2.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  color: var(--accent);
+  text-wrap: balance;
+}
+.calib { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); }
+.calib-intro { margin: 8px 0 0; max-width: 62ch; color: var(--ink-soft); }
+.empty {
+  display: grid;
+  gap: 4px;
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+}
+.empty strong { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--ink); }
+.refs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.refs:empty { display: none; }
+.ref {
+  container-type: inline-size;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.ref-top { display: flex; align-items: center; gap: 8px; }
+.ref-name {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+.ref-name::placeholder { font-weight: 500; color: var(--ink-faint); }
+.ref-name:focus-visible { outline: none; border-bottom-color: var(--ui); box-shadow: 0 1px 0 var(--ui); }
+.icon-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-faint);
+  cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--line); color: var(--warn); }
+.ref-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@container (min-width: 460px) {
+  .ref-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.mini { display: grid; gap: 4px; min-width: 0; font-size: 0.8125rem; color: var(--ink-soft); }
+.mini-in {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.mini-in:focus-within { outline: 2px solid var(--ui); outline-offset: 1px; }
+.mini-in input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.mini-in input::placeholder { font-weight: 400; color: var(--ink-faint); }
+.mini-in input[aria-invalid="true"] { color: var(--warn); }
+.mini-in i { font-style: normal; font-size: 0.8125rem; color: var(--ink-faint); }
+.ref-out { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font-size: 0.875rem; color: var(--ink-soft); }
+.ref-out b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.diff { font-weight: 600; font-variant-numeric: tabular-nums; }
+.diff.ok { color: var(--good); }
+.diff.off { color: var(--warn); }
+.muted { color: var(--ink-faint); }
+
+.calib-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--plate);
+  border-radius: 8px;
+  background: var(--plate);
+  color: var(--on-plate);
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn svg { flex: none; }
+.btn:hover { filter: brightness(1.12); }
+.btn-ghost { border-color: var(--line-strong); background: transparent; color: var(--accent); }
+.btn:disabled { opacity: 0.5; cursor: default; filter: none; }
+.store-note { font-size: 0.8125rem; color: var(--ink-faint); }
+.copy-fallback {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.fit { margin-top: 22px; padding: 18px 20px; border-radius: var(--radius); background: var(--panel); }
+.fit p { margin: 0; }
+.fit-now { margin-bottom: 16px !important; }
+.fit-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px 32px; }
+.fit-opt { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.fit-opt h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.fit-val {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.fit-val small { font-size: 1rem; font-weight: 600; color: var(--ink-soft); }
+.fit-sub { font-size: 0.875rem; color: var(--ink-soft); }
+.fit-opt .btn { justify-self: start; margin-top: 8px; padding: 7px 14px; }
+.fit-opt.is-off .fit-sub { color: var(--ink-faint); }
+.fit-note { margin-top: 16px !important; font-size: 0.8125rem; color: var(--ink-faint); }
+
+/* ---------- Méthode ---------- */
+.method { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); }
+.method > p { margin: 0; max-width: 68ch; }
+.formula-block { padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.formula-block code { display: block; padding-left: 1.5em; text-indent: -1.5em; font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.8; color: var(--ink); }
+.source { font-size: 0.875rem; color: var(--ink-soft); }
+
+/* ---------- Bandeau mobile et message ---------- */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  width: 100%;
+  padding-top: 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  border: 0;
+  background: var(--plate);
+  color: var(--on-plate);
+  text-align: left;
+  box-shadow: 0 -6px 18px var(--shadow);
+  cursor: pointer;
+}
+.dock b { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.dock span { font-size: 0.9375rem; color: var(--on-plate-soft); }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(92vw, 460px);
+  padding: 10px 14px 10px 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 8px 24px var(--shadow);
+  font-size: 0.9375rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.toast-btn {
+  flex: none;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+@media (min-width: 880px) {
+  .dock { display: none !important; }
+}
+@media (max-width: 879.98px) {
+  main { padding-bottom: 104px; }
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+<!-- /head -->
+<header class="hero">
+  <canvas class="topo" id="topo" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Temps de parcours en montagne</p>
+    <h1>Simulateur km-effort</h1>
+    <p class="lede">La distance et le dénivelé sont ramenés en kilomètres-effort, puis divisés par ta vitesse. Les pauses s’ajoutent au résultat.</p>
+    <p class="equiv">
+      <span class="tok"><span class="sw sw-dist" aria-hidden="true"></span>1 km à plat</span>
+      <span class="eq">=</span>
+      <span class="tok"><span class="sw sw-up" aria-hidden="true"></span><span id="eq-up">125</span>&nbsp;m de montée</span>
+      <span class="eq">=</span>
+      <span class="tok"><span class="sw sw-down" aria-hidden="true"></span><span id="eq-down">400</span>&nbsp;m de descente</span>
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="calc">
+    <div class="col">
+      <section aria-labelledby="h-route">
+        <h2 class="sec-title" id="h-route">Itinéraire</h2>
+        <div class="fields">
+          <div class="field">
+            <div class="field-top">
+              <div class="field-label"><label for="dist">Distance</label></div>
+              <span class="num"><input id="dist" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="14"><span class="unit">km</span></span>
+            </div>
+            <input id="dist-r" type="range" min="0" max="60" step="0.5" value="14" aria-label="Distance, curseur">
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <div class="field-label"><label for="dplus">Montée <span class="sym">D+</span></label></div>
+              <span class="num"><input id="dplus" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="950"><span class="unit">m</span></span>
+            </div>
+            <input id="dplus-r" type="range" min="0" max="4000" step="10" value="950" aria-label="Dénivelé positif, curseur">
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <div class="field-label">
+                <label for="dminus">Descente <span class="sym">D−</span></label>
+                <span class="hint" id="dminus-hint">identique au D+</span>
+              </div>
+              <span class="num"><input id="dminus" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="950"><span class="unit">m</span></span>
+            </div>
+            <input id="dminus-r" type="range" min="0" max="4000" step="10" value="950" aria-label="Dénivelé négatif, curseur">
+            <label class="check"><input id="loop" type="checkbox" checked> Boucle ou aller-retour : D− = D+</label>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <div class="field-label"><label for="start">Heure de départ</label></div>
+              <span class="num"><input id="start" type="time" value="08:00"><span class="unit" aria-hidden="true"></span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-pace">
+        <h2 class="sec-title" id="h-pace">Rythme et pauses</h2>
+        <div class="profile" id="profile" hidden>
+          <div class="profile-head">
+            <h3>Mes paramètres de référence <span class="badge" id="profile-on" hidden>actifs</span></h3>
+            <span class="profile-src">6 sorties GPX, oct. 2025 – sept. 2026</span>
+          </div>
+          <p class="profile-v"><b id="pf-v">5,1</b><span>km-effort par heure en mouvement</span></p>
+          <ul class="profile-list">
+            <li>1 km-effort = <b id="pf-k">250 m de D+ = 400 m de D−</b></li>
+            <li>Pauses : <b id="pf-p">4 min par heure de marche + 20 min de pause longue</b></li>
+            <li>Fatigue : <b>aucune baisse d’allure mesurée, case décochée</b></li>
+          </ul>
+          <div class="profile-actions">
+            <button type="button" class="btn" id="pf-apply">Appliquer mes paramètres</button>
+            <button type="button" class="btn btn-ghost" id="pf-std">Revenir à Topopyrénées</button>
+            <button type="button" class="btn btn-ghost" id="pf-refs">Ajouter mes 6 sorties aux références</button>
+          </div>
+          <details class="profile-more" id="pf-more">
+            <summary>Détail des sorties et méthode</summary>
+            <div class="table-wrap">
+              <table class="prof-table">
+                <thead><tr><th scope="col">Sortie</th><th scope="col">km</th><th scope="col">D+</th><th scope="col">D−</th><th scope="col">Réel</th><th scope="col">Arrêts</th><th scope="col">Modèle</th><th scope="col">Écart</th></tr></thead>
+                <tbody id="pf-rows"></tbody>
+              </table>
+            </div>
+            <ul class="profile-notes">
+              <li>Distance mesurée au GPS, dénivelé au baromètre de la montre en ignorant les variations de moins de 5 m.</li>
+              <li>Les arrêts de moins de 30 s comptent comme de la marche. Une pause longue dure au moins 10 min.</li>
+              <li>Le coefficient de montée vient d’environ 750 tronçons de 200 m : tu montes plus efficacement que la règle des 125 m. En descente, tes données restent proches de 400 m.</li>
+              <li>Ton allure ne baisse pas au fil des heures, jusqu’à 9 h de marche. Elle dépend surtout de l’altitude : à pente égale, environ 24 % plus lente par 1 000 m de plus.</li>
+              <li>Le 30 août (Pyrénées) sort du lot avec 3 h 24 d’arrêts et une allure plus lente : le modèle le sous-estime d’environ 3 h 50.</li>
+            </ul>
+          </details>
+          <p class="profile-foot">Panneau visible seulement sur cet appareil. Touche trois fois le titre pour l’afficher ou le masquer. <button type="button" class="link-btn" id="pf-hide">Masquer maintenant</button></p>
+        </div>
+        <div class="fields">
+          <div class="field">
+            <div class="field-top">
+              <div class="field-label">
+                <label for="v">Vitesse à l’effort</label>
+                <span class="hint">en km-effort par heure, pas en km/h</span>
+              </div>
+              <span class="num"><input id="v" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5"><span class="unit">km-e/h</span></span>
+            </div>
+            <input id="v-r" type="range" min="2" max="10" step="0.1" value="5" aria-label="Vitesse à l’effort, curseur">
+            <div class="chips" role="group" aria-label="Vitesses repères">
+              <button type="button" class="chip" data-v="4" aria-pressed="false"><b>4</b><span>Marcheur</span></button>
+              <button type="button" class="chip" data-v="5" aria-pressed="true"><b>5</b><span>Randonneur</span></button>
+              <button type="button" class="chip" data-v="6" aria-pressed="false"><b>6</b><span>Montagnard</span></button>
+              <button type="button" class="chip" data-v="7" aria-pressed="false"><b>7</b><span>Sportif</span></button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="check check-lead"><input id="fatOn" type="checkbox"> Tenir compte de la fatigue</label>
+            <div class="fat-body" id="fat-body" hidden>
+              <div class="field-top">
+                <div class="field-label">
+                  <label for="fat">Ralentissement</label>
+                  <span class="hint">allure plus lente de ce pourcentage à chaque heure de marche</span>
+                </div>
+                <span class="num"><input id="fat" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3"><span class="unit">%/h</span></span>
+              </div>
+              <input id="fat-r" type="range" min="0" max="10" step="0.5" value="3" aria-label="Ralentissement par heure de marche, curseur">
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <div class="field-label">
+                <label for="pShort">Pauses courtes</label>
+                <span class="hint">minutes d’arrêt par heure de marche</span>
+              </div>
+              <span class="num"><input id="pShort" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0"><span class="unit">min/h</span></span>
+            </div>
+            <input id="pShort-r" type="range" min="0" max="20" step="1" value="0" aria-label="Pauses courtes, curseur">
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <div class="field-label">
+                <label for="pLong">Pause longue</label>
+                <span class="hint">repas, sommet</span>
+              </div>
+              <span class="num"><input id="pLong" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="60"><span class="unit">min</span></span>
+            </div>
+            <input id="pLong-r" type="range" min="0" max="180" step="5" value="60" aria-label="Pause longue, curseur">
+          </div>
+          <details class="adv" id="adv">
+            <summary>Réglages de la formule <span class="badge" id="adv-badge" hidden>modifiés</span></summary>
+            <div class="adv-body">
+              <div class="field">
+                <div class="field-top">
+                  <div class="field-label">
+                    <label for="kUp">Montée</label>
+                    <span class="hint">mètres de D+ pour 1 km-effort</span>
+                  </div>
+                  <span class="num"><input id="kUp" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="125"><span class="unit">m</span></span>
+                </div>
+                <input id="kUp-r" type="range" min="50" max="250" step="5" value="125" aria-label="Mètres de montée pour 1 km-effort, curseur">
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <div class="field-label">
+                    <label for="kDown">Descente</label>
+                    <span class="hint">mètres de D− pour 1 km-effort</span>
+                  </div>
+                  <span class="num"><input id="kDown" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="400"><span class="unit">m</span></span>
+                </div>
+                <input id="kDown-r" type="range" min="100" max="1000" step="10" value="400" aria-label="Mètres de descente pour 1 km-effort, curseur">
+              </div>
+              <button type="button" class="link-btn" id="reset-coef">Revenir à 125 m et 400 m</button>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <div class="plate" id="plate">
+        <p class="plate-label">Durée totale estimée</p>
+        <p class="plate-time" id="r-total">5 h 48</p>
+        <p class="plate-detail" id="r-detail">4 h 48 de marche + 1 h de pause longue</p>
+        <p class="plate-trip"><span>Départ <b id="r-start">08:00</b></span><span class="arr" aria-hidden="true">→</span><span>arrivée <b id="r-arrival">13:48</b></span></p>
+      </div>
+
+      <section class="effort" aria-labelledby="h-effort">
+        <h2 class="sec-title" id="h-effort">Effort</h2>
+        <p class="effort-total"><b id="r-ke">24,0</b><span>km-effort</span></p>
+        <div class="bar" id="bar" role="img" aria-label="Répartition de l’effort : distance 14,0, montée 7,6, descente 2,4 km-effort">
+          <span class="seg seg-dist" id="seg-dist" style="flex-grow: 14"></span>
+          <span class="seg seg-up" id="seg-up" style="flex-grow: 7.6"></span>
+          <span class="seg seg-down" id="seg-down" style="flex-grow: 2.375"></span>
+        </div>
+        <ul class="legend">
+          <li><span class="sw sw-dist" aria-hidden="true"></span>Distance <b id="l-dist">14,0</b> <span class="pct" id="p-dist">58 %</span></li>
+          <li><span class="sw sw-up" aria-hidden="true"></span>Montée <b id="l-up">7,6</b> <span class="pct" id="p-up">32 %</span></li>
+          <li><span class="sw sw-down" aria-hidden="true"></span>Descente <b id="l-down">2,4</b> <span class="pct" id="p-down">10 %</span></li>
+        </ul>
+        <div class="formula">
+          <code id="f-1">14 + 950&nbsp;÷&nbsp;125 + 950&nbsp;÷&nbsp;400 = <b>24,0&nbsp;km-e</b></code>
+          <code id="f-2">24,0&nbsp;÷&nbsp;5 = 4,80&nbsp;h → <b>4&nbsp;h&nbsp;48 de marche</b></code>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-rhythm">
+        <h2 class="sec-title" id="h-rhythm">Selon le rythme</h2>
+        <div class="rh-head" aria-hidden="true"><span>Rythme</span><span>km-e/h</span><span>Marche</span><span>Total</span></div>
+        <div class="rh-list" id="rh-list"></div>
+        <p class="note">Touche une ligne pour adopter ce rythme. Le total inclut tes pauses.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="calib" aria-labelledby="h-calib">
+    <h2 class="big" id="h-calib">Mes randos de référence</h2>
+    <p class="calib-intro">Entre des sorties déjà faites avec leur durée réelle, pauses comprises. L’outil les compare au modèle et calcule la vitesse à l’effort qui correspond à ton rythme.</p>
+    <div class="empty" id="refs-empty">
+      <strong>Aucune rando de référence</strong>
+      <span>Pour chaque sortie : distance, D+, D− et durée réelle (par exemple 5h30). La vitesse ajustée apparaît dès la première rando complète.</span>
+    </div>
+    <div class="refs" id="refs"></div>
+    <div class="calib-actions">
+      <button type="button" class="btn" id="add-ref"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ajouter une rando</button>
+      <button type="button" class="btn btn-ghost" id="copy-refs" disabled>Copier les données</button>
+      <span class="store-note">Enregistré dans ce navigateur.</span>
+    </div>
+    <textarea class="copy-fallback" id="copy-fallback" readonly hidden aria-label="Données à copier"></textarea>
+    <div class="fit" id="fit" hidden></div>
+  </section>
+
+  <section class="method" aria-labelledby="h-method">
+    <h2 class="big" id="h-method">La méthode</h2>
+    <p>Le kilomètre-effort met la distance et le dénivelé dans la même unité. On considère qu’il faut à peu près autant de temps pour parcourir 1 km sur le plat que pour monter 125 m ou descendre 400 m.</p>
+    <div class="formula-block">
+      <code>km-effort = distance&nbsp;(km) + D+&nbsp;(m)&nbsp;÷&nbsp;125 + D−&nbsp;(m)&nbsp;÷&nbsp;400</code>
+      <code>marche&nbsp;(h) = km-effort ÷ vitesse à l’effort&nbsp;(km-e/h)</code>
+      <code>total = marche × (1 + pauses courtes&nbsp;÷&nbsp;60) + pause longue</code>
+      <code>avec fatigue : marche = (exp(g × marche sans fatigue) − 1)&nbsp;÷&nbsp;g, g = ralentissement par heure</code>
+    </div>
+    <p>Exemple : 14 km avec 950 m de D+ et autant de D− donnent 14 + 7,6 + 2,4, soit environ 24 km-effort. À 5 km-e/h, cela fait 4 h 48 de marche.</p>
+    <p>Une vitesse de 5 km-effort/h ne correspond pas à 5 km/h. Dans une montée raide, on avance beaucoup moins sur la carte tout en produisant toujours environ 5 km-effort par heure.</p>
+    <p>Les heures décimales se lisent en centièmes : 2,25 h = 2 h 15, 2,50 h = 2 h 30, 4,80 h = 4 h 48.</p>
+    <p>Repères usuels : 4 km-e/h pour un marcheur ou un groupe important, petites pauses comprises ; 5 à 6 pour un randonneur ou un montagnard ; 7 et plus pour un sportif. La pause du repas s’ajoute à part, une heure par défaut.</p>
+    <p>La case fatigue allonge l’allure d’un pourcentage fixe à chaque heure de marche. À 3 % par heure, 4 h 48 de marche sans fatigue deviennent 5 h 10. Cette valeur de départ est à ajuster sur tes propres sorties.</p>
+    <p class="source">Méthode reprise de <a href="https://www.topopyrenees.com/utiles/temps-de-parcours-en-montagne/" target="_blank" rel="noopener">Topopyrénées, temps de parcours en montagne</a>.</p>
+  </section>
+</main>
+
+<button type="button" class="dock" id="dock" hidden>
+  <b id="dock-total">5 h 48</b>
+  <span id="dock-sub">arrivée 13:48 · 24,0 km-e</span>
+</button>
+<div class="toast" id="toast"></div>
+<p class="sr-only" id="live" aria-live="polite"></p>
+
+<script>
+(() => {
+  'use strict';
+  document.documentElement.lang = 'fr';
+
+  /* ---------- Paramètres ---------- */
+  const KEY = 'simulateur-km-effort/v1';
+  const DEFAULTS = {
+    route: { dist: 14, dplus: 950, dminus: 950, loop: true, start: '08:00' },
+    model: { v: 5, kUp: 125, kDown: 400, pShort: 0, pLong: 60, fatOn: false, fat: 3 },
+    refs: []
+  };
+  const PROFILES = [
+    { v: 4, name: 'Marcheur', note: 'ou groupe important' },
+    { v: 5, name: 'Randonneur', note: '' },
+    { v: 6, name: 'Montagnard', note: '' },
+    { v: 7, name: 'Sportif', note: '' }
+  ];
+  const FIELDS = [
+    { id: 'dist', obj: 'route', key: 'dist', min: 0, max: 60, dec: [0, 2] },
+    { id: 'dplus', obj: 'route', key: 'dplus', min: 0, max: 4000, dec: [0, 0] },
+    { id: 'dminus', obj: 'route', key: 'dminus', min: 0, max: 4000, dec: [0, 0] },
+    { id: 'v', obj: 'model', key: 'v', min: 2, max: 10, dec: [0, 2], positive: true },
+    { id: 'pShort', obj: 'model', key: 'pShort', min: 0, max: 20, dec: [0, 1] },
+    { id: 'pLong', obj: 'model', key: 'pLong', min: 0, max: 180, dec: [0, 0] },
+    { id: 'fat', obj: 'model', key: 'fat', min: 0, max: 10, dec: [0, 1] },
+    { id: 'kUp', obj: 'model', key: 'kUp', min: 50, max: 250, dec: [0, 0], positive: true },
+    { id: 'kDown', obj: 'model', key: 'kDown', min: 100, max: 1000, dec: [0, 0], positive: true }
+  ];
+  const F = {};
+  FIELDS.forEach(f => { F[f.id] = f; });
+  const REF_FIELDS = [
+    { key: 'dist', label: 'Distance', unit: 'km', mode: 'decimal', ph: '' },
+    { key: 'dplus', label: 'D+', unit: 'm', mode: 'numeric', ph: '' },
+    { key: 'dminus', label: 'D−', unit: 'm', mode: 'numeric', ph: '= D+' },
+    { key: 'dur', label: 'Durée réelle', unit: '', mode: 'text', ph: '5h30' }
+  ];
+  // Paramètres estimés sur 6 sorties GPX (Amazfit Balance, oct. 2025 – sept. 2026)
+  const PROFILE = {
+    model: { v: 5.1, kUp: 250, kDown: 400, pShort: 4, pLong: 20, fatOn: false, fat: 3 },
+    hikes: [
+      { id: 'gpx20251031', date: '31 oct. 2025', name: '31 oct. 2025 · Alpes', dist: 21.2, dplus: 2420, dminus: 740, dur: 394, stops: 33 },
+      { id: 'gpx20260830', date: '30 août 2026', name: '30 août 2026 · Pyrénées', dist: 20.4, dplus: 1260, dminus: 2610, dur: 650, stops: 204 },
+      { id: 'gpx20260905', date: '5 sept. 2026', name: '5 sept. 2026 · Alpes, jour 1', dist: 28.6, dplus: 2380, dminus: 1710, dur: 590, stops: 68 },
+      { id: 'gpx20260906', date: '6 sept. 2026', name: '6 sept. 2026 · Alpes, jour 2', dist: 31.5, dplus: 1710, dminus: 2500, dur: 554, stops: 27 },
+      { id: 'gpx20260928', date: '28 sept. 2026', name: '28 sept. 2026 · Alpes, jour 1', dist: 21.5, dplus: 2380, dminus: 510, dur: 376, stops: 33 },
+      { id: 'gpx20260929', date: '29 sept. 2026', name: '29 sept. 2026 · Alpes, jour 2', dist: 26.7, dplus: 440, dminus: 2550, dur: 373, stops: 21 }
+    ]
+  };
+  const PROFILE_KEY = 'simulateur-km-effort/profil-visible';
+  const MODEL_KEYS = ['v', 'kUp', 'kDown', 'pShort', 'pLong', 'fat'];
+  const sameModel = (a, b) => ['v', 'kUp', 'kDown', 'pShort', 'pLong'].every(k => Math.abs(a[k] - b[k]) < 1e-9) &&
+    !!a.fatOn === !!b.fatOn && (!a.fatOn || Math.abs(a.fat - b.fat) < 1e-9);
+  const ICON_X = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const NNBSP = ' ';
+  const byId = id => document.getElementById(id);
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+  /* ---------- Formats ---------- */
+  const nfCache = {};
+  function nf(x, min, max) {
+    if (max === undefined) max = min;
+    const k = min + '/' + max;
+    if (!nfCache[k]) nfCache[k] = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: min, maximumFractionDigits: max });
+    return nfCache[k].format(x);
+  }
+  function hm(min) {
+    if (!Number.isFinite(min) || min < 0) return '—';
+    const t = Math.round(min), h = Math.floor(t / 60), m = t % 60;
+    return h + ' h ' + String(m).padStart(2, '0');
+  }
+  function short(min) {
+    if (!Number.isFinite(min) || min < 0) return '—';
+    const t = Math.round(min), h = Math.floor(t / 60), m = t % 60;
+    if (!h) return m + ' min';
+    return m ? h + ' h ' + String(m).padStart(2, '0') : h + ' h';
+  }
+  function clock(min) {
+    const t = Math.round(min), day = Math.floor(t / 1440), r = ((t % 1440) + 1440) % 1440;
+    const s = String(Math.floor(r / 60)).padStart(2, '0') + ':' + String(r % 60).padStart(2, '0');
+    return day > 0 ? s + ' (J+' + day + ')' : s;
+  }
+  function toMin(hhmm) {
+    const m = /^(\d{1,2}):(\d{2})/.exec(hhmm || '');
+    return m ? (+m[1]) * 60 + (+m[2]) : 480;
+  }
+  function signed(min) {
+    const t = Math.round(min);
+    if (t === 0) return '±0 min';
+    return (t > 0 ? '+' : '−') + short(Math.abs(t));
+  }
+  function parseNum(str) {
+    const s = String(str).replace(/[\s  ]/g, '').replace(',', '.');
+    if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+    const n = parseFloat(s);
+    return Number.isFinite(n) ? n : null;
+  }
+  // Accepte 5h30, 5:30, 5h, 330min, 5,5 (heures décimales) ; au-delà de 24, un nombre seul est lu en minutes.
+  function parseDur(str) {
+    const s = String(str).toLowerCase().replace(/[\s  ]/g, '').replace(',', '.');
+    if (!s) return null;
+    let m = /^(\d{1,2})[h:](\d{1,2})?(min|mn|m)?$/.exec(s);
+    if (m) {
+      const mi = m[2] ? +m[2] : 0;
+      return mi > 59 ? null : (+m[1]) * 60 + mi;
+    }
+    m = /^(\d{1,4})(min|mn|m)$/.exec(s);
+    if (m) return +m[1];
+    m = /^(\d+\.?\d*)h?$/.exec(s);
+    if (m) {
+      const x = parseFloat(m[1]);
+      return x <= 24 ? x * 60 : x;
+    }
+    return null;
+  }
+
+  /* ---------- Stockage (navigateur) ---------- */
+  const numOk = x => typeof x === 'number' && Number.isFinite(x) && x >= 0;
+  function pick(src, def) {
+    const out = {};
+    if (!src || typeof src !== 'object') return out;
+    Object.keys(def).forEach(k => {
+      const v = src[k];
+      if (typeof def[k] === 'number' ? numOk(v) : typeof v === typeof def[k]) out[k] = v;
+    });
+    return out;
+  }
+  let uidN = 0;
+  const uid = () => 'ref' + Date.now().toString(36) + (uidN++).toString(36);
+  function cleanRef(r) {
+    const n = x => (numOk(x) ? x : null);
+    return {
+      id: typeof r.id === 'string' && /^[a-z][a-z0-9]{0,40}$/i.test(r.id) ? r.id : uid(),
+      name: typeof r.name === 'string' ? r.name.slice(0, 80) : '',
+      dist: n(r.dist), dplus: n(r.dplus), dminus: n(r.dminus), dur: n(r.dur)
+    };
+  }
+  function load() {
+    const s = JSON.parse(JSON.stringify(DEFAULTS));
+    let saved = null;
+    try { saved = JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { saved = null; }
+    if (saved && typeof saved === 'object') {
+      Object.assign(s.route, pick(saved.route, DEFAULTS.route));
+      Object.assign(s.model, pick(saved.model, DEFAULTS.model));
+      if (Array.isArray(saved.refs)) s.refs = saved.refs.filter(r => r && typeof r === 'object').map(cleanRef);
+    }
+    ['v', 'kUp', 'kDown'].forEach(k => { if (!(s.model[k] > 0)) s.model[k] = DEFAULTS.model[k]; });
+    if (!/^\d{2}:\d{2}$/.test(s.route.start)) s.route.start = DEFAULTS.route.start;
+    if (s.route.loop) s.route.dminus = s.route.dplus;
+    return s;
+  }
+  const state = load();
+  let saveTimer = 0;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* stockage indisponible : l’outil marche sans */ }
+    }, 250);
+  }
+
+  /* ---------- Modèle ---------- */
+  const kmE = (d, up, down, m) => d + up / m.kUp + down / m.kDown;
+  // Avec la fatigue, l'allure s'allonge de g (fraction) par heure de marche : allure(t) = allure0 × (1 + g·t)
+  function walkHours(E, m) {
+    const h = E / m.v;
+    const g = m.fatOn ? m.fat / 100 : 0;
+    return g > 0 ? (Math.exp(g * h) - 1) / g : h;
+  }
+  function simulate(m, d, up, down) {
+    const E = kmE(d, up, down, m);
+    const flat = E / m.v * 60;
+    const walk = walkHours(E, m) * 60;
+    const shortP = walk * m.pShort / 60;
+    return { E, flat, walk, fatigue: walk - flat, shortP, longP: m.pLong, total: walk + shortP + m.pLong };
+  }
+  function routeVals() {
+    const r = state.route;
+    return { d: r.dist, up: r.dplus, down: r.loop ? r.dplus : r.dminus };
+  }
+
+  /* ---------- Champs ---------- */
+  function syncField(f) {
+    const n = state[f.obj][f.key];
+    f.txt.value = nf(n, f.dec[0], f.dec[1]);
+    f.txt.setAttribute('aria-invalid', 'false');
+    f.rng.value = String(clamp(n, f.min, f.max));
+  }
+  function setVal(f, n, from) {
+    state[f.obj][f.key] = n;
+    if (from !== 'txt') { f.txt.value = nf(n, f.dec[0], f.dec[1]); f.txt.setAttribute('aria-invalid', 'false'); }
+    if (from !== 'rng') f.rng.value = String(clamp(n, f.min, f.max));
+    if (f.id === 'dplus' && state.route.loop) { state.route.dminus = n; syncField(F.dminus); }
+    update();
+    save();
+  }
+  function bindFields() {
+    FIELDS.forEach(f => {
+      f.txt = byId(f.id);
+      f.rng = byId(f.id + '-r');
+      f.txt.addEventListener('input', () => {
+        const n = parseNum(f.txt.value);
+        const ok = n !== null && (!f.positive || n > 0);
+        f.txt.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (ok) setVal(f, n, 'txt');
+      });
+      f.txt.addEventListener('change', () => syncField(f));
+      f.rng.addEventListener('input', () => setVal(f, parseFloat(f.rng.value), 'rng'));
+    });
+  }
+  function setSpeed(v) {
+    state.model.v = v;
+    syncField(F.v);
+    update();
+    save();
+  }
+  function applyFat() {
+    byId('fatOn').checked = !!state.model.fatOn;
+    byId('fat-body').hidden = !state.model.fatOn;
+  }
+  function applyLoop() {
+    const on = state.route.loop;
+    F.dminus.txt.disabled = on;
+    F.dminus.rng.disabled = on;
+    byId('dminus-hint').hidden = !on;
+  }
+
+  /* ---------- Rendu du calcul ---------- */
+  function setSeg(key, val, E) {
+    const seg = byId('seg-' + key);
+    seg.style.flexGrow = String(Math.max(0, val));
+    seg.hidden = !(val > 0);
+    byId('l-' + key).textContent = nf(val, 1);
+    byId('p-' + key).textContent = E > 0 ? Math.round(100 * val / E) + NNBSP + '%' : '—';
+  }
+  function update() {
+    const m = state.model;
+    const { d, up, down } = routeVals();
+    const s = simulate(m, d, up, down);
+    const startMin = toMin(state.route.start);
+
+    byId('r-total').textContent = hm(s.total);
+    const parts = [hm(s.walk) + ' de marche' + (s.fatigue >= 0.5 ? ' dont ' + short(s.fatigue) + ' de fatigue' : '')];
+    if (Math.round(s.shortP) > 0) parts.push(short(s.shortP) + ' de pauses courtes');
+    if (Math.round(s.longP) > 0) parts.push(short(s.longP) + ' de pause longue');
+    byId('r-detail').textContent = parts.join(' + ');
+    byId('r-start').textContent = clock(startMin);
+    byId('r-arrival').textContent = clock(startMin + s.total);
+
+    const pUp = up / m.kUp, pDown = down / m.kDown;
+    byId('r-ke').textContent = nf(s.E, 1);
+    setSeg('dist', d, s.E);
+    setSeg('up', pUp, s.E);
+    setSeg('down', pDown, s.E);
+    byId('bar').setAttribute('aria-label', 'Répartition de l’effort : distance ' + nf(d, 1) + ', montée ' + nf(pUp, 1) + ', descente ' + nf(pDown, 1) + ' km-effort');
+    const DIV = ' ÷ ', NB = ' ';
+    byId('f-1').innerHTML = nf(d, 0, 2) + ' + ' + nf(up, 0) + DIV + nf(m.kUp, 0) + ' + ' + nf(down, 0) + DIV + nf(m.kDown, 0) + ' = <b>' + nf(s.E, 1) + NB + 'km-e</b>';
+    byId('f-2').innerHTML = nf(s.E, 1) + DIV + nf(m.v, 0, 2) + ' = ' + nf(s.flat / 60, 2) + NB + 'h' +
+      (s.fatigue >= 0.5 ? ' + ' + short(s.fatigue).replace(/ /g, NB) + ' de fatigue' : '') +
+      ' → <b>' + hm(s.walk).replace(/ /g, NB) + ' de marche</b>';
+
+    byId('eq-up').textContent = nf(m.kUp, 0);
+    byId('eq-down').textContent = nf(m.kDown, 0);
+    byId('adv-badge').hidden = m.kUp === DEFAULTS.model.kUp && m.kDown === DEFAULTS.model.kDown;
+    document.querySelectorAll('.chip').forEach(b => {
+      b.setAttribute('aria-pressed', String(Math.abs(parseFloat(b.dataset.v) - m.v) < 1e-9));
+    });
+    renderRhythm(d, up, down);
+
+    byId('dock-total').textContent = hm(s.total);
+    byId('dock-sub').textContent = 'arrivée ' + clock(startMin + s.total) + ' · ' + nf(s.E, 1) + ' km-e';
+    updateRefs();
+  }
+  function renderRhythm(d, up, down) {
+    const m = state.model;
+    const list = byId('rh-list');
+    const act = document.activeElement;
+    const focusedV = act && act.classList && act.classList.contains('rh') ? act.dataset.v : null;
+    const rows = PROFILES.map(p => Object.assign({}, p));
+    if (!rows.some(p => Math.abs(p.v - m.v) < 1e-9)) rows.push({ v: m.v, name: sameModel(m, PROFILE.model) ? 'Tes paramètres' : 'Ta vitesse', note: '' });
+    rows.sort((a, b) => a.v - b.v);
+    list.textContent = '';
+    rows.forEach(p => {
+      const s = simulate(Object.assign({}, m, { v: p.v }), d, up, down);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rh';
+      b.dataset.v = String(p.v);
+      b.setAttribute('aria-pressed', String(Math.abs(p.v - m.v) < 1e-9));
+      b.setAttribute('aria-label', p.name + ', ' + nf(p.v, 0, 2) + ' km-effort par heure : ' + hm(s.walk) + ' de marche, ' + hm(s.total) + ' au total');
+      b.innerHTML = '<span class="rh-name">' + p.name + (p.note ? '<small>' + p.note + '</small>' : '') + '</span>' +
+        '<span class="n">' + nf(p.v, 0, 2) + '</span>' +
+        '<span class="n">' + hm(s.walk) + '</span>' +
+        '<span class="n tot">' + hm(s.total) + '</span>';
+      b.addEventListener('click', () => setSpeed(p.v));
+      list.appendChild(b);
+    });
+    if (focusedV !== null) {
+      const again = list.querySelector('.rh[data-v="' + focusedV + '"]');
+      if (again) again.focus();
+    }
+  }
+
+  /* ---------- Randos de référence ---------- */
+  function fmtRef(key, v) {
+    if (v === null || v === undefined) return '';
+    if (key === 'dur') return hm(v);
+    if (key === 'dist') return nf(v, 0, 2);
+    return nf(v, 0);
+  }
+  function refVals(r) {
+    const up = r.dplus === null ? 0 : r.dplus;
+    const down = r.dminus === null ? up : r.dminus;
+    return { d: r.dist === null ? 0 : r.dist, up, down };
+  }
+  function validRef(r) {
+    if (r.dist === null || !(r.dur > 0)) return false;
+    const v = refVals(r);
+    return kmE(v.d, v.up, v.down, state.model) > 0;
+  }
+  function refCard(r) {
+    const el = document.createElement('article');
+    el.className = 'ref';
+    el.dataset.id = r.id;
+
+    const top = document.createElement('div');
+    top.className = 'ref-top';
+    const name = document.createElement('input');
+    name.className = 'ref-name';
+    name.id = r.id + '-name';
+    name.type = 'text';
+    name.maxLength = 80;
+    name.placeholder = 'Nom de la sortie';
+    name.autocomplete = 'off';
+    name.value = r.name;
+    name.setAttribute('aria-label', 'Nom de la sortie');
+    name.addEventListener('input', () => { r.name = name.value; save(); });
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'icon-btn';
+    del.setAttribute('aria-label', 'Supprimer cette rando');
+    del.innerHTML = ICON_X;
+    del.addEventListener('click', () => delRef(r.id));
+    top.append(name, del);
+
+    const grid = document.createElement('div');
+    grid.className = 'ref-grid';
+    REF_FIELDS.forEach(spec => {
+      const lab = document.createElement('label');
+      lab.className = 'mini';
+      lab.htmlFor = r.id + '-' + spec.key;
+      const cap = document.createElement('span');
+      cap.textContent = spec.label;
+      const box = document.createElement('span');
+      box.className = 'mini-in';
+      const inp = document.createElement('input');
+      inp.id = r.id + '-' + spec.key;
+      inp.type = 'text';
+      inp.inputMode = spec.mode;
+      inp.autocomplete = 'off';
+      inp.spellcheck = false;
+      inp.placeholder = spec.ph;
+      inp.value = fmtRef(spec.key, r[spec.key]);
+      inp.addEventListener('input', () => {
+        const raw = inp.value.trim();
+        const v = raw === '' ? null : (spec.key === 'dur' ? parseDur(raw) : parseNum(raw));
+        const bad = raw !== '' && v === null;
+        inp.setAttribute('aria-invalid', bad ? 'true' : 'false');
+        if (bad) return;
+        r[spec.key] = v;
+        updateRefs();
+        save();
+      });
+      inp.addEventListener('change', () => {
+        inp.value = fmtRef(spec.key, r[spec.key]);
+        inp.setAttribute('aria-invalid', 'false');
+      });
+      box.appendChild(inp);
+      if (spec.unit) {
+        const u = document.createElement('i');
+        u.textContent = spec.unit;
+        box.appendChild(u);
+      }
+      lab.append(cap, box);
+      grid.appendChild(lab);
+    });
+
+    const out = document.createElement('p');
+    out.className = 'ref-out';
+    out.id = r.id + '-out';
+    el.append(top, grid, out);
+    return el;
+  }
+  function renderRefs() {
+    const box = byId('refs');
+    box.textContent = '';
+    state.refs.forEach(r => box.appendChild(refCard(r)));
+    byId('refs-empty').hidden = state.refs.length > 0;
+    updateRefs();
+  }
+  function updateRefs() {
+    const m = state.model;
+    state.refs.forEach(r => {
+      const out = byId(r.id + '-out');
+      if (!out) return;
+      if (r.dist === null) {
+        out.innerHTML = '<span class="muted">Renseigne la distance et la durée réelle.</span>';
+        return;
+      }
+      const v = refVals(r);
+      const s = simulate(m, v.d, v.up, v.down);
+      let html = '<span><b>' + nf(s.E, 1) + '</b> km-effort</span>';
+      if (r.dur > 0) {
+        const diff = s.total - r.dur;
+        const ok = Math.abs(diff) <= Math.max(10, 0.05 * r.dur);
+        html += '<span><b>' + nf(s.E / (r.dur / 60), 2) + '</b> km-e/h tout compris</span>';
+        html += '<span>modèle <b>' + hm(s.total) + '</b> <span class="diff ' + (ok ? 'ok' : 'off') + '">' + signed(diff) + '</span></span>';
+      } else {
+        html += '<span>modèle <b>' + hm(s.total) + '</b></span>';
+      }
+      out.innerHTML = html;
+    });
+    renderFit();
+    byId('copy-refs').disabled = !state.refs.some(r => r.dist !== null || r.dur !== null);
+    updateProfileState();
+  }
+  function addRef() {
+    const r = { id: uid(), name: '', dist: null, dplus: null, dminus: null, dur: null };
+    state.refs.push(r);
+    renderRefs();
+    save();
+    const el = byId(r.id + '-name');
+    if (el) {
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    }
+  }
+  function delRef(id) {
+    const i = state.refs.findIndex(r => r.id === id);
+    if (i < 0) return;
+    const removed = state.refs.splice(i, 1)[0];
+    renderRefs();
+    save();
+    toast('Rando supprimée.', 'Annuler', () => {
+      state.refs.splice(Math.min(i, state.refs.length), 0, removed);
+      renderRefs();
+      save();
+    });
+  }
+
+  /* ---------- Étalonnage ---------- */
+  // On cherche la vitesse (et la pause longue) qui minimisent l'écart quadratique entre le modèle et les durées réelles.
+  // Recherche numérique, pour rester valable quand la fatigue est activée.
+  let lastFit = null;
+  function golden(f, lo, hi) {
+    const r = (Math.sqrt(5) - 1) / 2;
+    let a = lo, b = hi, c = b - r * (b - a), d = a + r * (b - a), fc = f(c), fd = f(d);
+    for (let i = 0; i < 90; i++) {
+      if (fc < fd) { b = d; d = c; fd = fc; c = b - r * (b - a); fc = f(c); }
+      else { a = c; c = d; fc = fd; d = a + r * (b - a); fd = f(d); }
+    }
+    return (a + b) / 2;
+  }
+  function computeFit() {
+    const m = state.model;
+    const k = 1 + m.pShort / 60;
+    const pts = state.refs.filter(validRef).map(r => {
+      const v = refVals(r);
+      return { E: kmE(v.d, v.up, v.down, m), T: r.dur };
+    });
+    const n = pts.length;
+    const res = { n };
+    if (!n) return res;
+    const walk = (E, v) => 60 * k * walkHours(E, Object.assign({}, m, { v }));
+    const mae = (v, c) => pts.reduce((a, p) => a + Math.abs(c + walk(p.E, v) - p.T), 0) / n;
+    const sse = (v, c) => pts.reduce((a, p) => { const e = c + walk(p.E, v) - p.T; return a + e * e; }, 0);
+    const V_MIN = 1.5, V_MAX = 20;
+    const solve = f => 1 / golden(p => f(1 / p), 1 / V_MAX, 1 / V_MIN); // recherche sur l'allure (h par km-effort)
+    res.maeNow = mae(m.v, m.pLong);
+
+    const vA = solve(v => sse(v, m.pLong));
+    if (pts.some(p => p.T > m.pLong) && vA < V_MAX * 0.99) res.A = { v: vA, c: m.pLong, mae: mae(vA, m.pLong) };
+
+    if (n < 3) {
+      res.Bmsg = 'Possible à partir de 3 randos complètes (' + n + ' sur 3).';
+      return res;
+    }
+    const Es = pts.map(p => p.E);
+    if (Math.max.apply(null, Es) - Math.min.apply(null, Es) < 3) {
+      res.Bmsg = 'Il faut des randos de longueurs plus variées.';
+      return res;
+    }
+    const cOf = v => Math.max(0, pts.reduce((a, p) => a + p.T - walk(p.E, v), 0) / n);
+    const vB = solve(v => sse(v, cOf(v)));
+    const cB = cOf(vB);
+    if (vB > V_MIN * 1.01 && vB < V_MAX * 0.99) res.B = { v: vB, c: cB, mae: mae(vB, cB), clamped: cB === 0 };
+    else res.Bmsg = 'Les durées ne suivent pas l’effort. Vérifie les saisies.';
+    return res;
+  }
+  function fitOpt(id, title, val, sub, gain) {
+    // On ne propose d'appliquer qu'un réglage qui réduit vraiment l'écart moyen
+    return '<div class="fit-opt' + (gain ? '' : ' is-off') + '"><h3>' + title + '</h3><p class="fit-val">' + val + '</p><p class="fit-sub">' + sub +
+      (gain ? '</p><button type="button" class="btn" data-apply="' + id + '">Appliquer</button></div>' : ' · pas mieux que tes réglages actuels</p></div>');
+  }
+  function fitOff(title, msg) {
+    return '<div class="fit-opt is-off"><h3>' + title + '</h3><p class="fit-sub">' + msg + '</p></div>';
+  }
+  function renderFit() {
+    const box = byId('fit');
+    if (!state.refs.length) { box.hidden = true; lastFit = null; return; }
+    box.hidden = false;
+    const f = computeFit();
+    lastFit = f;
+    if (!f.n) {
+      box.innerHTML = '<p>Complète au moins une rando, distance et durée réelle, pour obtenir ta vitesse ajustée.</p>';
+      return;
+    }
+    let h = '<p class="fit-now">Modèle actuel : écart moyen de <b>' + short(f.maeNow) + '</b> sur ' + f.n + ' rando' + (f.n > 1 ? 's' : '') + '.</p><div class="fit-opts">';
+    const gain = o => o.mae < f.maeNow - 0.5;
+    h += f.A
+      ? fitOpt('A', 'Ajuster la vitesse', nf(f.A.v, 2) + ' <small>km-e/h</small>', 'pause longue gardée à ' + short(f.A.c) + ' · écart moyen ' + short(f.A.mae), gain(f.A))
+      : fitOff('Ajuster la vitesse', 'La pause longue dépasse les durées réelles. Réduis-la d’abord.');
+    h += f.B
+      ? fitOpt('B', 'Ajuster vitesse et pause longue', nf(f.B.v, 2) + ' <small>km-e/h</small> + ' + short(f.B.c), (f.B.clamped ? 'pause estimée nulle · ' : '') + 'écart moyen ' + short(f.B.mae), gain(f.B))
+      : fitOff('Ajuster vitesse et pause longue', f.Bmsg);
+    h += '</div><p class="fit-note">Écart = durée du modèle − durée réelle. En vert : moins de 10 min ou de 5 % d’écart.</p>';
+    box.innerHTML = h;
+  }
+  function applyFit(e) {
+    const b = e.target.closest('[data-apply]');
+    if (!b || !lastFit) return;
+    const o = lastFit[b.dataset.apply];
+    if (!o) return;
+    state.model.v = Math.round(o.v * 100) / 100;
+    state.model.pLong = Math.round(o.c);
+    syncField(F.v);
+    syncField(F.pLong);
+    update();
+    save();
+    toast(b.dataset.apply === 'B'
+      ? 'Vitesse réglée sur ' + nf(state.model.v, 0, 2) + ' km-e/h, pause longue sur ' + short(state.model.pLong) + '.'
+      : 'Vitesse réglée sur ' + nf(state.model.v, 0, 2) + ' km-e/h.');
+  }
+
+  /* ---------- Copie pour partager ---------- */
+  function copyText() {
+    const m = state.model;
+    const L = [
+      'Mes randos de référence (simulateur km-effort)',
+      'Réglages : 1 km-effort = ' + nf(m.kUp, 0) + ' m de D+ = ' + nf(m.kDown, 0) + ' m de D− ; vitesse ' + nf(m.v, 0, 2) +
+        ' km-e/h ; pauses courtes ' + nf(m.pShort, 0, 1) + ' min/h ; pause longue ' + nf(m.pLong, 0) + ' min ; fatigue ' +
+        (m.fatOn ? nf(m.fat, 0, 1) + ' %/h' : 'non'),
+      '',
+      'Nom ; Distance (km) ; D+ (m) ; D− (m) ; Durée réelle ; km-effort ; km-e/h tout compris ; Durée modèle'
+    ];
+    state.refs.forEach(r => {
+      if (r.dist === null && r.dur === null) return;
+      const v = refVals(r);
+      const s = r.dist !== null ? simulate(m, v.d, v.up, v.down) : null;
+      L.push([
+        r.name.trim() || '(sans nom)',
+        r.dist !== null ? nf(r.dist, 0, 2) : '',
+        r.dplus !== null ? nf(r.dplus, 0) : '',
+        r.dminus !== null ? nf(r.dminus, 0) : (r.dplus !== null ? nf(r.dplus, 0) : ''),
+        r.dur ? hm(r.dur) : '',
+        s ? nf(s.E, 1) : '',
+        s && r.dur ? nf(s.E / (r.dur / 60), 2) : '',
+        s ? hm(s.total) : ''
+      ].join(' ; '));
+    });
+    return L.join('\n');
+  }
+  function copyRefs() {
+    const text = copyText();
+    const ta = byId('copy-fallback');
+    const fallback = () => {
+      ta.hidden = false;
+      ta.value = text;
+      ta.focus();
+      ta.select();
+      toast('Copie automatique refusée. Le texte est sélectionné ci-dessous.');
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => { ta.hidden = true; toast('Données copiées.'); }, fallback);
+      } else {
+        fallback();
+      }
+    } catch (e) {
+      fallback();
+    }
+  }
+
+  /* ---------- Message et bandeau mobile ---------- */
+  let toastTimer = 0;
+  function toast(msg, actionLabel, action) {
+    const t = byId('toast');
+    t.textContent = '';
+    const span = document.createElement('span');
+    span.textContent = msg;
+    t.appendChild(span);
+    if (actionLabel) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'toast-btn';
+      b.textContent = actionLabel;
+      b.addEventListener('click', () => { hideToast(); action(); });
+      t.appendChild(b);
+    }
+    t.classList.add('show');
+    byId('live').textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, actionLabel ? 6000 : 3200);
+  }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    byId('toast').classList.remove('show');
+  }
+
+  const wideMQ = window.matchMedia('(min-width: 880px)');
+  const onMQ = (mq, fn) => {
+    if (mq.addEventListener) mq.addEventListener('change', fn);
+    else if (mq.addListener) mq.addListener(fn);
+  };
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let plateVisible = true;
+  let typingInCalib = false;
+  function updateDock() {
+    byId('dock').hidden = wideMQ.matches || plateVisible || typingInCalib;
+  }
+  function bindDock() {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        plateVisible = entries[entries.length - 1].isIntersecting;
+        updateDock();
+      }, { threshold: 0.2 }).observe(byId('plate'));
+    }
+    onMQ(wideMQ, updateDock);
+    byId('dock').addEventListener('click', () => {
+      byId('plate').scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    });
+    document.addEventListener('focusin', e => {
+      const t = e.target;
+      if (t && t.closest && t.closest('.calib') && t.matches('input, textarea')) { typingInCalib = true; updateDock(); }
+    });
+    document.addEventListener('focusout', () => { typingInCalib = false; updateDock(); });
+  }
+
+  /* ---------- Courbes de niveau du bandeau ---------- */
+  function drawTopo(cv) {
+    const W = Math.round(cv.clientWidth), H = Math.round(cv.clientHeight);
+    if (W < 2 || H < 2) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const color = getComputedStyle(document.documentElement).getPropertyValue('--contour').trim() || '#B27A45';
+    const S = Math.sqrt(W * H);
+    const peaks = [[0.80, 0.28, 1.00, 0.24], [0.98, 0.92, 0.70, 0.20], [0.62, 1.05, 0.55, 0.17], [0.38, 1.30, 0.50, 0.24], [1.08, 0.05, 0.50, 0.14]]
+      .map(p => ({ x: p[0] * W, y: p[1] * H, a: p[2], k: 1 / (2 * Math.pow(p[3] * S, 2)) }));
+    const field = (x, y) => {
+      let z = 0.045 * Math.sin(x / 47 + y / 61) * Math.cos(y / 37 - x / 83);
+      for (let q = 0; q < peaks.length; q++) {
+        const p = peaks[q], dx = x - p.x, dy = y - p.y;
+        z += p.a * Math.exp(-(dx * dx + dy * dy) * p.k);
+      }
+      return z;
+    };
+    const cs = 6;
+    const nx = Math.ceil(W / cs) + 1, ny = Math.ceil(H / cs) + 1;
+    const g = new Float32Array(nx * ny);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) g[j * nx + i] = field(i * cs, j * cs);
+
+    ctx.strokeStyle = color;
+    ctx.lineCap = 'round';
+    const step = 0.055;
+    for (let li = 1; li * step < 1.6; li++) {
+      const L = li * step;
+      const master = li % 5 === 0; // une courbe maîtresse toutes les cinq, comme sur les cartes
+      ctx.lineWidth = master ? 1.4 : 0.8;
+      ctx.globalAlpha = master ? 0.75 : 0.45;
+      ctx.beginPath();
+      let any = false;
+      for (let j = 0; j < ny - 1; j++) {
+        const y0 = j * cs, y1 = y0 + cs;
+        for (let i = 0; i < nx - 1; i++) {
+          const a = g[j * nx + i], b = g[j * nx + i + 1], c = g[(j + 1) * nx + i + 1], d = g[(j + 1) * nx + i];
+          const idx = (a > L ? 8 : 0) | (b > L ? 4 : 0) | (c > L ? 2 : 0) | (d > L ? 1 : 0);
+          if (idx === 0 || idx === 15) continue;
+          any = true;
+          const x0 = i * cs, x1 = x0 + cs;
+          const tx = x0 + cs * (L - a) / (b - a);
+          const ry = y0 + cs * (L - b) / (c - b);
+          const bx = x0 + cs * (L - d) / (c - d);
+          const ly = y0 + cs * (L - a) / (d - a);
+          switch (idx) {
+            case 1: case 14: ctx.moveTo(x0, ly); ctx.lineTo(bx, y1); break;
+            case 2: case 13: ctx.moveTo(bx, y1); ctx.lineTo(x1, ry); break;
+            case 3: case 12: ctx.moveTo(x0, ly); ctx.lineTo(x1, ry); break;
+            case 4: case 11: ctx.moveTo(tx, y0); ctx.lineTo(x1, ry); break;
+            case 6: case 9: ctx.moveTo(tx, y0); ctx.lineTo(bx, y1); break;
+            case 7: case 8: ctx.moveTo(tx, y0); ctx.lineTo(x0, ly); break;
+            case 5: ctx.moveTo(tx, y0); ctx.lineTo(x0, ly); ctx.moveTo(bx, y1); ctx.lineTo(x1, ry); break;
+            case 10: ctx.moveTo(tx, y0); ctx.lineTo(x1, ry); ctx.moveTo(x0, ly); ctx.lineTo(bx, y1); break;
+          }
+        }
+      }
+      if (any) ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function initTopo() {
+    const cv = byId('topo');
+    if (!cv || !cv.getContext) return;
+    let raf = 0;
+    const schedule = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => drawTopo(cv));
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(cv.parentElement);
+    else window.addEventListener('resize', schedule);
+    onMQ(window.matchMedia('(prefers-color-scheme: dark)'), schedule);
+    new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    schedule();
+  }
+
+  /* ---------- Mes paramètres de référence (panneau caché) ---------- */
+  function setModel(m) {
+    MODEL_KEYS.forEach(k => { state.model[k] = m[k]; syncField(F[k]); });
+    state.model.fatOn = !!m.fatOn;
+    applyFat();
+    update();
+    save();
+  }
+  function showProfile(on, announce) {
+    byId('profile').hidden = !on;
+    try {
+      if (on) window.localStorage.setItem(PROFILE_KEY, '1');
+      else window.localStorage.removeItem(PROFILE_KEY);
+    } catch (e) { /* stockage indisponible */ }
+    if (announce) toast(on ? 'Paramètres de référence affichés.' : 'Panneau masqué. Touche trois fois le titre pour le retrouver.');
+  }
+  function updateProfileState() {
+    const active = sameModel(state.model, PROFILE.model);
+    byId('profile-on').hidden = !active;
+    const ap = byId('pf-apply');
+    ap.disabled = active;
+    ap.textContent = active ? 'Paramètres appliqués' : 'Appliquer mes paramètres';
+    byId('pf-std').disabled = sameModel(state.model, DEFAULTS.model);
+    const missing = PROFILE.hikes.filter(h => !state.refs.some(r => r.id === h.id)).length;
+    const rb = byId('pf-refs');
+    rb.disabled = missing === 0;
+    rb.textContent = missing === 0 ? 'Sorties déjà dans les références'
+      : missing === PROFILE.hikes.length ? 'Ajouter mes ' + missing + ' sorties aux références'
+      : 'Ajouter les ' + missing + ' sorties manquantes';
+  }
+  function addProfileHikes() {
+    let added = 0;
+    PROFILE.hikes.forEach(h => {
+      if (state.refs.some(r => r.id === h.id)) return;
+      state.refs.push({ id: h.id, name: h.name, dist: h.dist, dplus: h.dplus, dminus: h.dminus, dur: h.dur });
+      added++;
+    });
+    renderRefs();
+    save();
+    toast(added ? added + ' sorties ajoutées aux randos de référence.' : 'Tes sorties sont déjà dans les références.');
+  }
+  function bindProfile() {
+    const m = PROFILE.model;
+    byId('pf-v').textContent = nf(m.v, 0, 2);
+    byId('pf-k').textContent = nf(m.kUp, 0) + ' m de D+ = ' + nf(m.kDown, 0) + ' m de D−';
+    byId('pf-p').textContent = nf(m.pShort, 0, 1) + ' min par heure de marche + ' + short(m.pLong) + ' de pause longue';
+    byId('pf-rows').innerHTML = PROFILE.hikes.map(h => {
+      const s = simulate(m, h.dist, h.dplus, h.dminus);
+      const diff = s.total - h.dur;
+      const ok = Math.abs(diff) <= Math.max(10, 0.05 * h.dur);
+      return '<tr><td>' + h.date + '</td><td>' + nf(h.dist, 1) + '</td><td>' + nf(h.dplus, 0) + '</td><td>' + nf(h.dminus, 0) +
+        '</td><td>' + hm(h.dur) + '</td><td>' + short(h.stops) + '</td><td>' + hm(s.total) +
+        '</td><td class="diff ' + (ok ? 'ok' : 'off') + '">' + signed(diff) + '</td></tr>';
+    }).join('');
+    byId('pf-apply').addEventListener('click', () => { setModel(m); toast('Paramètres de référence appliqués.'); });
+    byId('pf-std').addEventListener('click', () => { setModel(DEFAULTS.model); toast('Valeurs Topopyrénées rétablies.'); });
+    byId('pf-refs').addEventListener('click', addProfileHikes);
+    byId('pf-hide').addEventListener('click', () => showProfile(false, true));
+    // Bouton caché : trois touches rapides sur le titre
+    const title = document.querySelector('h1');
+    let taps = [];
+    title.addEventListener('click', () => {
+      const now = Date.now();
+      taps = taps.filter(x => now - x < 1000);
+      taps.push(now);
+      if (taps.length >= 3) {
+        taps = [];
+        showProfile(byId('profile').hidden, true);
+      }
+    });
+    let visible = false;
+    try { visible = window.localStorage.getItem(PROFILE_KEY) === '1'; } catch (e) { visible = false; }
+    if (visible || location.hash === '#moi') showProfile(true, false);
+    window.addEventListener('hashchange', () => { if (location.hash === '#moi') showProfile(true, true); });
+  }
+
+  /* ---------- Démarrage ---------- */
+  function init() {
+    bindFields();
+    FIELDS.forEach(syncField);
+
+    const loop = byId('loop');
+    loop.checked = state.route.loop;
+    loop.addEventListener('change', () => {
+      state.route.loop = loop.checked;
+      if (loop.checked) state.route.dminus = state.route.dplus;
+      syncField(F.dminus);
+      applyLoop();
+      update();
+      save();
+    });
+    applyLoop();
+
+    byId('fatOn').addEventListener('change', e => {
+      state.model.fatOn = e.target.checked;
+      applyFat();
+      update();
+      save();
+    });
+    applyFat();
+
+    const start = byId('start');
+    start.value = state.route.start;
+    start.addEventListener('input', () => {
+      if (/^\d{2}:\d{2}/.test(start.value)) {
+        state.route.start = start.value.slice(0, 5);
+        update();
+        save();
+      }
+    });
+
+    document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => setSpeed(parseFloat(b.dataset.v))));
+    byId('reset-coef').addEventListener('click', () => {
+      state.model.kUp = DEFAULTS.model.kUp;
+      state.model.kDown = DEFAULTS.model.kDown;
+      syncField(F.kUp);
+      syncField(F.kDown);
+      update();
+      save();
+      toast('Coefficients remis à 125 m et 400 m.');
+    });
+    byId('add-ref').addEventListener('click', addRef);
+    byId('copy-refs').addEventListener('click', copyRefs);
+    byId('fit').addEventListener('click', applyFit);
+
+    bindDock();
+    bindProfile();
+    renderRefs();
+    update();
+    initTopo();
+  }
+  init();
+})();
+</script>
+
+<script src="../../assets/js/outil.js" data-root="../../" data-pos="br" data-off="64"></script>
+<script src="../../assets/js/stats.js" defer></script>
+</body></html>

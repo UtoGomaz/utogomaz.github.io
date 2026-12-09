@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hall B — élections étudiantes à Rennes 2</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+/* VOICE: un tract de campagne bien tenu, vif mais lisible.
+   IDEA: le panneau d'affichage du hall B, avec ses tracts et ses résultats placardés.
+   PICTURE: l'événement de la semaine comme une affiche, puis les sondages et la carte du campus en barres.
+   COLOUR and TYPE: encre noire sur blanc, couleurs des listes validées pour les daltoniens ; Archivo Black pour les titres, Archivo pour le texte.
+   LAYOUT: une colonne de 600 px maximum, pensée pour le téléphone. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141414);--panel:light-dark(#f4f4f2,#1f1f1f);--ink:light-dark(#151515,#efefef);--mut:light-dark(#5f5f5f,#a3a3a3);--line:light-dark(#dcdcd8,#343434);
+  --btn:light-dark(#151515,#efefef);--btn-ink:light-dark(#ffffff,#141414);--good:light-dark(#006c10,#0aac23);--bad:light-dark(#b42324,#eb6263);--warn:light-dark(#8a5a00,#d28e05);
+  --c-fse:light-dark(#ec4647,#eb6263);--c-sol:light-dark(#6a4ce2,#9887ef);--c-up:light-dark(#00b894,#00a888);--c-bzh:light-dark(#f2a600,#d28e05);
+  --c-unef:light-dark(#ee7fac,#e24d8b);--c-fage:light-dark(#008a17,#0aac23);--c-uni:light-dark(#257de0,#338ced);--c-coc:light-dark(#f47230,#e76624);
+  --c-autres:light-dark(#9a9a9a,#6f6f6f);--seq:light-dark(#257de0,#338ced)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+#app{max-width:600px;margin:0 auto;padding:16px 16px 56px}
+h1,h2,.hl{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:.15em 0 .4em}
+h1{font-size:clamp(44px,14vw,64px)}
+h2{font-size:24px}
+h3{font-size:16px;font-weight:800;margin:0 0 8px}
+p{margin:.4em 0 .8em}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--seq);outline-offset:2px}
+.kicker{font-size:14px;font-weight:600;color:var(--mut);margin:0}
+.fine{font-size:13px;color:var(--mut)}
+.primary{display:block;width:100%;min-height:48px;margin:18px 0 8px;padding:13px 18px;border:0;border-radius:12px;background:var(--btn);color:var(--btn-ink);font-weight:800}
+.ghost{background:none;border:1px solid var(--line);border-radius:10px;min-height:44px;min-width:44px;padding:8px 12px}
+.ghost.wide{display:block;width:100%}
+.home{padding-top:6vh}
+.lede{font-size:17px}
+.rules{padding-left:18px}.rules li{margin:6px 0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.top h2{margin:0}
+.cards{display:grid;gap:10px}
+.card{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card-h{display:flex;align-items:center;gap:8px;font-size:18px}
+.card-h .mil-n{margin-left:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.tag{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.card p{font-size:14px;margin:0 0 8px}
+.goal{font-size:13px;font-weight:600}
+.hud{position:sticky;top:0;z-index:5;background:var(--bg);margin:-16px -16px 14px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.hud-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wk{font-family:"Archivo Black",sans-serif;font-size:20px}.wk small{font-family:Archivo,sans-serif;font-size:14px;color:var(--mut)}
+.hud-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.hud-stats label{display:block;font-size:11px;color:var(--mut)}
+.hud-stats b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:2px 8px 2px 5px;margin:0 4px 4px 0;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;display:block}
+.chip.big{font-size:14px;padding:4px 10px 4px 6px;margin:0}
+.event{background:var(--panel);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.q{font-weight:800;margin:12px 0 8px}
+.choices{display:grid;gap:8px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px;min-height:44px}
+.choice .lt{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.choices.done .choice{opacity:.7}
+.choices.done .choice.sel{opacity:1;border:2px solid var(--ink)}
+.choices.done .choice.sel .lt{background:var(--ink);color:var(--bg)}
+.who{display:block;margin-top:6px}
+.epi{font-style:italic;color:var(--mut);font-size:14px;margin:12px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+.note{margin:12px 0;padding:11px 13px;border-radius:10px;background:var(--panel);font-size:15px;border:1px solid var(--line)}
+.note.coh{border-left:5px solid var(--good)}.note.mid{border-left:5px solid var(--warn)}.note.inc{border-left:5px solid var(--bad)}
+.note .fx{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.panel{margin:14px 0;padding:14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.panel h3 small{font-weight:400;color:var(--mut)}
+.bil{margin:0;padding-left:18px;font-size:15px}
+/* barres */
+.bars{display:grid;gap:5px;margin-top:8px}
+.brow{display:grid;grid-template-columns:52px minmax(0,1fr) 78px;align-items:center;gap:8px;font-size:13px;min-height:24px}
+.brow.wide{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 62px}
+.brow .bl{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow.me .bl{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.bt{display:block;height:12px;background:var(--line);border-radius:4px;overflow:hidden}
+.bt>span{display:block;height:100%;border-radius:0 4px 4px 0}
+.bv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bv small{color:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;margin:6px 0 4px}
+.ufr-h{font-size:12px;font-weight:800;color:var(--mut);margin:12px 0 4px}
+.srow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:12.5px;min-height:22px}
+.sl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb{display:flex;gap:2px;height:14px}
+.sb span{display:block;height:100%;min-width:2px}
+.sb span:first-child{border-radius:4px 0 0 4px}.sb span:last-child{border-radius:0 4px 4px 0}
+.sv{text-align:right;font-variant-numeric:tabular-nums}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.seat{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px var(--panel)}
+/* planning */
+.budget{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:4px}
+.budget .bt{height:14px}.budget .bt>span{background:var(--ink)}
+.arow{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ai{flex:1;display:grid;gap:4px}.ai small{color:var(--mut);font-size:13px}
+.ai select{font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);max-width:100%}
+.add{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-ink);font-size:24px;font-weight:800;line-height:1}
+.add:disabled{opacity:.3}
+.queue{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.qi{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 10px;font-size:13px}
+.qi small{color:var(--mut)}
+.qi button{border:0;background:none;width:32px;height:32px;border-radius:50%;font-size:18px}
+/* dépôt */
+.depot{display:grid;gap:8px;margin-top:10px}
+.dep{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.dep input{width:22px;height:22px;margin-top:2px;flex:none}
+.dep small{display:block;color:var(--mut);font-size:13px}
+.dep.off{opacity:.55}
+/* boussole */
+.box{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.box summary{font-weight:800;cursor:pointer;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.box .panel{margin:0 -14px;border:0;background:none}
+.compass{width:100%;max-width:340px;display:block;margin:8px auto}
+.compass .ax{stroke:var(--line)}.compass .axl{font-size:9px;fill:var(--mut)}.compass .grp{fill:var(--line);opacity:.6}
+.compass .dl{font-size:9px;font-weight:800;fill:var(--ink)}.compass .ld{stroke:var(--panel);stroke-width:2}.compass .medot{stroke:var(--ink)}
+/* résultats */
+.res{padding-top:3vh}
+.hl{font-size:clamp(28px,8vw,40px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px -16px 4px;padding:4px 16px;position:sticky;top:0;background:var(--bg);z-index:4}
+.tabs button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.tabs button.on{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.verdict{margin:12px 0;padding:14px;border-radius:12px;display:grid;gap:3px;border:2px solid}
+.verdict.win{border-color:var(--good)}.verdict.lose{border-color:var(--bad)}
+.verdict b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px}
+.verdict.win b{color:var(--good)}.verdict.lose b{color:var(--bad)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--line);padding:6px 4px}
+.tbl td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.tbl td:nth-child(n+2),.tbl th:nth-child(n+2){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tip{position:absolute;z-index:20;max-width:260px;background:var(--btn);color:var(--btn-ink);font-size:13px;padding:6px 10px;border-radius:8px;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.bt>span{transition:width .6s ease-out}}
+</style>
+
+<meta name="description" content="Monter une liste aux élections étudiantes de Rennes 2 : tracts, budget et campagne au fil de vingt ans d’actualité, du CPE aux blocages.">
+<meta name="theme-color" content="#000091">
+<link rel="canonical" href="https://utogomaz.github.io/jeux/hall-b/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Utogomaz">
+<meta property="og:title" content="Hall B — élections étudiantes à Rennes 2">
+<meta property="og:description" content="Monter une liste aux élections étudiantes de Rennes 2 : tracts, budget et campagne au fil de vingt ans d’actualité, du CPE aux blocages.">
+<meta property="og:url" content="https://utogomaz.github.io/jeux/hall-b/">
+<meta property="og:image" content="https://utogomaz.github.io/assets/img/hall-b.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div id="app"></div>
+<div id="tip" hidden></div>
+<script>
+// Choix : x,y = position ; bz = rapport à la Bretagne (-1..1) ; vis = visibilité ; tens = tension ; app = bonus ciblés ; mil = coût militant
+var EVENTS = [
+  { id:'cpe', date:'Février 2006', sort:2006.1, title:"Le CPE met le feu à Villejean",
+    text:"Le gouvernement Villepin crée le Contrat première embauche, rompable sans motif pendant deux ans. Rennes 2 est la première fac à entrer en grève : l'AG vote la grève avec blocage jusqu'au retrait.",
+    fx:{ turn:{ ag:0.15, gauche:0.1 }, tension:1 },
+    choices:[
+      { t:"Grève reconductible et blocage jusqu'au retrait !", x:-0.9, y:-0.9, vis:0.4, tens:1 },
+      { t:"Retrait du CPE, mais des manifs sans bloquer les cours", x:-0.35, y:0.25, vis:0.3 },
+      { t:"Le CPE est une chance pour l'emploi des jeunes", x:0.7, y:0.75, vis:0.3 }
+    ],
+    epi:"Avril 2006 : le CPE est retiré. À Villejean, on en parle encore vingt ans après." },
+  { id:'lru', date:'Novembre 2007', sort:2007.9, title:"Loi LRU : l'autonomie divise",
+    text:"La loi Pécresse sur l'autonomie des universités relance les AG. Rennes 2 est bloquée ; le président Marc Gontard fait débloquer le campus avec les forces de l'ordre, ce que les plus mobilisé·es ne lui pardonnent pas.",
+    fx:{ turn:{ ag:0.08 }, tension:1 },
+    choices:[
+      { t:"Abrogation de la LRU, et la police hors de la fac !", x:-0.9, y:-0.8, vis:0.4, tens:1 },
+      { t:"Négocier des garanties sur les moyens et les diplômes", x:-0.3, y:0.4, vis:0.3 },
+      { t:"L'autonomie, enfin ! Les cours doivent reprendre", x:0.65, y:0.8, vis:0.3 }
+    ],
+    epi:"La loi s'applique. Très critiqué, Marc Gontard conserve sa majorité aux élections des conseils de 2008." },
+  { id:'ec2009', date:'Février – avril 2009', sort:2009.2, title:"Les profs en grève, la fac à l'arrêt",
+    text:"Contre la réforme du statut des enseignants-chercheurs et de la formation des enseignants, les universités entrent en grève. Rennes 2 est bloquée des semaines ; le 6 avril, une centaine d'étudiant·es votent la séquestration du président.",
+    fx:{ turn:{ ag:0.1, apol:0.05 }, tension:1 },
+    choices:[
+      { t:"Grève active avec les enseignant·es : cours hors les murs", x:-0.6, y:-0.45, vis:0.35 },
+      { t:"Exiger un rattrapage et des examens qui comptent", x:0.1, y:0.6, vis:0.3 },
+      { t:"Assumer l'action contre la présidence : il faut frapper fort", x:-0.97, y:-1, vis:0.4, tens:2 }
+    ],
+    epi:"Le décret, réécrit, est adopté au printemps. Les semestres sont sauvés de justesse." },
+  { id:'retr2010', date:'Octobre 2010', sort:2010.8, title:"Retraites : la fac fermée",
+    text:"Contre la réforme Woerth des retraites, les AG se multiplient. La présidence ferme Rennes 2 « pour raisons de sécurité » le 14 octobre, puis à nouveau le 19.",
+    fx:{ turn:{ ag:0.08, gauche:0.05 }, tension:1 },
+    choices:[
+      { t:"Fermer la fac, c'est casser la grève : rouvrez, on l'occupe !", x:-0.85, y:-0.75, vis:0.4, tens:1 },
+      { t:"Un cortège étudiant dans l'intersyndicale, avec dispense d'assiduité", x:-0.4, y:0.1, vis:0.3 },
+      { t:"La présidence a raison : la sécurité d'abord", x:0.5, y:0.8, vis:0.25 }
+    ],
+    epi:"La réforme est promulguée en novembre 2010." },
+  { id:'bonnets', date:'Novembre 2013', sort:2013.85, breton:true, title:"Les Bonnets rouges à Quimper",
+    text:"Contre l'écotaxe et les plans sociaux de l'agroalimentaire, des milliers de Bonnets rouges défilent à Quimper le 2 novembre : « Vivre, décider et travailler en Bretagne ». Le même jour, la gauche syndicale manifeste à Carhaix.",
+    fx:{ turn:{ bzh:0.15 } },
+    choices:[
+      { t:"Bonnet rouge sur la tête : la Bretagne doit décider pour elle-même", x:0.0, y:-0.5, bz:1, vis:0.4, app:{ bzh:0.4 } },
+      { t:"À Carhaix avec les syndicats : pas d'union avec le patronat", x:-0.75, y:-0.35, vis:0.3 },
+      { t:"Pas un sujet étudiant : on reste sur la vie du campus", x:0.2, y:0.65, bz:-0.3, vis:0.15 }
+    ],
+    epi:"L'écotaxe, suspendue dès fin octobre 2013, est abandonnée en 2014." },
+  { id:'loitravail', date:'Avril – mai 2016', sort:2016.35, title:"Loi Travail : la Maison du peuple",
+    text:"Barricadée, Rennes 2 est fermée le 7 avril. Le 1er mai, étudiant·es, intermittent·es, syndicalistes et Nuit debout occupent la salle de la Cité, rebaptisée « Maison du peuple », jusqu'à son évacuation le 13 mai.",
+    fx:{ turn:{ ag:0.12, gauche:0.05, apol:0.04 }, tension:1 },
+    choices:[
+      { t:"Occuper, converger, bloquer la ville", x:-0.9, y:-0.85, vis:0.4, tens:2 },
+      { t:"Manifs déclarées et Nuit debout, sans casse", x:-0.45, y:0.0, vis:0.3 },
+      { t:"Assez de dégradations : rendez-nous la fac et le centre-ville", x:0.65, y:0.8, vis:0.3 }
+    ],
+    epi:"La loi est adoptée définitivement en juillet 2016, à coups de 49.3. La salle de la Cité, réoccupée fin mai, est murée." },
+  { id:'nddl', date:'Janvier – avril 2018', sort:2018.1, title:"Notre-Dame-des-Landes",
+    text:"Le 17 janvier, le gouvernement abandonne le projet d'aéroport. En avril, les gendarmes évacuent une partie de la ZAD ; des Rennais·es prennent chaque week-end la route de Nantes.",
+    fx:{ turn:{ ag:0.05, assos:0.05 } },
+    choices:[
+      { t:"Défendre la ZAD : tou·tes à Notre-Dame-des-Landes !", x:-0.85, y:-0.8, vis:0.4, tens:1, app:{ ag:0.15, assos:0.1 } },
+      { t:"Saluer l'abandon, victoire écolo, sans s'y enliser", x:-0.35, y:0.25, vis:0.3, app:{ assos:0.2 } },
+      { t:"L'État de droit doit s'appliquer partout, ZAD comprise", x:0.7, y:0.8, vis:0.3 }
+    ],
+    epi:"Les expulsions cessent au printemps ; certains projets agricoles obtiennent des conventions d'occupation." },
+  { id:'ore', date:'Printemps 2018', sort:2018.3, title:"Parcoursup : quatre mois de blocage",
+    text:"Contre la loi ORE et Parcoursup, Rennes 2 vit au rythme des AG. Mi-avril, l'AG reconduit le blocage et réclame le « 10 améliorable » aux examens. Le 14 mai, les forces de l'ordre évacuent le campus.",
+    fx:{ turn:{ ag:0.12, apol:0.08, droite:0.05 }, tension:2 },
+    choices:[
+      { t:"Le 10 améliorable pour tou·tes, on ne lâche rien !", x:-0.88, y:-0.85, vis:0.4, tens:2 },
+      { t:"Contre la sélection, pour des diplômes qui valent quelque chose", x:-0.3, y:0.3, vis:0.3 },
+      { t:"Pour une orientation qui marche, et la reprise des cours", x:0.6, y:0.85, vis:0.3, app:{ apol:0.1 } }
+    ],
+    epi:"Parcoursup s'installe pour de bon. Les dégâts du printemps sont pris en charge par l'État." },
+  { id:'consult', date:'Octobre 2018', sort:2018.8, title:"Le vote électronique",
+    text:"Après un nouveau blocage voté en AG par une centaine de voix, la présidence d'Olivier David organise une consultation en ligne. Près de 65 % des votant·es choisissent d'étudier sans blocage.",
+    fx:{ turn:{ apol:0.15 }, tension:-1 },
+    choices:[
+      { t:"Seule l'AG est souveraine : boycott du vote en ligne", x:-0.9, y:-0.9, vis:0.35 },
+      { t:"Respecter le résultat, sans renoncer à manifester", x:-0.1, y:0.5, vis:0.3 },
+      { t:"Victoire de la majorité silencieuse !", x:0.6, y:0.9, vis:0.35, app:{ apol:0.15 } }
+    ],
+    epi:"Le précédent est posé : à chaque blocage, la question du vote en ligne revient." },
+  { id:'covid', date:'Hiver 2021', sort:2021.1, title:"Covid : la file d'attente",
+    text:"Cours à distance, petits boulots perdus : la précarité explose. Les repas à 1 € s'ouvrent à tou·tes au Crous et, dès février, des distributions alimentaires s'organisent sur le campus.",
+    fx:{ turn:{ inter:0.15, gauche:0.05 } },
+    choices:[
+      { t:"Organiser des distributions solidaires chaque semaine", x:-0.5, y:-0.1, vis:0.55, mil:-2, app:{ inter:0.35, gauche:0.1 } },
+      { t:"Arracher un fonds d'urgence en conseil d'administration", x:-0.1, y:0.55, vis:0.35, app:{ inter:0.15 } },
+      { t:"Rouvrir les amphis : ne sacrifions pas une génération", x:0.5, y:0.6, vis:0.3, app:{ apol:0.15 } }
+    ],
+    epi:"Aux élections de 2021, la liste qui a tenu les distributions l'emporte avec 70 % des voix." },
+  { id:'molac', date:'Avril – mai 2021', sort:2021.35, breton:true, title:"Loi Molac : Diwan censuré",
+    text:"Le 8 avril, le Parlement adopte la loi Molac sur les langues régionales. Le 21 mai, le Conseil constitutionnel censure l'enseignement immersif, cœur du modèle des écoles Diwan.",
+    fx:{ turn:{ bzh:0.2 } },
+    choices:[
+      { t:"Dans la rue pour Diwan et l'immersion !", x:-0.25, y:-0.35, bz:1, vis:0.4, app:{ bzh:0.45 } },
+      { t:"Soutenir le bilinguisme, dans le cadre de la Constitution", x:0.05, y:0.45, bz:0.4, vis:0.25, app:{ bzh:0.1 } },
+      { t:"La langue de la République est le français", x:0.8, y:0.6, bz:-1, vis:0.3, app:{ bzh:-0.4 } }
+    ],
+    epi:"Fin 2021, une circulaire permet finalement aux écoles immersives de continuer." },
+  { id:'retr2023', date:'Février – mars 2023', sort:2023.15, title:"Retraites : le blocus du hall B",
+    text:"Le 6 février, après l'intervention du député insoumis Louis Boyard dans un hall bondé, l'AG vote le blocage. Les semaines passent, les partiels sont repoussés ; une pétition réclame de pouvoir passer les examens.",
+    fx:{ turn:{ ag:0.12, apol:0.06 }, tension:2 },
+    choices:[
+      { t:"Blocus jusqu'au retrait, 49.3 ou pas !", x:-0.85, y:-0.85, vis:0.4, tens:2 },
+      { t:"Manif le jour J, partiels le lendemain", x:-0.35, y:0.25, vis:0.3 },
+      { t:"Signer la pétition : nos diplômes ne sont pas un otage", x:0.45, y:0.85, vis:0.35, app:{ apol:0.2 } }
+    ],
+    epi:"La réforme passe par 49.3 le 16 mars et est promulguée en avril 2023." },
+  { id:'bat-b', date:'Février – mars 2025', sort:2025.15, title:"Le bâtiment B occupé",
+    text:"Contre la réforme des concours enseignants et le manque de moyens, les AG reprennent. Le 17 mars, l'AG vote le blocage et l'occupation du bâtiment B. Le campus, abîmé, ne rouvre que le 31 mars.",
+    fx:{ turn:{ ag:0.1, apol:0.06, droite:0.04 }, tension:2 },
+    choices:[
+      { t:"Occupation jusqu'à satisfaction", x:-0.9, y:-0.9, vis:0.4, tens:2 },
+      { t:"Des moyens, oui ; les dégradations, non", x:-0.35, y:0.3, vis:0.3 },
+      { t:"Faire payer les dégâts aux bloqueurs", x:0.7, y:0.85, vis:0.3 }
+    ],
+    epi:"La reprise se fait sous tension : une tentative de blocage échoue dès le 1er avril." },
+  { id:'bloquons', date:'Sept. – oct. 2025', sort:2025.75, title:"« Bloquons tout »",
+    text:"Après l'appel du 10 septembre, l'intersyndicale appelle à la grève le 2 octobre. L'Union Pirate, syndicat majoritaire, annonce une nouvelle journée le 10 ; la présidence ferme préventivement le campus de Villejean.",
+    fx:{ turn:{ ag:0.08, gauche:0.05 }, tension:1 },
+    choices:[
+      { t:"Bloquer la ville : rocade, dépôts, fac", x:-0.85, y:-0.8, vis:0.4, tens:1 },
+      { t:"Une fac ouverte pour débattre : non aux fermetures préventives", x:-0.4, y:0.05, vis:0.3 },
+      { t:"Contre la paralysie : la fac doit rester ouverte et neutre", x:0.5, y:0.8, vis:0.3 }
+    ],
+    epi:"Les fermetures préventives deviennent l'arme favorite des présidences face aux blocages." },
+  { id:'frais', date:'Mai 2026', sort:2026.4, title:"« Choose France » : les frais différenciés",
+    text:"Un décret impose qu'au moins 80 % des étudiant·es extra-européen·nes paient les frais majorés (2 895 € en licence). Comme depuis 2019, Rennes 2 annonce qu'elle ne les appliquera pas à la rentrée.",
+    fx:{ turn:{ inter:0.15 } },
+    choices:[
+      { t:"Université ouverte : mobilisation contre le décret !", x:-0.7, y:-0.4, vis:0.4, app:{ inter:0.4 } },
+      { t:"Soutenir la présidence et défendre les exonérations en conseil", x:-0.3, y:0.45, vis:0.3, app:{ inter:0.25 } },
+      { t:"L'attractivité passe par des frais réalistes", x:0.55, y:0.75, vis:0.25, app:{ inter:-0.2 } },
+      { t:"Les étudiant·es français·es d'abord", x:0.95, y:0.5, vis:0.3, app:{ inter:-0.4, nat:0.2 } }
+    ],
+    epi:"Le bras de fer entre l'université et le ministère se poursuit." }
+];
+
+var FINAL_EVENT = { id:'lycees', date:'Octobre 2026', sort:2026.78, title:"Lycéen·nes et facs, même combat ?",
+  text:"Parti des lycées mi-septembre pour réclamer des moyens, le mouvement gagne les facs le 1er octobre, jusqu'à 90 % d'universités perturbées selon les syndicats. Le 12 octobre, des chaises empilées ferment encore les bâtiments de Rennes 2.",
+  fx:{ turn:{ ag:0.12, gauche:0.08, apol:0.05 }, tension:2 },
+  choices:[
+    { t:"Grève reconductible aux côtés des lycéen·nes", x:-0.85, y:-0.8, vis:0.4, tens:2 },
+    { t:"Porter la plateforme des 10 mesures d'urgence et négocier", x:-0.25, y:0.3, vis:0.35 },
+    { t:"Non aux blocus : on vient en cours pour étudier", x:0.65, y:0.8, vis:0.35, app:{ apol:0.1 } }
+  ],
+  epi:"À six mois de la présidentielle, la jeunesse est redevenue un enjeu. Place au vote." };
+
+var INCIDENTS = [
+  { t:"Vos affiches du hall B ont été recouvertes dans la nuit.", vis:-0.08 },
+  { t:"Votre vidéo sur les loyers à Villejean tourne sur Insta.", vis:0.22 },
+  { t:"Trois militant·es claquent la porte après une réunion houleuse.", mil:-3 },
+  { t:"Débat des listes en amphi B8 : votre tête de liste marque des points.", vis:0.18 },
+  { t:"Débat des listes : votre tête de liste s'emmêle sur la CVEC.", vis:-0.1 },
+  { t:"Ouest-France cite votre liste dans un article sur la campagne.", vis:0.15 },
+  { t:"Le métro est en panne à Villejean-Université : campus désert.", turnAll:-0.03 },
+  { t:"Une crêpe-party improvisée devant le Tambour ramène trois bénévoles.", mil:3 },
+  { t:"Crachin breton toute la semaine : personne ne prend vos tracts.", vis:-0.05 },
+  { t:"Une asso de filière appelle à voter pour vous.", vis:0.15 }
+];
+
+// ===== Hall B v2 — moteur (sans DOM) =====
+var NB_SEMAINES = 6;
+var H_PAR_MILITANT = 4;          // heures de campagne par militant·e et par semaine
+var CANDIDATS_PAR_MILITANT = 1.5; // militant·es + proches prêt·es à figurer sur une liste
+var CROUS_EXT_VOTANTS = 8500;     // votant·es des autres campus bretons au scrutin Crous
+
+var UFRS = [
+  { id:'alc',   name:'Arts, lettres, communication', short:'ALC',     seats:6 },
+  { id:'lang',  name:'Langues',                      short:'Langues', seats:6 },
+  { id:'sh',    name:'Sciences humaines',            short:'SH',      seats:6 },
+  { id:'ss',    name:'Sciences sociales',            short:'SS',      seats:6 },
+  { id:'staps', name:'Activités physiques et sportives', short:'STAPS', seats:4 }
+];
+// effectifs approximatifs (≈ 22 000 étudiant·es) ; x : gauche→droite, y : mobilisé→institution
+var DEPTS = [
+  { id:'ap',   ufr:'alc',  name:'Arts plastiques',            n:900,  x:-0.5, y:-0.4, tf:1.1 },
+  { id:'as',   ufr:'alc',  name:'Arts du spectacle',          n:1400, x:-0.5, y:-0.4, tf:1.2 },
+  { id:'hda',  ufr:'alc',  name:"Histoire de l'art", n:950,  x:-0.1, y:0.1 },
+  { id:'let',  ufr:'alc',  name:'Lettres',                    n:1050, x:-0.3, y:-0.1 },
+  { id:'mus',  ufr:'alc',  name:'Musique',                    n:500,  x:-0.2, y:0.0 },
+  { id:'ic',   ufr:'alc',  name:'Info-com',  n:900,  x:0.0,  y:0.3 },
+  { id:'ang',  ufr:'lang', name:'Anglais',                    n:1500, x:-0.1, y:0.2 },
+  { id:'lea',  ufr:'lang', name:'LEA',                        n:1600, x:0.3,  y:0.5, tf:0.8 },
+  { id:'esp',  ufr:'lang', name:'Espagnol',                   n:700,  x:-0.3, y:0.0 },
+  { id:'all',  ufr:'lang', name:'Allemand',                   n:250,  x:0.0,  y:0.2 },
+  { id:'ita',  ufr:'lang', name:'Italien',                    n:220,  x:-0.1, y:0.1 },
+  { id:'por',  ufr:'lang', name:'Portugais',                  n:110,  x:-0.2, y:0.0, it:0.3 },
+  { id:'rus',  ufr:'lang', name:'Russe',                      n:120,  x:0.1,  y:0.2, it:0.2 },
+  { id:'ara',  ufr:'lang', name:'Arabe',                      n:220,  x:-0.3, y:0.0, it:0.6 },
+  { id:'chi',  ufr:'lang', name:'Chinois',                    n:260,  x:0.0,  y:0.4, it:0.6 },
+  { id:'bre',  ufr:'lang', name:'Breton et celtique',         n:180,  x:-0.3, y:-0.3, bz:1, tf:1.4 },
+  { id:'psy',  ufr:'sh',   name:'Psychologie',                n:2800, x:-0.1, y:0.3, tf:0.9 },
+  { id:'sde',  ufr:'sh',   name:"Sciences de l'éduc.",    n:1000, x:-0.3, y:0.1 },
+  { id:'soc',  ufr:'sh',   name:'Sociologie',                 n:1100, x:-0.6, y:-0.5, tf:1.3 },
+  { id:'his',  ufr:'ss',   name:'Histoire',                   n:1800, x:0.0,  y:0.0 },
+  { id:'geo',  ufr:'ss',   name:'Géographie',   n:1100, x:-0.4, y:-0.2 },
+  { id:'aes',  ufr:'ss',   name:'AES',                        n:950,  x:0.2,  y:0.4 },
+  { id:'mia',  ufr:'ss',   name:'MIASHS',                     n:400,  x:0.1,  y:0.5 },
+  { id:'sta',  ufr:'staps',name:'STAPS',                      n:2000, x:0.45, y:0.6, tf:0.8 }
+];
+var DOCTORANTS = { alc:160, lang:100, sh:150, ss:190, staps:50 };
+
+var SCRUTINS = [
+  { id:'ca',    name:"Conseil d'administration", short:'CA',    seats:6,  cost:15 },
+  { id:'cfvu',  name:'Commission formation et vie universitaire', short:'CFVU', seats:16, cost:20 },
+  { id:'cr',    name:'Commission de la recherche (doctorant·es)', short:'CR', seats:4, cost:10, doct:true },
+  { id:'crous', name:'CA du Crous Rennes-Bretagne', short:'Crous', seats:7,  cost:15 }
+].concat(UFRS.map(function (u) { return { id:'ufr_' + u.id, ufr:u.id, name:'Conseil d’UFR ' + u.short, short:u.short, seats:u.seats, cost:8 }; }));
+
+// ordre politique (gauche → droite) = ordre d'affichage
+var LISTS = [
+  { id:'fse', name:'FSE', short:'FSE', x:-0.95, y:-0.95, b:0.05, vis:0.85, mil:14, doct:1,
+    w:{ alc:0.25, lang:0.1, sh:0.3, ss:0.3, staps:0.05 },
+    tag:'Syndicalisme révolutionnaire, maoïste',
+    desc:"Fédération syndicale étudiante, d'inspiration maoïste. Pilier des AG et des piquets, discipline de fer, petit électorat très mobilisé.",
+    goalTxt:'1 siège au CA et 1 élu·e en conseil d’UFR', soiree:'Projection-débat' },
+  { id:'sol', name:'Solidaires étudiant·es', short:'SOL', x:-0.8, y:-0.7, b:0.1, vis:1.05, mil:28, doct:4,
+    w:{ alc:0.3, lang:0.15, sh:0.3, ss:0.2, staps:0.05 },
+    tag:'Syndicalisme de lutte, libertaire',
+    desc:"Syndicalisme de lutte et autogestionnaire, sensibilité libertaire. L'AG est souveraine, les chefs sont suspects.",
+    goalTxt:'Dépasser 14 % à la CFVU', soiree:'Concert de soutien' },
+  { id:'up', name:'Union Pirate', short:'UP', x:-0.6, y:-0.25, b:0.15, vis:2.3, mil:70, doct:6,
+    w:{ alc:0.28, lang:0.2, sh:0.25, ss:0.2, staps:0.07 },
+    tag:'Gauche alternative, écolo, féministe',
+    desc:"Syndicat local né à Rennes 2 (ex-Alliance rebelle, puis Armée de Dumbledore). Majoritaire depuis 2021 : vous partez favori·tes.",
+    goalTxt:'Majorité absolue des voix au CA', soiree:'Soirée pirate au Tambour' },
+  { id:'bzh', name:'Breizh Dieub', short:'BZH', x:-0.35, y:-0.3, b:1, vis:0.55, mil:12, doct:1,
+    w:{ alc:0.2, lang:0.4, sh:0.15, ss:0.2, staps:0.05 },
+    tag:'Indépendantistes bretons, à gauche',
+    desc:"Étudiant·es indépendantistes (liste fictive), plutôt à gauche. Une Bretagne qui décide d'elle-même, Loire-Atlantique comprise.",
+    goalTxt:'1 siège à la CFVU et en tête en Breton et celtique', soiree:'Fest-noz de soutien' },
+  { id:'unef', name:'UNEF', short:'UNEF', x:-0.42, y:0.18, b:0.05, vis:1.25, mil:22, doct:2,
+    w:{ alc:0.2, lang:0.2, sh:0.25, ss:0.25, staps:0.1 },
+    tag:'Gauche réformiste',
+    desc:"Le vieux syndicat national de la gauche étudiante. Manifester, oui ; négocier, aussi. Concurrencé sur sa gauche.",
+    goalTxt:'1 siège au CA et devant la FAGE à la CFVU', soiree:'Apéro militant' },
+  { id:'fage', name:'FAGE', short:'FAGE', x:0.12, y:0.72, b:0.05, vis:1.15, mil:45, doct:2,
+    w:{ alc:0.15, lang:0.25, sh:0.2, ss:0.15, staps:0.25 },
+    tag:'Associatif, réformiste, « apolitique »',
+    desc:"Fédération d'associations de filière. Se veut apolitique et constructive ; ses adversaires la disent macron-compatible. Forte là où les assos sont fortes.",
+    goalTxt:'4 sièges à la CFVU et en tête en STAPS', soiree:'Soirée inter-assos' },
+  { id:'uni', name:'UNI', short:'UNI', x:0.62, y:0.78, b:0.0, vis:0.9, mil:16, doct:1,
+    w:{ alc:0.1, lang:0.25, sh:0.15, ss:0.3, staps:0.2 },
+    tag:'Droite universitaire, proche LR',
+    desc:"La droite universitaire historique, proche des Républicains. Contre les blocages, pour la fac « qui fonctionne ». À Rennes 2, on joue à l'extérieur.",
+    goalTxt:'Dépasser 12 % à la CFVU et 1 siège au Crous', soiree:'Conférence-débat' },
+  { id:'coc', name:'La Cocarde étudiante', short:'COC', x:0.92, y:0.55, b:0.0, vis:0.6, mil:7, doct:0,
+    w:{ alc:0.1, lang:0.25, sh:0.15, ss:0.3, staps:0.2 },
+    tag:'Droite nationale, proche RN',
+    desc:"Droite nationale, classée à l'extrême droite. Sept militant·es au départ : il faudra recruter rien que pour déposer une liste complète. Mode difficile.",
+    goalTxt:'1 siège à la CFVU', soiree:'Conférence au local' }
+];
+
+var GROUPS = [
+  { id:'ag',     name:"Habitué·es des AG",          x:-0.85, y:-0.85, b:0.15, w:0.045, t:0.32 },
+  { id:'gauche', name:"Gauche étudiante",           x:-0.55, y:-0.15, b:0.15, w:0.235, t:0.11 },
+  { id:'assos',  name:"Écolos & associatif·ves",    x:-0.25, y:0.3,   b:0.1,  w:0.14,  t:0.08 },
+  { id:'inter',  name:"Internationaux & précaires", x:-0.45, y:0.15,  b:0.0,  w:0.09,  t:0.04 },
+  { id:'apol',   name:"« Je veux mes partiels »",   x:0.15,  y:0.8,   b:0.05, w:0.32,  t:0.035 },
+  { id:'droite', name:"Droite & libéraux",          x:0.6,   y:0.7,   b:0.05, w:0.09,  t:0.08 },
+  { id:'nat',    name:"Droite nationale",           x:0.9,   y:0.5,   b:0.0,  w:0.02,  t:0.12 },
+  { id:'bzh',    name:"Bretonnant·es",              x:-0.35, y:-0.25, b:1,    w:0.04,  t:0.16 }
+];
+var CROUS_EXT = { fage:30, up:12, unef:12, sol:8, uni:12, coc:5, fse:2, bzh:4, autres:15 };
+
+// ---------- actions (coût en heures militantes) ----------
+var ACTIONS = [
+  { id:'tract',  t:'Tractage devant un bâtiment', h:20, target:'ufr',  d:'Visibilité dans une UFR' },
+  { id:'amphi',  t:'Passage en amphi',            h:6,  target:'dept', d:'Fort effet, dans un seul département' },
+  { id:'stand',  t:'Stand au hall B',             h:30, target:null,   d:'Visibilité partout, +1 recrue' },
+  { id:'affiche',t:"Collage d'affiches",          h:25, target:null,   d:'Visibilité partout' },
+  { id:'reunion',t:'Réunion publique',            h:40, target:null,   d:'Convainc et mobilise votre base' },
+  { id:'recrute',t:'Permanence de recrutement',   h:25, target:null,   d:'Nouvelles et nouveaux militant·es' },
+  { id:'soiree', t:'Soirée de soutien',           h:50, target:null,   d:'Moral +, recrues, base mobilisée' },
+  { id:'phoning',t:'Relances et phoning',         h:30, target:null,   d:'Fait voter vos sympathisant·es', late:true }
+];
+
+// ---------- utilitaires ----------
+function rnd(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function dist(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function shuffle(arr, R) { for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
+function byId(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; }
+function DEF(id) { return byId(LISTS, id); }
+function gain(cur, g, cap) { return g > 0 ? g * Math.max(0.35, 1 - cur / (cap || 8)) : g; }
+
+// composition politique d'un département
+function deptMix(d) {
+  var m = {}, s = 0;
+  GROUPS.forEach(function (g) {
+    var k = g.w * Math.exp(1.3 * (g.x * d.x + g.y * d.y));
+    if (g.id === 'bzh') k *= 1 + 11 * (d.bz || 0);
+    if (g.id === 'inter') k *= 1 + 3 * (d.it || 0);
+    m[g.id] = k; s += k;
+  });
+  for (var k2 in m) m[k2] /= s;
+  return m;
+}
+DEPTS.forEach(function (d) { d.mix = deptMix(d); });
+
+// ---------- état ----------
+function newGame(playerId, seed) {
+  var R = rnd(seed || Date.now());
+  var lists = LISTS.map(function (l) {
+    var aff = {}, vis = {}, db = {};
+    GROUPS.forEach(function (g) { aff[g.id] = 0; });
+    UFRS.forEach(function (u) { vis[u.id] = Math.max(0.1, l.vis + 0.7 * (l.w[u.id] * 5 - 1)); });
+    DEPTS.forEach(function (d) { db[d.id] = 0; });
+    return { id:l.id, x:l.x, y:l.y, b:l.b, aff:aff, vis:vis, db:db, mil:l.mil, doct:l.doct, moral:1, push:0, filed:{} };
+  });
+  var turn = {}; GROUPS.forEach(function (g) { turn[g.id] = 1; });
+  var pool = shuffle(EVENTS.slice(), R);
+  var picked = pool.slice(0, NB_SEMAINES - 1);
+  if (!picked.some(function (e) { return e.breton; })) picked[picked.length - 1] = pool.filter(function (e) { return e.breton; })[0];
+  picked.sort(function (a, b) { return a.sort - b.sort; });
+  picked.push(FINAL_EVENT);
+  return { R:R, player:playerId, lists:lists, turn:turn, tension:0, week:0, events:picked, filedDone:false };
+}
+function L(st, id) { return byId(st.lists, id); }
+function hours(l) { return Math.round(l.mil * H_PAR_MILITANT * l.moral); }
+function pool(l) { return Math.floor(l.mil * CANDIDATS_PAR_MILITANT); }
+function candidates(l, sc) {
+  if (sc.doct) return l.doct;
+  if (sc.ufr) return Math.floor(pool(l) * DEF(l.id).w[sc.ufr]);
+  return pool(l);
+}
+function canFile(l, sc) { return candidates(l, sc) >= sc.seats; } // listes incomplètes : au moins la moitié de 2 × sièges
+
+// ---------- événements ----------
+function applyChoice(st, l, ch, isPlayer) {
+  var def = DEF(l.id), d0 = dist(ch, def), bz = ch.bz || 0;
+  if (l.id === 'bzh') d0 += (bz < 0 ? 1.2 : bz > 0 ? -0.4 : 0.35);
+  var coh = d0 < 0.75 ? 'coh' : d0 < 1.25 ? 'mid' : 'inc';
+  var mult = coh === 'coh' ? 1 : coh === 'mid' ? 0.7 : 0.3;
+  var dv = 0.5 * (ch.vis || 0.3) * mult;
+  UFRS.forEach(function (u) { l.vis[u.id] = clamp(l.vis[u.id] + gain(l.vis[u.id], dv), 0, 6); });
+  l.x += (ch.x - l.x) * (isPlayer ? 0.2 : 0.05);
+  l.y += (ch.y - l.y) * (isPlayer ? 0.2 : 0.05);
+  if (bz > 0 && l.id !== 'bzh') l.b = clamp(l.b + 0.12 * bz, 0, 1);
+  if (bz < 0 && l.id !== 'bzh') l.b = clamp(l.b + 0.08 * bz, -0.3, 1);
+  GROUPS.forEach(function (g) { l.aff[g.id] += 0.11 * Math.max(0, 1 - dist(g, ch)); });
+  if (ch.app) for (var k in ch.app) l.aff[k] += 0.6 * ch.app[k];
+  var before = l.mil;
+  var pct = coh === 'coh' ? 0.02 : coh === 'mid' ? 0 : -0.08;
+  l.mil = Math.max(2, Math.round(l.mil * (1 + pct)));
+  if (ch.mil) l.moral = clamp(l.moral + 0.05 * ch.mil, 0.5, 1.3);
+  if (coh === 'inc') l.moral = clamp(l.moral - 0.1, 0.5, 1.3);
+  if (coh === 'coh') l.moral = clamp(l.moral + 0.05, 0.5, 1.3);
+  return { coh:coh, dv:dv, dm:l.mil - before };
+}
+function aiPick(st, l, ev) {
+  var def = DEF(l.id), ref = { x:0.7 * def.x + 0.3 * l.x, y:0.7 * def.y + 0.3 * l.y }, best = 0, bs = 1e9;
+  ev.choices.forEach(function (c, i) {
+    var s = dist(c, ref) + (st.R() - 0.5) * 0.3;
+    if (l.id === 'bzh') s -= (c.bz || 0) * 0.6;
+    if (s < bs) { bs = s; best = i; }
+  });
+  return best;
+}
+function playEvent(st, choiceIdx) {
+  var ev = st.events[st.week];
+  if (ev.fx) {
+    if (ev.fx.turn) for (var k in ev.fx.turn) st.turn[k] += 0.6 * ev.fx.turn[k];
+    if (ev.fx.tension) st.tension = Math.max(0, st.tension + ev.fx.tension);
+  }
+  var res = { picks:{} };
+  st.lists.forEach(function (l) {
+    var idx = l.id === st.player ? choiceIdx : aiPick(st, l, ev);
+    res.picks[l.id] = idx;
+    var r = applyChoice(st, l, ev.choices[idx], l.id === st.player);
+    if (l.id === st.player) { res.coh = r.coh; res.dv = r.dv; res.dm = r.dm; }
+    if (ev.choices[idx].tens) st.tension += ev.choices[idx].tens * (l.id === st.player ? 0.6 : 0.25);
+  });
+  return res;
+}
+
+// ---------- semaine de campagne ----------
+function nearestGroups(l, n) {
+  return GROUPS.slice().sort(function (a, b) {
+    return (dist(a, l) - (l.b > 0.5 ? a.b : 0)) - (dist(b, l) - (l.b > 0.5 ? b.b : 0));
+  }).slice(0, n);
+}
+function aiPlan(st, l) {
+  var H = hours(l), plan = [], late = st.week >= NB_SEMAINES - 2, def = DEF(l.id);
+  var share = late ? { tract:0.45, amphi:0.2, recrute:0.05, phoning:0.3 } : { tract:0.6, amphi:0.2, recrute:0.2, phoning:0 };
+  UFRS.forEach(function (u) { plan.push({ a:'tract', target:u.id, h:H * share.tract * def.w[u.id] }); });
+  var depts = DEPTS.slice().sort(function () { return st.R() - 0.5; }).slice(0, 4);
+  depts.forEach(function (d) { plan.push({ a:'amphi', target:d.id, h:H * share.amphi / 4 }); });
+  plan.push({ a:'recrute', h:H * share.recrute });
+  if (share.phoning) plan.push({ a:'phoning', h:H * share.phoning });
+  return plan;
+}
+// effet d'un plan : rendements décroissants (racine carrée des heures par cible)
+function applyPlan(st, l, plan) {
+  var agg = {}, out = { recruits:0, moral:0, groups:null };
+  plan.forEach(function (p) { var k = p.a + '|' + (p.target || ''); agg[k] = (agg[k] || 0) + p.h; });
+  var used = 0;
+  for (var k in agg) {
+    var a = k.split('|')[0], tg = k.split('|')[1], h = agg[k], A = byId(ACTIONS, a), u = Math.sqrt(h / A.h);
+    used += h;
+    if (a === 'tract') l.vis[tg] = clamp(l.vis[tg] + gain(l.vis[tg], 0.1 * u), 0, 6);
+    if (a === 'amphi') l.db[tg] = clamp(l.db[tg] + 0.14 * u * Math.max(0.3, 1 - l.db[tg]), 0, 1.5);
+    if (a === 'stand' || a === 'affiche') {
+      UFRS.forEach(function (x) { l.vis[x.id] = clamp(l.vis[x.id] + gain(l.vis[x.id], 0.045 * u), 0, 6); });
+      if (a === 'stand') out.recruits += Math.round(u);
+    }
+    if (a === 'reunion') {
+      out.groups = nearestGroups(l, 2).map(function (g) { l.aff[g.id] += 0.12 * u; st.turn[g.id] += 0.015 * u; return g.name; });
+    }
+    if (a === 'recrute') {
+      var avg = 0; UFRS.forEach(function (x) { avg += l.vis[x.id] / UFRS.length; });
+      out.recruits += Math.round(u * (1 + avg * 0.4) * (0.7 + 0.6 * st.R()));
+    }
+    if (a === 'soiree') {
+      out.moral += 0.12 * u; out.recruits += Math.round(1.5 * u);
+      nearestGroups(l, 2).forEach(function (g) { st.turn[g.id] += 0.015 * u; });
+    }
+    if (a === 'phoning') l.push = clamp(l.push + 0.05 * u, 0, 0.3);
+  }
+  var H = hours(l);
+  // fatigue / repos
+  if (used > 0.9 * H) out.moral -= 0.06; else if (used < 0.6 * H) out.moral += 0.06;
+  l.moral = clamp(l.moral + out.moral, 0.5, 1.3);
+  var before = l.mil;
+  l.mil = Math.max(2, Math.round(l.mil * 0.97) + out.recruits); // départs : partiels, stages, lassitude
+  if (st.R() < 0.15) l.doct += 1;
+  out.dm = l.mil - before; out.used = used;
+  return out;
+}
+function playWeek(st, playerPlan) {
+  var out = null;
+  st.lists.forEach(function (l) {
+    var o = applyPlan(st, l, l.id === st.player ? playerPlan : aiPlan(st, l));
+    if (l.id === st.player) out = o;
+  });
+  var me = L(st, st.player);
+  if (st.R() < 0.45) {
+    var inc = INCIDENTS[Math.floor(st.R() * INCIDENTS.length)];
+    if (inc.vis) UFRS.forEach(function (u) { me.vis[u.id] = clamp(me.vis[u.id] + inc.vis, 0, 6); });
+    if (inc.mil) me.mil = Math.max(2, me.mil + inc.mil);
+    if (inc.turnAll) for (var k in st.turn) st.turn[k] += inc.turnAll;
+    out.incident = inc;
+  }
+  for (var g in st.turn) st.turn[g] = 1 + (st.turn[g] - 1) * 0.75;
+  st.tension *= 0.8;
+  st.week++;
+  return out;
+}
+function fileLists(st, playerChoice) {
+  st.lists.forEach(function (l) {
+    SCRUTINS.forEach(function (sc) {
+      var ok = canFile(l, sc);
+      l.filed[sc.id] = l.id === st.player ? (ok && !!playerChoice[sc.id]) : ok;
+    });
+  });
+  st.filedDone = true;
+}
+
+// ---------- vote ----------
+function utilities(st, g, d, ids) {
+  return ids.map(function (id) {
+    var l = L(st, id);
+    return Math.exp(1.5 * (0.85 * l.vis[d.ufr] + l.db[d.id] + l.aff[g.id] - 2.3 * dist(g, l) +
+      1.3 * g.b * Math.max(0, l.b) - 0.4 * (1 - g.b) * Math.max(0, l.b - 0.5)));
+  });
+}
+function groupTurnout(st, g) {
+  var t = g.t * st.turn[g.id];
+  if (g.id === 'apol') t *= 1 + st.tension * 0.05;
+  if (g.id === 'droite') t *= 1 + st.tension * 0.035;
+  if (g.id === 'ag') t *= 1 + st.tension * 0.01;
+  return clamp(t, 0.005, 0.85);
+}
+// votes par département et par liste, pour un ensemble de listes candidates
+function voteDept(st, d, ids, opt) {
+  opt = opt || {};
+  var res = {}, voters = 0, N = opt.n || d.n;
+  ids.forEach(function (id) { res[id] = 0; });
+  GROUPS.forEach(function (g) {
+    var mix = opt.mix ? opt.mix[g.id] : d.mix[g.id];
+    var v = N * mix * groupTurnout(st, g) * (d.tf || 1) * (opt.tf || 1);
+    voters += v;
+    var us = utilities(st, g, d, ids), s = 0;
+    us.forEach(function (u) { s += u; });
+    ids.forEach(function (id, i) { res[id] += v * us[i] / s; });
+  });
+  // relances : vos sympathisant·es votent davantage
+  ids.forEach(function (id) { var p = L(st, id).push; if (p) { voters += res[id] * p; res[id] *= 1 + p; } });
+  return { votes:res, voters:voters, inscrits:N };
+}
+function sumVotes(parts, ids) {
+  var v = {}, voters = 0, ins = 0;
+  ids.forEach(function (id) { v[id] = 0; });
+  parts.forEach(function (p) { voters += p.voters; ins += p.inscrits; for (var k in p.votes) v[k] += p.votes[k]; });
+  return { votes:v, voters:voters, inscrits:ins };
+}
+function pctOf(votes) { var t = 0, p = {}; for (var k in votes) t += votes[k]; for (var k2 in votes) p[k2] = t ? 100 * votes[k2] / t : 0; return p; }
+
+function fieldFor(st, scId) {
+  return st.lists.filter(function (l) { return st.filedDone ? l.filed[scId] : canFile(l, byId(SCRUTINS, scId)); }).map(function (l) { return l.id; });
+}
+function seatCap(st, id, sc) { if (id === 'autres') return 99; return Math.floor(candidates(L(st, id), sc) / 2) || 0; }
+
+// proportionnelle au plus fort reste (conseils de l'université) ou à la plus forte moyenne (Crous), avec plafond = candidat·es / 2
+function allocate(votes, seats, method, caps) {
+  var ids = Object.keys(votes).filter(function (k) { return votes[k] > 0; }), tot = 0, s = {};
+  ids.forEach(function (k) { tot += votes[k]; s[k] = 0; });
+  Object.keys(votes).forEach(function (k) { s[k] = 0; });
+  if (!tot) return s;
+  var q = tot / seats, used = 0;
+  ids.forEach(function (k) { s[k] = Math.min(Math.floor(votes[k] / q), caps[k]); used += s[k]; });
+  while (used < seats) {
+    var best = null, bv = -1;
+    ids.forEach(function (k) {
+      if (s[k] >= caps[k]) return;
+      var v = method === 'moyenne' ? votes[k] / (s[k] + 1) : votes[k] / q - s[k];
+      if (v > bv) { bv = v; best = k; }
+    });
+    if (!best) break;
+    s[best]++; used++;
+  }
+  return s;
+}
+
+function election(st) {
+  var out = { scrutins:{}, depts:{} };
+  var all = LISTS.map(function (l) { return l.id; });
+  // vote « toutes listes » par département (pour les statistiques)
+  DEPTS.forEach(function (d) { out.depts[d.id] = voteDept(st, d, fieldFor(st, 'ca').length ? fieldFor(st, 'ca') : all); });
+  SCRUTINS.forEach(function (sc) {
+    var ids = fieldFor(st, sc.id), parts = [];
+    if (!ids.length) { out.scrutins[sc.id] = { votes:{}, pct:{}, seats:{}, voters:0, inscrits:0 }; return; }
+    if (sc.doct) {
+      UFRS.forEach(function (u) {
+        var ds = DEPTS.filter(function (d) { return d.ufr === u.id; }), mix = {};
+        GROUPS.forEach(function (g) { mix[g.id] = 0; });
+        var n = 0; ds.forEach(function (d) { n += d.n; });
+        ds.forEach(function (d) { GROUPS.forEach(function (g) { mix[g.id] += d.mix[g.id] * d.n / n; }); });
+        mix.gauche *= 1.4; mix.assos *= 1.3; mix.apol *= 0.6; var s = 0; for (var k in mix) s += mix[k]; for (var k2 in mix) mix[k2] /= s;
+        parts.push(voteDept(st, { id:ds[0].id, ufr:u.id }, ids, { n:DOCTORANTS[u.id], mix:mix, tf:1.6 }));
+      });
+    } else {
+      DEPTS.forEach(function (d) {
+        if (sc.ufr && d.ufr !== sc.ufr) return;
+        parts.push(voteDept(st, d, ids, sc.id === 'crous' ? { tf:0.85 } : null));
+      });
+    }
+    var r = sumVotes(parts, ids);
+    if (sc.id === 'crous') {
+      r.r2 = {}; for (var k in r.votes) r.r2[k] = r.votes[k];
+      var ext = {}, es = 0, me = L(st, st.player), avg = 0;
+      UFRS.forEach(function (u) { avg += me.vis[u.id] / UFRS.length; });
+      for (var e in CROUS_EXT) { if (e !== 'autres' && ids.indexOf(e) < 0) continue; ext[e] = CROUS_EXT[e] * (e === st.player ? 0.7 + 0.15 * avg : 1); es += ext[e]; }
+      for (var e2 in ext) { r.votes[e2] = (r.votes[e2] || 0) + CROUS_EXT_VOTANTS * ext[e2] / es; }
+      r.voters += CROUS_EXT_VOTANTS; r.inscrits = 143000;
+    }
+    var caps = {}; Object.keys(r.votes).forEach(function (k) { caps[k] = seatCap(st, k, sc); });
+    r.seats = allocate(r.votes, sc.seats, sc.id === 'crous' ? 'moyenne' : 'reste', caps);
+    r.pct = pctOf(r.votes);
+    out.scrutins[sc.id] = r;
+  });
+  return out;
+}
+// sondage rapide : score central estimé et par UFR, avec bruit
+function poll(st, noise) {
+  var ids = LISTS.map(function (l) { return l.id; }).filter(function (id) { return !st.filedDone || L(st, id).filed.ca || id === st.player; });
+  var parts = DEPTS.map(function (d) { return voteDept(st, d, ids); });
+  var tot = sumVotes(parts, ids), byUfr = {}, byDept = {};
+  UFRS.forEach(function (u) { byUfr[u.id] = pctOf(sumVotes(parts.filter(function (p, i) { return DEPTS[i].ufr === u.id; }), ids).votes); });
+  DEPTS.forEach(function (d, i) { byDept[d.id] = pctOf(parts[i].votes); });
+  var p = pctOf(tot.votes);
+  if (noise) for (var k in p) p[k] = Math.max(0.3, p[k] + (st.R() - 0.5) * 2 * noise);
+  return { pct:p, byUfr:byUfr, byDept:byDept, part:100 * tot.voters / tot.inscrits };
+}
+
+function goalCheck(st, E) {
+  var id = st.player, S = E.scrutins, s = function (sc) { return (S[sc].seats || {})[id] || 0; };
+  var firstIn = function (votes) { var b = null, bv = -1; for (var k in votes) if (votes[k] > bv) { bv = votes[k]; b = k; } return b; };
+  if (id === 'up') return (S.ca.pct.up || 0) > 50;
+  if (id === 'unef') return s('ca') >= 1 && (S.cfvu.votes.unef || 0) > (S.cfvu.votes.fage || 0);
+  if (id === 'fse') { var u = 0; UFRS.forEach(function (x) { u += s('ufr_' + x.id); }); return s('ca') >= 1 && u >= 1; }
+  if (id === 'sol') return (S.cfvu.pct.sol || 0) > 14;
+  if (id === 'fage') return s('cfvu') >= 4 && firstIn(E.depts.sta.votes) === 'fage';
+  if (id === 'uni') return (S.cfvu.pct.uni || 0) > 12 && s('crous') >= 1;
+  if (id === 'coc') return s('cfvu') >= 1;
+  if (id === 'bzh') return s('cfvu') >= 1 && firstIn(E.depts.bre.votes) === 'bzh';
+}
+function totalSeats(E, id) { var n = 0; for (var k in E.scrutins) n += (E.scrutins[k].seats || {})[id] || 0; return n; }
+
+</script>
+<script>
+// ===== Hall B v2 — interface =====
+{
+  const app = document.getElementById('app');
+  const tip = document.getElementById('tip');
+  let st = null, phase = 'home', evRes = null, weekOut = null, lastPoll = null, evIdx = 0, queue = [], resTab = 'bilan', E = null;
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  const IDS = LISTS.map(l => l.id);
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const fmt = (n, d = 1) => n.toFixed(d).replace('.', ',');
+  const col = id => 'var(--c-' + id + ')';
+  const nameOf = id => id === 'autres' ? 'Autres listes' : DEF(id).name;
+  const shortOf = id => id === 'autres' ? 'Autres' : DEF(id).short;
+  const chip = (id, big) => '<span class="chip' + (big ? ' big' : '') + '"><i style="background:' + col(id) + '"></i>' + esc(shortOf(id)) + '</span>';
+  const h = html => { app.innerHTML = html; window.scrollTo(0, 0); };
+  const on = (sel, ev, fn) => app.querySelectorAll(sel).forEach(el => el.addEventListener(ev, fn));
+  const ufrName = id => byId(UFRS, id).short;
+
+  // ---------- infobulle (survol ou toucher) ----------
+  function showTip(e) {
+    const t = e.target.closest('[data-tip]');
+    if (!t) { tip.hidden = true; return; }
+    tip.textContent = t.getAttribute('data-tip'); tip.hidden = false;
+    const r = t.getBoundingClientRect(), w = tip.offsetWidth;
+    tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, (e.clientX || r.left + r.width / 2) - w / 2)) + 'px';
+    tip.style.top = (r.top + window.scrollY - tip.offsetHeight - 8) + 'px';
+  }
+  document.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') showTip(e); });
+  document.addEventListener('click', showTip);
+
+  // ---------- graphiques (HTML) ----------
+  function legend(ids) { return '<div class="legend">' + ids.map(id => chip(id)).join('') + '</div>'; }
+  function bars(pct, opts = {}) {
+    const ids = Object.keys(pct).filter(k => pct[k] > 0).sort((a, b) => pct[b] - pct[a]);
+    const max = Math.max(...ids.map(k => pct[k]), 1);
+    return '<div class="bars">' + ids.map(id => {
+      const seats = opts.seats ? opts.seats[id] || 0 : null;
+      return '<div class="brow' + (id === st.player ? ' me' : '') + '" data-tip="' + esc(nameOf(id)) + ' : ' + fmt(pct[id]) + ' %' + (seats !== null ? ' · ' + seats + ' siège' + (seats > 1 ? 's' : '') : '') + '">' +
+        '<span class="bl">' + esc(shortOf(id)) + '</span><span class="bt"><span style="width:' + (pct[id] / max * 100) + '%;background:' + col(id) + '"></span></span>' +
+        '<span class="bv">' + fmt(pct[id], opts.d === undefined ? 1 : opts.d) + ' %' + (seats !== null ? '<small> · ' + seats + '</small>' : '') + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function simpleBars(rows, color, unit, d = 1) {
+    const max = Math.max(...rows.map(r => r.v), 1);
+    return '<div class="bars">' + rows.map(r => '<div class="brow wide" data-tip="' + esc(r.tip || r.label + ' : ' + fmt(r.v, d) + unit) + '"><span class="bl">' + esc(r.label) + '</span><span class="bt"><span style="width:' + (r.v / max * 100) + '%;background:' + (r.color || color) + '"></span></span><span class="bv">' + fmt(r.v, d) + unit + '</span></div>').join('') + '</div>';
+  }
+  function seatDots(seats, order) {
+    let html = '<div class="dots">';
+    order.forEach(id => { for (let i = 0; i < (seats[id] || 0); i++) html += '<span class="seat" style="background:' + col(id) + '" data-tip="' + esc(nameOf(id)) + '"></span>'; });
+    return html + '</div>';
+  }
+  function stack(pct, label, right, tipPrefix) {
+    const segs = IDS.filter(id => pct[id] > 1).map(id =>
+      '<span style="flex:' + pct[id] + ';background:' + col(id) + '" data-tip="' + esc(tipPrefix + ' · ' + nameOf(id) + ' : ' + fmt(pct[id]) + ' %') + '"></span>').join('');
+    return '<div class="srow"><span class="sl">' + esc(label) + '</span><span class="sb">' + segs + '</span><span class="sv">' + right + '</span></div>';
+  }
+
+  // ---------- accueil ----------
+  function home() {
+    phase = 'home';
+    h('<div class="home"><p class="kicker">Villejean · élections étudiantes</p><h1>Hall B</h1>' +
+      '<p class="lede">Six semaines de campagne à Rennes 2, puis trois jours de vote en ligne. Chaque semaine, une page de l’histoire militante rennaise s’invite dans le débat ; à vous de prendre position et de répartir les heures de vos militant·es entre les UFR et les départements.</p>' +
+      '<ul class="rules">' +
+      '<li><b>Sept scrutins</b> le même jour : CA (6 sièges), CFVU (16), commission de la recherche (4 sièges doctorant·es), les cinq conseils d’UFR et le CA du Crous Rennes-Bretagne (7).</li>' +
+      '<li><b>Le temps se compte en heures militantes</b> : environ 4 h par militant·e et par semaine, selon le moral.</li>' +
+      '<li><b>Dépôt des listes à la fin de la semaine 3</b> : il faut assez de candidat·es pour chaque conseil visé.</li>' +
+      '<li>Une position cohérente soude vos troupes ; les blocages font aussi voter la majorité silencieuse.</li></ul>' +
+      '<button class="primary" id="go">Choisir ma liste</button>' +
+      '<p class="fine">Événements réels et vérifiés. Effectifs par département approximatifs, nombre de sièges des conseils d’UFR indicatif, et scrutins regroupés le même jour pour le jeu : les élections du Crous ont lieu en réalité à une autre date.</p></div>');
+    on('#go', 'click', pick);
+  }
+
+  function pick() {
+    h('<div class="top"><button class="ghost" id="back" aria-label="Retour">←</button><h2>Votre liste</h2></div><div class="cards">' +
+      LISTS.map(l => '<button class="card" data-id="' + l.id + '" style="--c:' + col(l.id) + '">' +
+        '<div class="card-h"><span class="dot"></span><b>' + esc(l.name) + '</b><span class="mil-n">' + l.mil + ' militant·es</span></div>' +
+        '<div class="tag">' + esc(l.tag) + '</div><p>' + esc(l.desc) + '</p><div class="goal">Objectif : ' + esc(l.goalTxt) + '</div></button>').join('') + '</div>');
+    on('#back', 'click', home);
+    on('.card', 'click', function () { start(this.dataset.id); });
+  }
+
+  function start(id) {
+    st = newGame(id, (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
+    lastPoll = poll(st, 2); phase = 'event'; evRes = null; weekOut = null; queue = [];
+    render();
+  }
+
+  // ---------- en-tête ----------
+  function header() {
+    const me = L(st, st.player);
+    return '<header class="hud"><div class="hud-row"><span class="wk">Semaine ' + (evIdx + 1) + '<small> / ' + NB_SEMAINES + '</small></span>' + chip(st.player, true) + '</div>' +
+      '<div class="hud-stats">' +
+      '<div><label>Militant·es</label><b>' + me.mil + '</b></div>' +
+      '<div><label>Moral</label><b>' + Math.round(me.moral * 100) + ' %</b></div>' +
+      (phase === 'plan' ? '<div><label>Heures libres</label><b>' + (hours(me) - queue.reduce((s, q) => s + q.h, 0)) + ' h</b></div>' : '<div><label>Heures / sem.</label><b>' + hours(me) + ' h</b></div>') +
+      '<div><label>Candidat·es</label><b>' + pool(me) + '</b></div></div></header>';
+  }
+
+  function compass() {
+    const S = 240, m = 22, sc = v => m + (v + 1) / 2 * (S - 2 * m);
+    let svg = '<svg viewBox="0 0 ' + S + ' ' + S + '" class="compass" role="img" aria-label="Boussole politique des listes">' +
+      '<line x1="' + m + '" y1="120" x2="' + (S - m) + '" y2="120" class="ax"/><line x1="120" y1="' + m + '" x2="120" y2="' + (S - m) + '" class="ax"/>' +
+      '<text x="' + m + '" y="114" class="axl">Gauche</text><text x="' + (S - m) + '" y="114" class="axl" text-anchor="end">Droite</text>' +
+      '<text x="120" y="13" class="axl" text-anchor="middle">Mouvement · AG</text><text x="120" y="' + (S - 4) + '" class="axl" text-anchor="middle">Institution · gestion</text>';
+    GROUPS.forEach(g => { svg += '<circle cx="' + sc(g.x) + '" cy="' + sc(g.y) + '" r="' + (6 + Math.sqrt(g.w) * 40) + '" class="grp"/>'; });
+    st.lists.forEach(l => { const me = l.id === st.player;
+      svg += '<circle cx="' + sc(l.x) + '" cy="' + sc(l.y) + '" r="' + (me ? 7 : 5) + '" style="fill:' + col(l.id) + '" class="ld' + (me ? ' medot' : '') + '"/><text x="' + (sc(l.x) + 8) + '" y="' + (sc(l.y) + 3) + '" class="dl">' + esc(DEF(l.id).short) + '</text>'; });
+    return '<details class="box"><summary>Boussole politique</summary>' + svg + '<p class="fine">Cercles gris : blocs d’électeur·ices, à la taille de leur poids. Votre point bouge avec vos prises de position.</p></details>';
+  }
+
+  // ---------- sondages ----------
+  function pollBlock(p) {
+    const me = st.player;
+    let html = '<section class="panel"><h3>Sondage de couloir · CA</h3><p class="fine">Intentions de vote estimées (± 2 points), participation attendue ' + fmt(p.part) + ' %.</p>' + bars(p.pct, { d:0 }) + '</section>';
+    html += '<section class="panel"><h3>Votre score estimé par UFR</h3>' + simpleBars(UFRS.map(u => ({ label:'UFR ' + u.short, v:p.byUfr[u.id][me] || 0 })), col(me), ' %', 0) + '</section>';
+    return html;
+  }
+  function campusBlock(byDept, title, partBy) {
+    let html = '<section class="panel"><h3>' + title + '</h3>' + legend(IDS);
+    UFRS.forEach(u => {
+      html += '<div class="ufr-h">UFR ' + esc(u.short) + '</div>';
+      DEPTS.filter(d => d.ufr === u.id).forEach(d => {
+        const right = partBy ? fmt(partBy[d.id], 0) + ' %' : fmt(byDept[d.id][st.player] || 0, 0) + ' %';
+        html += stack(byDept[d.id], d.name, right, d.name);
+      });
+    });
+    return html + '<p class="fine">' + (partBy ? 'À droite : participation.' : 'À droite : votre score estimé. Touchez un segment pour le détail.') + '</p></section>';
+  }
+
+  // ---------- semaine ----------
+  function render() {
+    if (phase === 'event') evIdx = st.week;
+    const ev = st.events[evIdx];
+    let html = header();
+    html += '<article class="event"><p class="kicker">' + esc(ev.date) + (evIdx === NB_SEMAINES - 1 ? ' · dernière semaine' : '') + '</p><h2>' + esc(ev.title) + '</h2><p>' + esc(ev.text) + '</p>';
+    if (phase === 'event') {
+      html += '<p class="q">Votre position ?</p><div class="choices">' + ev.choices.map((c, i) =>
+        '<button class="choice" data-i="' + i + '"><span class="lt">' + LETTERS[i] + '</span><span>' + esc(c.t) + '</span></button>').join('') + '</div></article>';
+      html += pollBlock(lastPoll) + compass();
+      h(html);
+      on('.choice', 'click', function () { evRes = playEvent(st, +this.dataset.i); phase = 'plan'; queue = []; render(); });
+      return;
+    }
+    html += '<div class="choices done">' + ev.choices.map((c, i) => {
+      const who = IDS.filter(id => evRes.picks[id] === i);
+      return '<div class="choice' + (evRes.picks[st.player] === i ? ' sel' : '') + '"><span class="lt">' + LETTERS[i] + '</span><span>' + esc(c.t) + '<span class="who">' + who.map(id => chip(id)).join('') + '</span></span></div>';
+    }).join('') + '</div><p class="epi">' + esc(ev.epi) + '</p></article>';
+    const cohTxt = { coh:'Ligne tenue : vos militant·es sont galvanisé·es.', mid:'Position assumée, sans enthousiasme dans vos rangs.', inc:'Grand écart : des militant·es décrochent, le moral baisse.' }[evRes.coh];
+    html += '<div class="note ' + evRes.coh + '">' + cohTxt + '<span class="fx">Militant·es ' + (evRes.dm >= 0 ? '+' : '') + evRes.dm + '</span></div>';
+    if (phase === 'plan') { html += planBlock(); h(html); bindPlan(); return; }
+    if (phase === 'bilan') {
+      const o = weekOut;
+      html += '<section class="panel"><h3>Bilan de la semaine</h3><ul class="bil"><li>' + Math.round(o.used) + ' h militantes dépensées sur ' + o.budget + ' h</li>' +
+        '<li>Militant·es : ' + (o.dm >= 0 ? '+' : '') + o.dm + ' (recrues, départs, partiels)</li>' +
+        (o.groups ? '<li>Réunion publique : ' + esc(o.groups.join(' et ')) + ' plus réceptif·ves</li>' : '') + '</ul>' +
+        (o.incident ? '<div class="note inc-ev">' + esc(o.incident.t) + '</div>' : '') + '</section>';
+      html += pollBlock(lastPoll) + '<details class="box"><summary>Le campus département par département</summary>' + campusBlock(lastPoll.byDept, 'Intentions de vote estimées') + '</details>';
+      const label = st.week >= NB_SEMAINES ? 'Ouvrir les urnes' : st.week === 3 && !st.filedDone ? 'Déposer les listes →' : 'Semaine suivante →';
+      html += '<button class="primary" id="next">' + label + '</button>';
+      h(html);
+      on('#next', 'click', () => {
+        if (st.week >= NB_SEMAINES) { E = election(st); resTab = 'bilan'; return results(); }
+        if (st.week === 3 && !st.filedDone) return depot();
+        phase = 'event'; render();
+      });
+    }
+  }
+
+  // ---------- planning des heures ----------
+  function planBlock() {
+    const me = L(st, st.player), H = hours(me), used = queue.reduce((s, q) => s + q.h, 0), late = st.week >= NB_SEMAINES - 2;
+    let html = '<section class="panel plan"><h3>Vos heures de la semaine</h3>' +
+      '<div class="budget"><span class="bt"><span style="width:' + Math.min(100, used / H * 100) + '%"></span></span><b>' + used + ' / ' + H + ' h</b></div>' +
+      '<p class="fine">' + me.mil + ' militant·es × 4 h × moral ' + Math.round(me.moral * 100) + ' %. Plusieurs fois la même action sur la même cible rapporte de moins en moins. Garder du temps libre remonte le moral ; tout dépenser l’entame.</p>';
+    ACTIONS.forEach(a => {
+      if (a.late && !late) return;
+      let sel = '';
+      if (a.target === 'ufr') sel = '<select data-for="' + a.id + '">' + UFRS.map(u => '<option value="' + u.id + '">UFR ' + esc(u.short) + '</option>').join('') + '</select>';
+      if (a.target === 'dept') sel = '<select data-for="' + a.id + '">' + UFRS.map(u => '<optgroup label="UFR ' + esc(u.short) + '">' + DEPTS.filter(d => d.ufr === u.id).map(d => '<option value="' + d.id + '">' + esc(d.name) + '</option>').join('') + '</optgroup>').join('') + '</select>';
+      const label = a.id === 'soiree' ? DEF(st.player).soiree : a.t;
+      html += '<div class="arow"><div class="ai"><b>' + esc(label) + '</b><small>' + a.h + ' h · ' + esc(a.d) + '</small>' + sel + '</div>' +
+        '<button class="add" data-a="' + a.id + '"' + (used + a.h > H ? ' disabled' : '') + ' aria-label="Ajouter">+</button></div>';
+    });
+    html += '<div class="queue">' + (queue.length ? queue.map((q, i) => {
+      const A = byId(ACTIONS, q.a), tg = q.target ? (A.target === 'ufr' ? 'UFR ' + ufrName(q.target) : byId(DEPTS, q.target).name) : '';
+      return '<span class="qi">' + esc(q.a === 'soiree' ? DEF(st.player).soiree : A.t) + (tg ? ' · ' + esc(tg) : '') + ' <small>' + q.h + ' h</small><button data-rm="' + i + '" aria-label="Retirer">×</button></span>';
+    }).join('') : '<span class="fine">Aucune action programmée.</span>') + '</div>';
+    html += '<button class="primary" id="validate">Valider la semaine</button></section>';
+    return html;
+  }
+  function bindPlan() {
+    on('.add', 'click', function () {
+      const a = byId(ACTIONS, this.dataset.a), s = app.querySelector('select[data-for="' + a.id + '"]');
+      queue.push({ a:a.id, target:s ? s.value : null, h:a.h });
+      const y = window.scrollY; render(); window.scrollTo(0, y);
+      const s2 = app.querySelector('select[data-for="' + a.id + '"]'); if (s && s2) s2.value = s.value;
+    });
+    on('[data-rm]', 'click', function () { queue.splice(+this.dataset.rm, 1); const y = window.scrollY; render(); window.scrollTo(0, y); });
+    on('#validate', 'click', () => {
+      const budget = hours(L(st, st.player));
+      weekOut = playWeek(st, queue); weekOut.budget = budget;
+      lastPoll = poll(st, 2); phase = 'bilan'; render();
+    });
+  }
+
+  // ---------- dépôt des listes ----------
+  function depot() {
+    const me = L(st, st.player);
+    let html = header() + '<article class="event"><p class="kicker">Fin de la semaine 3</p><h2>Dépôt des listes</h2>' +
+      '<p>Une liste peut être incomplète si elle compte au moins autant de candidat·es que de sièges, soit la moitié du maximum titulaires et suppléant·es. Elle ne peut pas avoir plus d’élu·es que de binômes titulaire-suppléant·e.</p>' +
+      '<p class="fine">Vos ' + me.mil + ' militant·es et leurs proches donnent ' + pool(me) + ' candidat·es possibles, réparti·es entre les UFR selon votre implantation ; ' + me.doct + ' doctorant·es pour la CR.</p><div class="depot">';
+    SCRUTINS.forEach(sc => {
+      const c = candidates(me, sc), ok = c >= sc.seats, maxS = Math.min(sc.seats, Math.floor(c / 2));
+      html += '<label class="dep' + (ok ? '' : ' off') + '"><input type="checkbox" data-sc="' + sc.id + '"' + (ok ? ' checked' : ' disabled') + '>' +
+        '<span><b>' + esc(sc.name) + '</b><small>' + sc.seats + ' sièges · il faut ' + sc.seats + ' candidat·es, vous en avez ' + c + (ok ? ' · jusqu’à ' + maxS + ' élu·es' : ' · impossible') + '</small></span></label>';
+    });
+    html += '</div><button class="primary" id="file">Déposer</button></article>';
+    h(html);
+    on('#file', 'click', () => {
+      const choice = {}; app.querySelectorAll('[data-sc]').forEach(c => { choice[c.dataset.sc] = c.checked; });
+      fileLists(st, choice); lastPoll = poll(st, 2); phase = 'event'; render();
+    });
+  }
+
+  // ---------- résultats ----------
+  function headline() {
+    const p = E.scrutins.ca.pct, ids = Object.keys(p).sort((a, b) => p[b] - p[a]), w = ids[0];
+    const t = { up: p.up > 50 ? 'Rennes 2 : la vague pirate ne faiblit pas' : 'Rennes 2 : l’Union Pirate garde la barre', coc:'Séisme à Villejean : la Cocarde en tête au CA', uni:'Rennes 2 bascule à droite : l’UNI en tête', fage:'À Rennes 2, la FAGE crée la surprise', bzh:'Breizh Dieub en tête à Rennes 2' };
+    return t[w] || 'Rennes 2 : ' + nameOf(w) + ' en tête au CA';
+  }
+  function scrutinCard(sc, r, extra) {
+    if (!r || !Object.keys(r.votes).length) return '<section class="panel"><h3>' + esc(sc.name) + '</h3><p class="fine">Aucune liste déposée.</p></section>';
+    const me = st.player, filed = L(st, me).filed[sc.id];
+    return '<section class="panel"><h3>' + esc(sc.name) + '</h3><p class="fine">' + sc.seats + ' sièges · participation ' + fmt(100 * r.voters / r.inscrits) + ' % · ' + Math.round(r.voters).toLocaleString('fr-FR') + ' votant·es' + (filed ? '' : ' · vous n’aviez pas de liste') + (extra || '') + '</p>' +
+      seatDots(r.seats, IDS.concat(['autres'])) + bars(r.pct, { seats:r.seats }) + '</section>';
+  }
+  function results() {
+    const me = st.player, ok = goalCheck(st, E), tot = totalSeats(E, me), S = E.scrutins;
+    const tabs = [['bilan', 'Bilan'], ['centraux', 'Centraux'], ['ufr', 'UFR'], ['crous', 'Crous'], ['depts', 'Départements']];
+    let html = '<div class="res"><p class="kicker">Proclamation des résultats</p><h1 class="hl">' + esc(headline()) + '</h1>' +
+      '<nav class="tabs">' + tabs.map(t => '<button data-tab="' + t[0] + '"' + (resTab === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>').join('') + '</nav>';
+    if (resTab === 'bilan') {
+      html += '<div class="verdict ' + (ok ? 'win' : 'lose') + '"><b>' + (ok ? 'Objectif atteint' : 'Objectif manqué') + '</b><span>' + esc(DEF(me).goalTxt) + '</span></div>';
+      html += '<section class="panel"><h3>' + esc(DEF(me).name) + ' : ' + tot + ' élu·e' + (tot > 1 ? 's' : '') + '</h3><table class="tbl"><thead><tr><th>Scrutin</th><th>Voix</th><th>Sièges</th></tr></thead><tbody>' +
+        SCRUTINS.map(sc => { const r = S[sc.id], f = L(st, me).filed[sc.id]; return '<tr><td>' + esc(sc.ufr ? 'Conseil d’UFR ' + sc.short : sc.short) + '</td><td>' + (f ? fmt(r.pct[me] || 0) + ' %' : '—') + '</td><td>' + (f ? (r.seats[me] || 0) + ' / ' + sc.seats : 'pas de liste') + '</td></tr>'; }).join('') + '</tbody></table></section>';
+      const allSeats = {}; IDS.forEach(id => { allSeats[id] = totalSeats(E, id); });
+      html += '<section class="panel"><h3>Élu·es étudiant·es, tous conseils confondus</h3>' + simpleBars(IDS.filter(id => allSeats[id] > 0).sort((a, b) => allSeats[b] - allSeats[a]).map(id => ({ label:DEF(id).short, v:allSeats[id], color:col(id), tip:DEF(id).name + ' : ' + allSeats[id] + ' élu·es' })), null, '', 0) + '<p class="fine">Total des sièges obtenus par chaque organisation sur les neuf conseils.</p></section>';
+    }
+    if (resTab === 'centraux') ['ca', 'cfvu', 'cr'].forEach(id => { html += scrutinCard(byId(SCRUTINS, id), S[id]); });
+    if (resTab === 'ufr') UFRS.forEach(u => { html += scrutinCard(byId(SCRUTINS, 'ufr_' + u.id), S['ufr_' + u.id]); });
+    if (resTab === 'crous') {
+      const r = S.crous;
+      html += scrutinCard(byId(SCRUTINS, 'crous'), r, ' · Bretagne entière, 7 sièges à la plus forte moyenne');
+      if (r.r2) html += '<section class="panel"><h3>Le vote de Rennes 2 seul au Crous</h3>' + bars(pctOf(r.r2)) + '<p class="fine">Les autres campus bretons (environ ' + CROUS_EXT_VOTANTS.toLocaleString('fr-FR') + ' votant·es, simulés) pèsent davantage que Villejean : la FAGE y est plus forte.</p></section>';
+    }
+    if (resTab === 'depts') {
+      const byDept = {}, part = {}, mine = {};
+      DEPTS.forEach(d => { const r = E.depts[d.id]; byDept[d.id] = pctOf(r.votes); part[d.id] = 100 * r.voters / r.inscrits; mine[d.id] = byDept[d.id][me] || 0; });
+      html += campusBlock(byDept, 'Résultats du CA par département', part);
+      const sorted = DEPTS.slice().sort((a, b) => mine[b.id] - mine[a.id]);
+      html += '<section class="panel"><h3>Score de ' + esc(DEF(me).short) + ' par département</h3>' + simpleBars(sorted.map(d => ({ label:d.name, v:mine[d.id], tip:d.name + ' : ' + fmt(mine[d.id]) + ' % (' + Math.round(E.depts[d.id].votes[me] || 0) + ' voix)' })), col(me), ' %') + '</section>';
+      const ps = DEPTS.slice().sort((a, b) => part[b.id] - part[a.id]);
+      html += '<section class="panel"><h3>Participation par département</h3>' + simpleBars(ps.map(d => ({ label:d.name, v:part[d.id], tip:d.name + ' : ' + Math.round(E.depts[d.id].voters) + ' votant·es sur environ ' + d.n })), 'var(--seq)', ' %') + '</section>';
+    }
+    html += '<div class="btns"><button class="primary" id="again">Rejouer avec ' + esc(DEF(me).short) + '</button><button class="ghost wide" id="other">Changer de liste</button></div></div>';
+    h(html);
+    on('[data-tab]', 'click', function () { resTab = this.dataset.tab; const y = app.querySelector('.tabs').offsetTop; results(); window.scrollTo(0, y - 8); });
+    on('#again', 'click', () => start(me));
+    on('#other', 'click', pick);
+  }
+
+  home();
+}
+
+</script>
+<script src="../../assets/js/outil.js" data-root="../../" data-pos="bl" data-off="12"></script>
+<script src="../../assets/js/stats.js" defer></script>
+</body>
+</html>

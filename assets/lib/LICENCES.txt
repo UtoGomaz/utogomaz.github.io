@@ -1,0 +1,2 @@
+three.js r128 — licence MIT — https://github.com/mrdoob/three.js
+Polices : Archivo, Archivo Black, Archivo Narrow, Barlow, Barlow Condensed, IBM Plex Sans, IBM Plex Mono, Source Sans 3, Spectral — SIL Open Font License 1.1 (via Fontsource)

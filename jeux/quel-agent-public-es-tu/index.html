@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quel agent public es-tu ?</title>
+<meta name="claude:search" content="Test de personnalité et d'orientation ludique sur le thème de la fonction publique française, en un seul parcours de 23, 46 ou 110 questions sur des situations administratives. Il donne un profil unique d'agent public, éventuellement hybride : l'un des 16 archétypes, une doctrine wébérienne ou managériale, une variante politique parmi treize familles d'idées, une option de domaine, des concours de catégorie C, B et A et des administrations conseillées. Une carte des 16 agents montre les proximités entre profils. Esthétique de formulaire administratif bleu marine tamponné en rouge.">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+/* VOICE   quiz entre collègues : complice, précis, plein de clins d'œil d'initié de l'administration
+   IDEA    un formulaire administratif tamponné : chaque question est une situation de service, le résultat une carte d'agent certifiée conforme
+   PICTURE le feuillet-question et son échelle de sept cercles, puis la carte d'agent, ses douze barres, la boussole et la carte des 16 agents
+   COLOUR  bleu foncé #002060 en bandeaux, bleu clair #DEEBF7 en fond, feuillets blancs, encre noire, rouge tampon #C8102E
+   TYPE    Spectral pour les titres, Source Sans 3 pour le texte et les commandes
+   LAYOUT  bandeau marine pleine largeur, feuillet blanc à cheval dessus ; puis carte des 16, variantes, méthode ; une colonne sous 600 px */
+:root{color-scheme:light dark;--band:light-dark(#002060,#07102a);--bg:light-dark(#deebf7,#0c1730);--card:light-dark(#ffffff,#14223f);--ink:light-dark(#0b1424,#e9eef7);--mute:light-dark(#4b5a72,#a9b6cc);--line:light-dark(#c8d7eb,#2b3b5f);--soft:light-dark(#f2f2f2,#1b2b4d);--acc:light-dark(#002060,#a9c4ff);--red:light-dark(#c8102e,#ff7d8b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,"Times New Roman",serif;font-weight:700;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:0;background:var(--acc);color:var(--card);border-radius:999px;padding:11px 20px;min-height:44px;font-weight:700}
+.btn2{border:2px solid var(--acc);background:var(--card);color:var(--acc);border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700}
+.ghost{border:1px solid var(--line);background:transparent;border-radius:999px;padding:10px 16px;min-height:44px;font-size:15px}
+.ghost:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<meta name="description" content="Un test de personnalité administrative : 16 profils d’agents, 13 variantes politiques, et les concours et administrations qui vont avec.">
+<meta name="theme-color" content="#000091">
+<link rel="canonical" href="https://utogomaz.github.io/jeux/quel-agent-public-es-tu/">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Utogomaz">
+<meta property="og:title" content="Quel agent public es-tu ?">
+<meta property="og:description" content="Un test de personnalité administrative : 16 profils d’agents, 13 variantes politiques, et les concours et administrations qui vont avec.">
+<meta property="og:url" content="https://utogomaz.github.io/jeux/quel-agent-public-es-tu/">
+<meta property="og:image" content="https://utogomaz.github.io/assets/img/quel-agent-public.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="band top">
+<style>
+.top{background:var(--band);color:#fff;padding-bottom:clamp(104px,12vw,152px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.top h1{font-size:clamp(36px,5.4vw,58px);color:#fff}
+.top .sub{color:#c6d8f0;margin:14px 0 0;max-width:60ch}
+.nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:10px;font-size:15px}
+.nav a{color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.45);padding:8px 0}
+.set{display:grid;gap:14px;justify-items:start}
+.sl{font-size:14px;color:#9fb8dc;margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;border:1px solid rgba(255,255,255,.3);border-radius:24px;padding:4px}
+.seg button{border:0;background:none;color:#dce8f8;border-radius:20px;padding:8px 14px;min-height:40px;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:#002060;font-weight:700}
+@media(max-width:800px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top{padding-bottom:98px}.top h1{font-size:34px}.top .sub{font-size:15px;margin-top:10px}.nav{display:none}.set{display:flex;flex-wrap:wrap;gap:10px}.sl{display:none}.seg button{padding:8px 11px;font-size:14px}}
+</style>
+<div class="wrap">
+<div>
+<h1>Quel agent public es-tu&nbsp;?</h1>
+<p class="sub">Un seul test, un seul profil&nbsp;: ton tempérament d'agent, ta doctrine administrative, tes convictions et ton orientation, avec les concours et les administrations qui te ressemblent.</p>
+<nav class="nav" aria-label="Sections de la page"><a href="#profils">Les 16 agents côte à côte</a><a href="#variantes">Les 13 variantes politiques</a><a href="#methode">Méthode et limites</a></nav>
+</div>
+<div class="set">
+<div><p class="sl" id="lMode">Version (nombre de questions)</p><div class="seg" id="segMode" role="group" aria-labelledby="lMode"><button type="button" data-lvl="1" aria-pressed="true">Express</button><button type="button" data-lvl="2" aria-pressed="false">Rapide</button><button type="button" data-lvl="3" aria-pressed="false">Complète</button></div></div>
+<div><p class="sl" id="lGen">Intitulés des profils</p><div class="seg" id="segGen" role="group" aria-labelledby="lGen"><button type="button" data-gen="m" aria-pressed="true">Au masculin</button><button type="button" data-gen="f" aria-pressed="false">Au féminin</button></div></div>
+</div>
+</div>
+</header>
+
+<main class="stage" id="stage">
+<style>
+.stage{margin-top:calc(-1*clamp(78px,9.5vw,118px));padding:0 max(5vw,16px) clamp(32px,5vw,64px)}
+.sheet{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px var(--line),0 26px 50px -32px rgba(0,24,72,.6);padding:clamp(20px,3.2vw,40px);position:relative}
+.step{max-width:880px;margin:0 auto;animation:rise .28s ease-out;outline:none}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.qh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--mute)}
+.qh b{color:var(--acc)}
+.pg{position:relative;height:6px;border-radius:6px;background:var(--soft);margin:12px 0 clamp(18px,3vw,28px)}
+.pg i{display:block;height:100%;border-radius:6px;background:var(--acc);transition:width .3s}
+.pg b{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--mute);opacity:.55}
+.note{font-size:15px;color:var(--mute);margin:0 0 12px}
+.ctx{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--mute);font-size:14px;font-weight:600}
+.ctx.or{background:var(--red);color:var(--card)}
+.qt{font-size:clamp(23px,3.1vw,31px);font-weight:600;color:var(--acc);min-height:3.4em;display:grid;align-content:center}
+.qt.short{min-height:2.2em}
+.scl{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:700;margin-top:clamp(14px,2.6vw,24px)}
+.scl .no{color:var(--red)}
+.scl .yes{color:var(--acc)}
+.scl .mid{color:var(--mute);font-weight:400}
+.dots{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.dot{flex:0 1 66px;min-width:42px;height:66px;border:0;background:none;padding:0;display:grid;place-items:center;border-radius:14px}
+.dot span{width:var(--s);height:var(--s);border-radius:50%;border:3px solid var(--c);transition:transform .15s,background-color .15s}
+.dot:hover span{transform:scale(1.08);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.dot[aria-pressed=true] span{background:var(--c);transform:scale(1.06)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;min-height:52px}
+.opt b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);font-size:14px;color:var(--mute)}
+.opt:hover{border-color:var(--acc)}
+.opt[aria-pressed=true]{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--card));font-weight:700}
+.opt[aria-pressed=true] b{background:var(--acc);color:var(--card)}
+.opt:disabled{opacity:.45;cursor:default;border-style:dashed}
+.opt .rk{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;color:var(--red);white-space:nowrap}
+.mhint{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.dsw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 18px}
+.dsw span{font-size:15px;color:var(--mute);margin-right:4px}
+.dch{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-size:15px}
+.dch[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+.qf{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:clamp(16px,3vw,28px)}
+.kb{font-size:14px;color:var(--mute)}
+.res{max-width:1120px;margin:0 auto;display:grid;gap:clamp(16px,2.4vw,24px)}
+.idt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center;padding-right:clamp(0px,9vw,130px)}
+.ico{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:light-dark(var(--gc),var(--gc2));flex:none}
+.ico svg{width:58%;height:58%;fill:none;stroke:var(--card);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.big{width:clamp(84px,11vw,124px);height:clamp(84px,11vw,124px)}
+.ico.big svg{stroke-width:1.5}
+.duo{position:relative;display:inline-block;justify-self:start}
+.ico.mini{position:absolute;right:-8px;bottom:-6px;width:clamp(38px,4.6vw,50px);height:clamp(38px,4.6vw,50px);box-shadow:0 0 0 4px var(--card)}
+.kick{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--mute)}
+.rt{font-size:clamp(32px,5vw,54px);color:var(--acc)}
+.rs{margin:10px 0 0;color:var(--mute)}
+.rs b{color:light-dark(var(--gc),var(--gc2))}
+.tl{font-size:clamp(18px,2.2vw,21px);font-style:italic;margin:10px 0 0}
+.stamp{position:absolute;top:clamp(18px,3vw,32px);right:clamp(16px,3vw,36px);transform:rotate(-11deg);border:3px solid var(--red);border-radius:8px;color:var(--red);padding:6px 10px;font-weight:700;font-size:clamp(11px,1.3vw,14px);line-height:1.15;text-align:center;text-transform:uppercase;letter-spacing:.08em;opacity:.88}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(18px,3vw,26px)}
+.legend div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px;align-content:start}
+.legend b{font-family:Spectral,Georgia,serif;font-size:24px;line-height:1.1;color:light-dark(var(--gc),var(--gc2))}
+.legend span{font-size:15px;color:var(--mute)}
+.prec{margin-top:16px;padding:16px;border-radius:14px;background:var(--soft)}
+.pm{display:flex;gap:6px}
+.pm span{flex:1;text-align:center;font-size:14px;font-weight:700;padding:6px 4px;border-radius:8px;background:var(--card);color:var(--mute)}
+.pm span.on{background:var(--acc);color:var(--card)}
+.prec p{margin:10px 0 0;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.msg{min-height:1.4em;margin:8px 0 0;font-size:15px;color:var(--mute)}
+.rnav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;font-size:15px}
+.rnav a{color:var(--acc);padding:8px 0;text-underline-offset:4px}
+.rsec h2{font-size:clamp(26px,3.4vw,38px);color:var(--acc);margin-bottom:clamp(16px,2.4vw,26px)}
+.sh{font-size:22px;color:var(--acc);margin:4px 0 14px}
+.sh2{margin-top:clamp(22px,3vw,32px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.4vw,44px);align-items:start}
+.txt3 p{margin:0 0 14px}
+.bars{display:grid;gap:18px}
+.bh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;font-size:15px;color:var(--mute)}
+.bh span:last-child{text-align:right}
+.bh b{color:var(--ink);text-align:center}
+.bh .on{color:var(--ink);font-weight:700}
+.tr{position:relative;height:12px;border-radius:12px;background:var(--soft);margin:7px 0 5px}
+.tr::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--line)}
+.tr.hy{background:repeating-linear-gradient(90deg,var(--soft) 0 6px,color-mix(in srgb,var(--red) 14%,var(--soft)) 6px 12px)}
+.tr i{position:absolute;top:0;bottom:0;border-radius:12px}
+.tr u{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--card);border:5px solid;z-index:1}
+.bv{font-size:14px;color:var(--mute);text-align:center}
+.bd{font-size:14px;color:var(--mute);margin:2px 0 0;text-align:center}
+.lead2{font-size:clamp(18px,2vw,20px);margin:0 0 14px}
+.grp{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:16px}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.blk{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.blk h3{font-size:20px;color:var(--acc);margin-bottom:10px}
+.blk ul{margin:0;padding-left:1.15em}
+.blk li{margin:4px 0}
+.blk dl{margin:0}
+.blk dt{font-weight:700;font-size:15px;margin-top:10px}
+.blk dt:first-child{margin-top:0}
+.blk dd{margin:2px 0 0}
+.blk p{margin:0 0 10px}
+.og{display:inline-block;font-size:12px;font-weight:700;color:var(--red);white-space:nowrap}
+.me{background:var(--soft);border-radius:10px;padding:8px 10px}
+.cc,.ad{display:grid;gap:10px}
+.cc div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;border-radius:10px}
+.cc div.tgt{background:var(--soft);padding:6px;margin:-6px}
+.cc dt,.blk .cc dt{margin:0;min-width:2.2em;text-align:center;font-size:13px;padding:2px 8px;border-radius:8px;background:var(--acc);color:var(--card)}
+.cc div:last-child dt{background:var(--red)}
+.cc dd,.ad dd{margin:0}
+.ad dt,.blk .ad dt{margin:0;font-size:13px;color:var(--mute)}
+.voie{margin:12px 0 0!important;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.lnk{border:0;background:none;padding:0;color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.axsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-bottom:12px;max-width:560px}
+.axsel label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.axsel select{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.fig{position:relative}
+.sq{aspect-ratio:1/1;width:100%;max-width:560px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:var(--mute);margin:8px 0 0}
+.fbig{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.fbig p{margin:0 0 10px}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.frow span{font-weight:700;white-space:nowrap}
+.frow p{grid-column:1/-1;margin:0;font-size:15px;color:var(--mute)}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.badge{border:2px dashed var(--red);border-radius:14px;padding:14px 16px}
+.badge b{display:block;font-family:Spectral,Georgia,serif;font-size:21px;line-height:1.15;color:var(--red);margin-bottom:4px}
+svg text{font-family:"Source Sans 3",system-ui,sans-serif;paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.cbg{fill:var(--soft)}
+.cq{fill:var(--acc);fill-opacity:.06}
+.cg{stroke:var(--line);stroke-width:1}
+.ca{stroke:var(--mute);stroke-width:1.4}
+.cf{fill:var(--mute);stroke:var(--soft);stroke-width:2}
+.cm{fill:var(--red);stroke:var(--card);stroke-width:3}
+.cl{font-weight:700;fill:var(--ink)}
+.cn{font-style:italic;fill:var(--mute)}
+.ct{font-weight:700;fill:var(--red)}
+.cfl{fill:var(--ink)}
+.ch{font-weight:700}
+@media(max-width:1000px){.three{grid-template-columns:minmax(0,1fr)}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.blocks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.four{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kb,.scl .mid{display:none}.idt{grid-template-columns:minmax(0,1fr);padding-right:0}.blocks,.opts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.legend{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="app"><div class="sheet step"><p class="note">Chargement du questionnaire…</p></div></div>
+</main>
+
+<section class="band gal" id="profils">
+<style>
+.gal h2,.fams h2{font-size:clamp(30px,4vw,46px);color:var(--acc)}
+.lead{max-width:70ch;margin:12px 0 0;color:var(--mute)}
+.mapbar{display:flex;flex-wrap:wrap;align-items:end;gap:10px 16px;margin-top:20px}
+.mapbar label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.mapbar select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.mapwrap{overflow-x:auto;margin-top:14px;padding:10px 6px 6px}
+.map{display:grid;grid-template-columns:118px repeat(4,minmax(138px,1fr));gap:8px;min-width:690px}
+.mh{display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;font-size:13px;font-weight:700;color:var(--mute);line-height:1.25}
+.mh.mr{justify-content:flex-end;text-align:right}
+.tile{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px 10px 10px;min-height:92px;color:var(--ink);background:color-mix(in srgb,light-dark(var(--gc),var(--gc2)) var(--t,7%),var(--card))}
+.tile:hover{border-color:light-dark(var(--gc),var(--gc2))}
+.tile .ico{grid-row:span 2;width:36px;height:36px}
+.tile .tn{font-weight:700;font-size:15px;line-height:1.2}
+.tile .tn2{display:none}
+.tile .tc{font-size:13px;font-weight:700;color:var(--mute)}
+.tile .tp{grid-column:1/-1;font-size:13px;font-weight:700}
+.tile .tg{position:absolute;top:-10px;left:10px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--red);color:var(--card)}
+.tile.ref .tg{background:var(--acc)}
+.tile.me{outline:3px solid var(--red);outline-offset:1px}
+.tile.mate{outline:2px dashed var(--red);outline-offset:1px}
+.tile.ref{outline:3px solid var(--acc);outline-offset:1px}
+.mcap{display:none}
+.glg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:14px;color:var(--mute)}
+.glg>span{display:inline-flex;align-items:baseline;gap:6px}
+.glg>span::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:light-dark(var(--gc),var(--gc2))}
+@media(max-width:860px){
+.mapwrap{padding:10px 0 4px}
+.map{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px;min-width:0}
+.mh{display:none}
+.tile{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:3px;padding:14px 6px 10px;min-height:0}
+.tile .ico{grid-row:auto;width:34px;height:34px}
+.tile .tn{font-size:14px}
+.tile .tg{left:50%;transform:translateX(-50%)}
+.mcap{display:block}
+}
+@media(max-width:600px){
+.map{gap:12px 6px}
+.tile{gap:2px;padding:12px 3px 8px}
+.tile .ico{width:30px;height:30px}
+.tile .tn{display:none}
+.tile .tn2{display:block;font-size:12px;font-weight:700;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+.tile .tp{font-size:12px}
+.tile .tpx{display:none}
+.tile .tg{font-size:11px;padding:1px 6px}
+}
+</style>
+<div class="wrap">
+<h2 id="mapT">Les 16 agents côte à côte</h2>
+<p class="lead">Deux cases voisines ne diffèrent que d'une lettre, y compris d'un bord à l'autre&nbsp;: la carte se referme sur elle-même. Choisis une référence pour voir qui est proche de qui, et touche une case pour ouvrir le profil.</p>
+<div class="mapbar"><div><label for="ref">Comparer les proximités depuis</label><select id="ref"></select></div></div>
+<div class="mapwrap"><div class="map" id="map" role="group" aria-label="Carte des 16 agents publics"></div></div>
+<p class="cap mcap">Lignes, de haut en bas&nbsp;: IN, EN, ES, IS. Colonnes, de gauche à droite&nbsp;: TJ, TP, FP, FJ.</p>
+<p class="cap" id="mapCap"></p>
+<div class="glg" id="glg"></div>
+</div>
+</section>
+
+<section class="band fams" id="variantes">
+<style>
+.fams{padding-top:8px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,44px);align-items:start}
+.fside{display:grid;gap:14px}
+.fcard{background:var(--card);border-radius:16px;padding:14px;box-shadow:0 0 0 1px var(--line)}
+.fcard .sq{max-width:none}
+.flist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fc{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 0 0 1px var(--line)}
+.fc h3{font-size:21px;color:var(--acc)}
+.ep{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--mute);background:var(--soft);border-radius:999px;padding:2px 10px}
+.fc p{margin:8px 0 0;font-size:15px}
+.fc .th{font-size:14px;color:var(--mute)}
+.fc ul{margin:4px 0 0;padding-left:1.1em;font-size:14px;color:var(--mute)}
+@media(min-width:961px){.fside{position:sticky;top:16px}}
+@media(max-width:960px){.fgrid{grid-template-columns:minmax(0,1fr)}.fcard{max-width:560px}}
+@media(max-width:600px){.flist{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap fgrid">
+<div class="fside">
+<h2>Les 13 variantes politiques</h2>
+<p class="lead">Ta variante est la famille d'idées la plus proche de tes sept scores de conviction. Ce sont des idéaux-types, au sens de Max Weber&nbsp;: des modèles purs, qui ne décrivent exactement personne et ne désignent aucun parti. Chacune oriente aussi l'administration où tu te sentirais à ta place.</p>
+<div class="fcard"><div class="fig sq"><svg id="famSvg" role="img" aria-label="Position des treize variantes politiques sur les axes économie et autorité"></svg></div><p class="cap">Horizontal&nbsp;: économie, de la redistribution au marché. Vertical&nbsp;: autorité, des libertés à l'ordre.</p></div>
+</div>
+<div class="flist" id="flist"></div>
+</div>
+</section>
+
+<section class="band meth" id="methode">
+<style>
+.meth{background:var(--band);color:#dfe9f7}
+.meth h2{font-size:clamp(30px,4vw,46px);color:#fff}
+.mcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px) clamp(24px,4vw,56px);margin-top:clamp(20px,3vw,32px)}
+.meth h3{font-size:23px;color:#fff;margin-bottom:8px}
+.meth p{margin:0 0 10px;color:#c9d8ee;max-width:62ch}
+.meth a{color:#fff}
+.foot{margin-top:clamp(28px,4vw,48px);padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#9fb3d1}
+@media(max-width:760px){.mcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap">
+<h2>Méthode, limites et devoir de réserve</h2>
+<div class="mcols">
+<div><h3>Un profil, douze dimensions</h3><p>Chaque réponse vaut de −3 (pas du tout d'accord) à +3 (tout à fait d'accord). Le test calcule douze dimensions sur une échelle de −100 à +100&nbsp;: quatre pour le tempérament, une pour la doctrine administrative et sept pour les convictions. Les quatre lettres du tempérament désignent ton profil parmi seize&nbsp;; la doctrine ajoute W comme Weber ou M comme management&nbsp;; tes convictions choisissent ta variante parmi treize idéaux-types.</p><p>Si tu es à moins de six points de l'équilibre sur une dimension, entre 44 et 56&nbsp;%, le test te range parmi les hybrides&nbsp;: ton code prend un x à cet endroit, et ton profil mêle les deux versants, jusque dans ses forces, ses métiers et ses concours.</p></div>
+<div><h3>Trois versions emboîtées, et ton orientation</h3><p>Express (23 questions), Rapide (46) et Complète (110) partagent les mêmes questions&nbsp;: passer à la version supérieure ne fait qu'en ajouter, sans rien perdre. Dans chaque version, les affirmations de chaque dimension sont réparties aussi également que possible entre ses deux pôles.</p><p>Les questions d'orientation (3, 6 puis 10&nbsp;: domaines préférés, diplôme, situation, échelle, cadre de travail, domaines à éviter…) ne modifient pas tes dimensions&nbsp;: elles choisissent ton option, la catégorie de concours à viser, ta voie d'accès et tes pistes de postes.</p></div>
+<div><h3>Ce que ce test n'est pas</h3><p>Un outil scientifique ou un conseil d'orientation professionnel. Il reprend le principe des tests de personnalité à seize types et des boussoles politiques, avec des questions, des profils et des variantes entièrement originaux&nbsp;; les typologies à seize types sont d'ailleurs très discutées en psychologie. Les corps, concours et administrations cités existent bel et bien, mais leurs conditions évoluent&nbsp;: vérifie-les avant de t'inscrire, par exemple sur <a href="https://choisirleservicepublic.gouv.fr/">Choisir le service public</a>. Les quatre tempéraments sont rattachés, avec une certaine liberté, aux «&nbsp;lois de Rolland&nbsp;».</p></div>
+<div><h3>Tes réponses restent chez toi, et le devoir de réserve aussi</h3><p>Tout est calculé dans ton navigateur&nbsp;; tes réponses ne sont envoyées nulle part et restent seulement sur ton appareil pour reprendre le test plus tard. «&nbsp;Recommencer&nbsp;» les efface.</p><p>La liberté d'opinion est garantie aux agents publics (article L.&nbsp;111-1 du code général de la fonction publique)&nbsp;; c'est son expression qui est encadrée, notamment par l'obligation de réserve. Tu peux donc avoir toutes les convictions que ce test révèle&nbsp;; pour afficher ta carte dans le hall de la préfecture, mieux vaut y réfléchir à deux fois.</p></div>
+</div>
+<p class="foot">Quel agent public es-tu&nbsp;? Test ludique, sans valeur scientifique et sans lien avec une administration.</p>
+</div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dttl">
+<style>
+dialog{border:0;border-radius:18px;padding:0;width:min(980px,calc(100% - 24px));max-height:calc(100% - 32px);overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(0,14,44,.62)}
+.dtop{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:10px 12px;background:var(--card)}
+.dbody{padding:0 clamp(18px,3.4vw,40px) clamp(20px,3.4vw,40px)}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-bottom:18px}
+.ph h2{font-size:clamp(28px,4vw,42px);color:var(--acc)}
+.dh{font-size:clamp(26px,3.4vw,36px);color:var(--acc);margin-bottom:14px}
+.shot{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.c{justify-content:center;text-align:center}
+.txt{width:100%;min-height:220px;font:15px/1.5 "Source Sans 3",sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+</style>
+<div class="dtop"><button type="button" class="ghost" id="dclose">Fermer</button></div>
+<div class="dbody" id="dbody"></div>
+</dialog>
+
+<script>
+{
+/* ---------- Pictogrammes ---------- */
+const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`;
+const ICON={
+INTJ:C(10.5,10.5,6.5)+'M15.4 15.4L21 21M7.6 9.2h5.8M7.6 12.2h3.8',
+INTP:'M12 3.5v17M8 20.5h8M4.5 7h15M4.5 7l-2.8 6.2M4.5 7l2.8 6.2M1.7 13.2a2.8 2.2 0 0 0 5.6 0zM19.5 7l-2.8 6.2M19.5 7l2.8 6.2M16.7 13.2a2.8 2.2 0 0 0 5.6 0z',
+ENTJ:C(12,10,8)+C(12,10,5)+C(12,10,2)+'M8.6 17.2L7 22.5l2.4-1.3 1.4 1.8.4-4.9M15.4 17.2l1.6 5.3-2.4-1.3-1.4 1.8-.4-4.9',
+ENTP:'M3 4.5h11a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H8l-3.5 3v-3H3a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1zM17.5 9H21a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1.5v3L16 17h-5a1 1 0 0 1-1-1v-1.5',
+INFJ:'M2 9h20M4 9v11M20 9v11M2 20h4M18 20h4M4 20a8 7.5 0 0 1 16 0M8 9v4.5M12 9v3.5M16 9v4.5',
+INFP:'M9.5 3h5M10.5 3v3.2C7.6 7.4 6 9.9 6 13c0 4.3 2.7 8 6 8s6-3.7 6-8c0-3.1-1.6-5.6-4.5-6.8V3M6.3 12h11.4M7.4 8.6C5.4 8.2 4.4 9.4 4.6 11.4M16.6 8.6c2-.4 3 .8 2.8 2.8',
+ENFJ:'M12 6.5C9.5 5 6 4.6 2.5 5.5v13c3.5-.9 7-.5 9.5 1 2.5-1.5 6-1.9 9.5-1v-13C18 4.6 14.5 5 12 6.5zM12 6.5v13',
+ENFP:'M12 2.5c3 2.2 4.6 5.8 4.6 9.6L15 16H9l-1.6-3.9c0-3.8 1.6-7.4 4.6-9.6z'+C(12,9,1.8)+'M7.4 12.1L4.5 15v3.2l4-1.7M16.6 12.1l2.9 2.9v3.2l-4-1.7M10.2 18.5c0 1.6.9 3 1.8 3.5.9-.5 1.8-1.9 1.8-3.5',
+ISTJ:'M9.8 13V9.6C9.8 8.4 8.5 7.6 8.5 5.6a3.5 3.5 0 0 1 7 0c0 2-1.3 2.8-1.3 4V13M5 13h14a1.5 1.5 0 0 1 1.5 1.5V17h-17v-2.5A1.5 1.5 0 0 1 5 13zM5 20.5h14',
+ISFJ:'M12 2v4M12 2h4.5l-1.2 1.2 1.2 1.2H12M3.5 10L12 6l8.5 4M4.5 10h15M6 10v8.5M10 10v8.5M14 10v8.5M18 10v8.5M3 21h18M4 18.5h16',
+ESTJ:'M9 3h6v4.5H9zM12 7.5v4M5.5 11.5h13M5.5 11.5v4M12 11.5v4M18.5 11.5v4M3 15.5h5v5H3zM9.5 15.5h5v5h-5zM16 15.5h5v5h-5z',
+ESFJ:'M9 3.5h6V9h5.5v6H15v5.5H9V15H3.5V9H9z',
+ISTP:C(6,6,3)+C(6,18,3)+'M20 4L8.2 15.8M14.5 14.5L20 20M8.2 8.2L12 12',
+ISFP:'M2 20h20M3.5 20l6-11 4.2 7 2.4-3.4L21 20'+C(17.5,6,2.2),
+ESTP:'M12 2.5c.8 3.2 3 4.7 4.5 6.6 1.6 2 2.5 3.9 2.5 6.1a7 7 0 0 1-14 0c0-2.2.9-3.9 2.2-5.2.2 1.7 1 2.8 2.3 3.3-.6-3.9.7-7.4 2.5-10.8zM12 21.5a2.8 2.8 0 0 1-2.8-2.8c0-1.6 1.2-2.6 2.8-4.2 1.6 1.6 2.8 2.6 2.8 4.2a2.8 2.8 0 0 1-2.8 2.8z',
+ESFP:'M3.5 10v4H6l9.5 5V5L6 10zM6 14l1.4 5.5h3l-1.2-4.2M18.5 9.5a3.5 3.5 0 0 1 0 5M20.5 7a7 7 0 0 1 0 10'
+};
+
+/* ---------- Les 16 profils ---------- */
+const GR={
+NT:{n:'Les Stratèges',c:['#2453a6','#8fb3f7'],d:"Celles et ceux qui pensent l'État : vision, logique, stratégie.",pr:"Mutabilité : adapter sans cesse le service public aux besoins."},
+NF:{n:'Les Humanistes',c:['#a3245c','#f293bd'],d:"Celles et ceux qui donnent du sens : valeurs, liens, transmission.",pr:"Égalité : le même service pour toutes et tous."},
+SJ:{n:'Les Piliers',c:['#0f6b64','#63d3c3'],d:"Celles et ceux qui font tenir la maison : règles, fiabilité, continuité.",pr:"Continuité : le service public ne s'arrête jamais."},
+SP:{n:'Les Opérationnels',c:['#b4500b','#f6a565'],d:"Celles et ceux qui agissent sur le terrain : action, adaptation, concret.",pr:"Réactivité : le principe que Rolland avait oublié."}
+};
+const AR={
+INTJ:{n:["L'Inspecteur général","L'Inspectrice générale"],tl:"Tu vois le système entier, et surtout ce qui cloche.",
+p:"Tu as l'œil {d'un auditeur|d'une auditrice} et l'ambition {d'un réformateur|d'une réformatrice}. Là où d'autres voient des dossiers, tu vois des systèmes, des causes et des effets de bord. Tu préfères une recommandation juste à un consensus mou, et tes rapports, sobres et implacables, finissent souvent cités… trois ans plus tard.",
+fo:["Vision systémique et sens de la stratégie","Indépendance d'esprit, y compris face au cabinet","Capacité à résumer 300 pages en 4","Exigence intellectuelle qui tire l'équipe vers le haut"],
+vi:["Tu peux sous-estimer l'importance de l'adhésion des équipes","Ton franc-parler passe parfois pour de l'arrogance","La lenteur des institutions t'agace vite"],
+re:"Tu écoutes, tu notes, puis tu poses la question qui fait tomber le diaporama.",cr:"Tu remontes aux causes profondes, et tu prépares déjà le retour d'expérience.",hi:"Tu respectes la compétence bien plus que le grade.",
+ci:"Le problème n'est pas le dossier, c'est le système qui le produit.",ca:"Une mission flash de trois semaines sur un sujet qui mériterait trois ans.",ob:"Le surligneur, et un rapport public annoté dans les marges.",
+po:["Inspections générales (IGF, IGA, IGAS, IGEDD…)","Cour des comptes et chambres régionales des comptes","Évaluation des politiques publiques","Direction de la stratégie d'un ministère","Contrôle de gestion d'un CHU ou d'une grande collectivité"],
+W:"Tes rapports défendent la règle, la régularité et l'indépendance des contrôles.",M:"Tes rapports traquent l'efficience : objectifs, coûts complets et gains de productivité.",
+cc:["Agent administratif des finances publiques, au contrôle","Contrôleur des finances publiques","Inspecteur des finances publiques (ENFiP) ou attaché (IRA) en audit interne","Administrateur de l'État (INSP) ou magistrat financier (concours des chambres régionales des comptes)"]},
+INTP:{n:["Le Rapporteur public","La Rapporteure publique"],tl:"Tu cherches la solution juste au fond du labyrinthe des normes.",
+p:"Pour toi, chaque question appelle une analyse, chaque analyse une nuance, et chaque nuance une note de bas de page. Tu aimes comprendre comment les choses fonctionnent vraiment, du code aux algorithmes. Ton indépendance intellectuelle est totale : tu proposes la solution qui te paraît juste, même quand personne ne l'attendait.",
+fo:["Rigueur logique et goût de la précision","Créativité juridique ou technique","Capacité à démêler les dossiers les plus complexes","Honnêteté intellectuelle"],
+vi:["Tu peux te perdre dans la théorie quand on attend une décision","Les délais te paraissent parfois très… théoriques","Tu oublies d'expliquer simplement ce qui te semble évident"],
+re:"Pas un mot pendant quarante-cinq minutes, puis une phrase qui démonte l'hypothèse de départ.",cr:"Tu modélises les scénarios pendant que les autres courent dans les couloirs.",hi:"Tu acceptes l'autorité d'un raisonnement, beaucoup moins celle d'un organigramme.",
+ci:"Ça dépend. (Et tu peux l'argumenter pendant une heure.)",ca:"Valider en dix minutes des éléments de langage sur un dossier que tu n'as pas lu.",ob:"Un code annoté, ouvert à côté d'un tableur aux formules imbriquées.",
+po:["Juridictions administratives (tribunaux, cours, Conseil d'État)","Direction des affaires juridiques d'un ministère","Recherche publique (CNRS, INRAE, universités)","Données et algorithmes publics","Légistique au Secrétariat général du Gouvernement"],
+W:"Tu veilles à la sécurité juridique : une règle claire vaut mieux qu'une bonne intention.",M:"Tu mets ton expertise au service de l'évaluation : données, expérimentations, preuves d'impact.",
+cc:["Adjoint administratif au greffe d'une juridiction","Greffier des services judiciaires (École nationale des greffes)","Attaché (IRA) dans une direction juridique, ou ingénieur d'études dans la recherche publique","Magistrat administratif (INSP ou concours complémentaire) ou chargé de recherche"]},
+ENTJ:{n:["Le Préfet","La Préfète"],tl:"Tu incarnes l'État, tu décides, tu assumes.",
+p:"Tu as le goût du commandement et le sens de l'intérêt général. Face à l'imprévu, tu prends les choses en main, tu fixes un cap et tu mobilises les énergies. Tu sais réunir élus, services et partenaires autour d'une table… et en ressortir avec une décision.",
+fo:["Leadership naturel et sens de la décision","Vision stratégique et capacité d'exécution","Aisance face aux élus, à la presse et aux partenaires","Efficacité redoutable en gestion de crise"],
+vi:["Tu peux décider plus vite que ton équipe ne peut suivre","La patience n'est pas ta première vertu","Ton exigence peut épuiser tes collaborateurs"],
+re:"Tu fixes l'ordre du jour, tu distribues la parole, tu conclus. En trente minutes.",cr:"Le centre opérationnel départemental est activé avant même que le téléphone ne sonne.",hi:"Tu rends compte, tu proposes, et tu fais savoir que tu vises plus haut.",
+ci:"Je veux une solution sur mon bureau demain, 8 heures.",ca:"Un comité de pilotage qui se conclut par la création d'un groupe de travail.",ob:"Le téléphone de permanence, jamais éteint.",
+po:["Emplois de sous-préfet et de préfet","Direction d'administration centrale","Direction générale d'une grande collectivité","Direction d'hôpital","Direction régionale d'un service de l'État"],
+W:"Tu incarnes l'autorité de l'État et la neutralité du service public, sans transiger.",M:"Tu pilotes par objectifs, contrats et tableaux de bord, et tu rends compte des résultats.",
+cc:["Adjoint administratif de l'intérieur et des outre-mer, en préfecture","Secrétaire administratif de l'intérieur et des outre-mer","Attaché d'administration de l'État (IRA), en préfecture","Administrateur de l'État (INSP), puis emplois de sous-préfet et de préfet"]},
+ENTP:{n:["Le Conseiller de cabinet","La Conseillère de cabinet"],tl:"Dix idées par minute, et un argument pour chacune.",
+p:"Tu adores les idées, les débats et les coups d'avance. Ton esprit vif trouve toujours un angle nouveau, un contre-argument ou une sortie de crise inattendue. Tu t'épanouis là où tout va vite, là où la politique rencontre l'administration, et où chaque journée apporte son lot d'imprévus.",
+fo:["Agilité intellectuelle et créativité","Aisance à l'oral et sens de la répartie","Talent pour repérer les failles d'un projet","Réseau étendu et curiosité tous azimuts"],
+vi:["Tu lances plus de chantiers que tu n'en termines","Tu joues l'avocat du diable un peu trop souvent","La routine administrative te pèse vite"],
+re:"Tu reformules le sujet, tu proposes trois options et tu défends la quatrième.",cr:"Tu trouves en deux heures l'angle qui retourne la situation.",hi:"Tu la conseilles, tu la challenges, tu la contredis : parfois dans la même phrase.",
+ci:"Et si on faisait exactement l'inverse ?",ca:"Six mois sur le même dossier sans le moindre arbitrage.",ob:"Deux téléphones et une boucle de messagerie à 47 participants.",
+po:["Cabinet ministériel ou cabinet d'exécutif local","Conseil auprès d'un préfet ou d'un élu","Affaires européennes et internationales","Délégations interministérielles","Prospective et stratégie"],
+W:"Tu connais les circuits par cœur, et tu les utilises comme personne.",M:"Tu court-circuites volontiers les circuits pour livrer plus vite.",
+cc:["Adjoint administratif au secrétariat d'un cabinet","Rédacteur territorial, chargé de mission auprès d'un exécutif local","Attaché territorial ou d'État (IRA), chargé de mission","Administrateur de l'État (INSP) ou administrateur territorial (INET)"]},
+INFJ:{n:["Le Médiateur","La Médiatrice"],tl:"Tu défends l'esprit du service public, même contre sa lettre.",
+p:"Tu as des convictions profondes et une capacité rare à comprendre ce que les gens ne disent pas. Pour toi, l'administration n'a de sens que si elle améliore la vie de celles et ceux qu'elle sert. Avec discrétion et ténacité, tu peux porter un combat pendant des années pour faire évoluer une règle injuste.",
+fo:["Intuition fine des personnes et des situations","Sens de l'éthique et de l'intérêt général","Talent pour trouver des solutions qui réconcilient","Persévérance au service d'une cause"],
+vi:["Tu peux t'épuiser à porter les problèmes des autres","Lâcher prise sur une injustice t'est presque impossible","Ton exigence morale laisse peu de place au compromis"],
+re:"Tu repères qui n'a pas osé parler, et tu lui donnes la parole.",cr:"Tu penses aux personnes concernées avant de penser au communiqué.",hi:"Une loyauté totale envers l'institution, tant qu'elle reste fidèle à ses valeurs.",
+ci:"Derrière chaque dossier, il y a quelqu'un.",ca:"Appliquer une règle absurde à une situation humaine, sans pouvoir y déroger.",ob:"Un carnet où tu notes les situations qui mériteraient une réforme.",
+po:["Défenseur des droits et médiations publiques","Inspection du travail","Juge des enfants, insertion et probation","Déontologie et éthique publique","Égalité et lutte contre les discriminations"],
+W:"Pour toi, l'égalité devant la règle est la première protection des plus fragiles.",M:"Tu crois à une qualité de service mesurée du point de vue de l'usager.",
+cc:["Adjoint administratif dans une maison France Services","Secrétaire administratif, au service des usagers","Inspecteur du travail (INTEFP) ou conseiller pénitentiaire d'insertion et de probation (ENAP)","Magistrat judiciaire (ENM), par exemple juge des enfants"]},
+INFP:{n:["Le Conservateur du patrimoine","La Conservatrice du patrimoine"],tl:"Tu veilles sur ce qui donne du sens, et un peu de beauté.",
+p:"Tu as besoin que ton travail ait du sens, et tu le trouves dans la transmission, la culture, la mémoire ou l'attention aux autres. Ton imagination et ta sincérité apportent une touche d'humanité à des institutions parfois froides. Tu préfères convaincre par l'exemple plutôt que par l'autorité.",
+fo:["Créativité et sens de l'écriture","Attachement profond aux valeurs du service public","Écoute et bienveillance","Talent pour donner du sens à un projet"],
+vi:["Les conflits ouverts te coûtent beaucoup","Tu te démotives quand les valeurs sont bafouées","Les tâches administratives répétitives t'épuisent"],
+re:"Tu proposes l'idée la plus originale de la réunion… à voix basse, et à la fin.",cr:"Tu protèges l'essentiel : les personnes, et ce qui ne se remplace pas.",hi:"Tu suis volontiers une vision, beaucoup moins un ordre sans explication.",
+ci:"Ce qu'on ne transmet pas, on le perd.",ca:"Un tableau de bord à 47 indicateurs dont aucun ne mesure ce qui compte.",ob:"Un vieux registre, des gants blancs et un stylo-plume.",
+po:["Musées, archives et bibliothèques","Enseignement des lettres et des arts","Protection judiciaire de la jeunesse","Action culturelle d'une collectivité","Accompagnement social et médiation"],
+W:"Tu défends la permanence des institutions et le temps long.",M:"Tu veux des institutions culturelles plus ouvertes, plus agiles et mieux évaluées.",
+cc:["Adjoint territorial du patrimoine","Assistant territorial de conservation du patrimoine et des bibliothèques","Bibliothécaire, attaché de conservation ou professeur certifié (CAPES)","Conservateur du patrimoine (concours de l'Institut national du patrimoine)"]},
+ENFJ:{n:["Le Professeur","La Professeure"],tl:"Tu fais grandir les autres, et c'est ta plus grande fierté.",
+p:"Tu as un talent naturel pour transmettre, motiver et rassembler. À ton contact, les gens se sentent compris et encouragés. Tu crois profondément que le service public est une promesse d'émancipation, et tu mets toute ton énergie à la tenir : un élève, un usager, un collègue à la fois.",
+fo:["Charisme bienveillant et pédagogie","Talent pour fédérer une équipe autour d'un projet","Excellente communication, à l'oral comme à l'écrit","Sens aigu de l'intérêt collectif"],
+vi:["Tu en fais trop, au détriment de ta propre santé","Les critiques te touchent plus qu'il ne faudrait","Dire non est pour toi un exercice difficile"],
+re:"Tour de table, reformulation, et tout le monde repart motivé.",cr:"Tu rassures, tu expliques, tu tiens le collectif debout.",hi:"Tu défends ton équipe avec ardeur, et avec diplomatie.",
+ci:"On y arrivera, ensemble.",ca:"Une réforme imposée sans la moindre concertation avec le terrain.",ob:"Le feutre de paperboard (et la craie, pour les nostalgiques).",
+po:["Enseignement et direction d'établissement scolaire","Formation (IRA, INSP, CNFPT, écoles de service public)","Diplomatie et coopération internationale","Ressources humaines et accompagnement des carrières","Encadrement d'un service au public"],
+W:"Tu crois à l'école de la République, à ses programmes nationaux et à ses concours.",M:"Tu crois à l'autonomie des établissements et aux projets pédagogiques innovants.",
+cc:["Agent territorial spécialisé des écoles maternelles (ATSEM)","Éducateur territorial des activités physiques et sportives","Professeur des écoles (CRPE), professeur certifié (CAPES) ou conseiller principal d'éducation","Personnel de direction ou inspecteur de l'éducation nationale"]},
+ENFP:{n:["L'Intrapreneur public","L'Intrapreneuse publique"],tl:"Tu crois que l'administration peut changer, et tu commences dès lundi.",
+p:"Ton enthousiasme est contagieux. Tu vois des possibilités partout : un service à simplifier, un outil à inventer, une démarche à repenser avec les usagers. Tu fonctionnes à l'inspiration et à la rencontre, et tu sais embarquer les autres dans tes projets, même les plus sceptiques.",
+fo:["Créativité et énergie communicative","Empathie envers les usagers","Talent pour créer des ponts entre les services","Goût de l'expérimentation"],
+vi:["Tu te disperses entre trop de projets","La phase de déploiement à grande échelle t'ennuie","Les circuits de validation te découragent"],
+re:"Post-it, atelier, idéation : tu transformes un comité de pilotage en hackathon.",cr:"Tu improvises une solution que personne n'avait envisagée.",hi:"Tu demandes pardon plutôt que la permission.",
+ci:"On fait un premier test la semaine prochaine ?",ca:"Onze signatures pour mettre en ligne un formulaire.",ob:"Un bloc de post-it, et des autocollants plein l'ordinateur.",
+po:["Startups d'État et incubateurs publics","Laboratoires d'innovation territoriale","Démocratie participative d'une collectivité","Transformation numérique d'un ministère","Communication publique"],
+W:"Tu innoves… mais avec un visa juridique en bonne et due forme.",M:"Mode produit, itérations, indicateurs d'impact : l'État plateforme est ton terrain de jeu.",
+cc:["Adjoint administratif dans une équipe projet","Technicien territorial, spécialité ingénierie, informatique et systèmes d'information","Attaché (IRA ou territorial), chef de projet de transformation","Administrateur (INSP ou INET), ou les programmes d'entrepreneurs d'intérêt général"]},
+ISTJ:{n:["Le Comptable public","La Comptable publique"],tl:"La règle est la règle, et la pièce justificative ta meilleure amie.",
+p:"Rigueur, fiabilité, méthode : on peut compter sur toi, au sens propre comme au figuré. Tu connais les textes, tu respectes les procédures et tu sais pourquoi elles existent. Grâce à toi, l'argent public est bien employé et les dossiers sont toujours en ordre.",
+fo:["Sens du devoir et fiabilité absolue","Maîtrise des règles et des procédures","Organisation et précision","Probité exemplaire"],
+vi:["Le changement te paraît souvent risqué","Tu peux appliquer la règle sans voir la situation","Tu gardes tes émotions pour toi, parfois trop"],
+re:"Tu arrives avec le dossier complet, et tu rappelles le texte applicable.",cr:"Tu sécurises les procédures pour qu'aucune décision ne soit annulée ensuite.",hi:"Loyauté, respect du circuit et des délégations de signature.",
+ci:"Pas de pièce justificative, pas de paiement.",ca:"Une réforme comptable annoncée un 20 décembre, applicable au 1er janvier.",ob:"Le tampon dateur et un classeur à levier impeccablement étiqueté.",
+po:["Finances publiques et services comptables","Contrôle de légalité et contrôle budgétaire","Commande publique et achats","Douane et contrôles","Gestion financière d'un établissement public"],
+W:"La séparation de l'ordonnateur et du comptable est ta ligne de défense.",M:"Tu dématérialises, tu automatises et tu fais baisser les délais de paiement.",
+cc:["Agent administratif des finances publiques","Contrôleur des finances publiques","Inspecteur des finances publiques (ENFiP)","Comptable public d'un grand poste, puis direction des finances publiques"]},
+ISFJ:{n:["Le Secrétaire de mairie","La Secrétaire de mairie"],tl:"Tu connais tout le monde, tu sais tout faire, et tu ne demandes rien.",
+p:"Tu es la mémoire vivante de ton service, et souvent son pilier invisible. Avec discrétion et un dévouement sans faille, tu prêtes attention à chacun et tu fais en sorte que tout fonctionne, de l'état civil au budget en passant par la salle des fêtes. Pardon : depuis la loi du 30 décembre 2023, on dit secrétaire {général|générale} de mairie.",
+fo:["Dévouement et sens du service","Polyvalence remarquable","Mémoire des personnes et des dossiers","Fiabilité au quotidien"],
+vi:["Tu peux t'oublier à force de rendre service","Refuser une tâche supplémentaire t'est difficile","Les changements brutaux te déstabilisent"],
+re:"Les documents sont prêts, la salle est réservée, et il y a des croissants.",cr:"Tu sais exactement qui appeler, et tu as son numéro de portable.",hi:"Fidélité et discrétion absolues : tu es le bras droit idéal.",
+ci:"Je m'en occupe, ne vous inquiétez pas.",ca:"Le logiciel d'état civil qui plante en plein mariage.",ob:"Le trousseau de clés de toutes les salles communales.",
+po:["Secrétariat général de mairie","Accueil et état civil","Assistance de direction","Gestion administrative d'un service hospitalier","Espaces France Services"],
+W:"Tu connais le code par cœur et tu appliques chaque procédure à la lettre.",M:"Tu as numérisé l'état civil et réduit le temps d'attente au guichet.",
+cc:["Adjoint administratif territorial (concours du centre de gestion)","Rédacteur territorial, la voie classique du secrétariat général de mairie","Attaché territorial, dans une commune plus importante","Direction générale des services d'une ville moyenne"]},
+ESTJ:{n:["Le Directeur général des services","La Directrice générale des services"],s:["Le DGS","La DGS"],tl:"Tu fais tourner la machine, à l'heure et dans les règles.",
+p:"Organiser, piloter, faire avancer : c'est ta nature. Tu traduis les décisions politiques en plans d'action, les plans en calendriers et les calendriers en résultats. Tu attends de chacun qu'il tienne ses engagements, comme tu tiens les tiens.",
+fo:["Sens de l'organisation et du pilotage","Autorité naturelle et clarté","Fiabilité dans l'exécution","Respect des engagements et des délais"],
+vi:["Tu peux paraître rigide face aux imprévus","L'efficacité passe parfois avant l'écoute","Les approches trop expérimentales te laissent sceptique"],
+re:"Relevé de décisions, pilote, échéance. Point suivant.",cr:"Tu répartis les rôles et tu fixes un point de situation toutes les deux heures.",hi:"Tu respectes la chaîne de commandement, et tu attends la même chose de tes équipes.",
+ci:"Qui fait quoi, et pour quand ?",ca:"Un projet sans chef de projet, sans budget et sans échéance.",ob:"Le tableau de bord, avec ses voyants vert, orange et rouge.",
+po:["Direction générale d'une collectivité","Bureau ou sous-direction d'administration centrale","Secrétariat général d'un ministère ou d'une préfecture","Direction d'un service déconcentré","Commandement en gendarmerie ou en police"],
+W:"Ta direction tient sur des procédures claires et une chaîne hiérarchique nette.",M:"Ta direction tient sur des objectifs, des indicateurs et un dialogue de gestion serré.",
+cc:["Adjoint administratif territorial","Rédacteur territorial","Attaché territorial, directeur général des services d'une commune moyenne","Administrateur territorial (INET), à la tête d'une grande collectivité"]},
+ESFJ:{n:["Le Cadre de santé","La Cadre de santé"],tl:"Tu prends soin de l'équipe, pour qu'elle prenne soin des autres.",
+p:"Tu as le don de créer de la cohésion. Tu sais ce dont chacun a besoin : tu organises, tu arranges, tu soutiens. Pour toi, un service qui marche, c'est d'abord une équipe soudée et des usagers bien accueillis, et tu y veilles chaque jour avec énergie et chaleur.",
+fo:["Sens du collectif et de l'accueil","Organisation concrète et efficace","Écoute et soutien des collègues","Loyauté envers l'équipe et l'institution"],
+vi:["Le regard des autres compte parfois trop pour toi","Tu évites certains conflits pourtant nécessaires","Tu t'épuises à vouloir satisfaire tout le monde"],
+re:"Chacun a la parole, et un café.",cr:"Tu rappelles les renforts, tu refais le planning, tu tiens le service.",hi:"Respect et loyauté, avec le souci de faire remonter les difficultés du terrain.",
+ci:"Ça va, toi ? Vraiment ?",ca:"Refaire le planning de Noël pour la quatrième fois.",ob:"Le planning mural, constellé de post-it de couleur.",
+po:["Encadrement hospitalier et médico-social","Accueil des usagers (France Services, CAF, préfecture)","Action sociale d'une collectivité","Ressources humaines de proximité","Vie scolaire"],
+W:"Tu protèges ton équipe des injonctions de rentabilité.",M:"Tu suis les indicateurs de qualité et tu optimises les plannings.",
+cc:["Agent de service hospitalier qualifié ou adjoint administratif hospitalier","Aide-soignant (en catégorie B depuis 2022) ou adjoint des cadres hospitaliers","Infirmier, puis cadre de santé paramédical","Directeur des soins ou directeur d'hôpital (EHESP)"]},
+ISTP:{n:["Le Démineur","La Démineuse"],tl:"Sang-froid, précision, et jamais un mot de trop.",
+p:"Tu as le goût du concret et le calme des grands techniciens. Face à un problème, tu observes, tu comprends le mécanisme et tu agis avec précision. Avec un peu d'autonomie, tu résous ce que d'autres jugeaient insoluble.",
+fo:["Calme olympien sous pression","Habileté technique et sens pratique","Lecture rapide des situations concrètes","Autonomie et débrouillardise"],
+vi:["Réunions et reporting t'ennuient profondément","Tu communiques peu, et on te le reproche parfois","Tu supportes mal qu'on t'impose une méthode"],
+re:"Une question technique, précise, et tu retournes travailler.",cr:"Ton pouls ne dépasse pas 60. Fil rouge ou fil bleu : tu sais.",hi:"Donne-moi l'objectif, pas le mode d'emploi.",
+ci:"Je regarde et je te dis.",ca:"Deux jours de formation obligatoire sur les « savoir-être ».",ob:"Un outil multifonction, toujours dans la poche.",
+po:["Sécurité civile (déminage, moyens aériens)","Exploitation et entretien des routes","Police technique et scientifique","Systèmes d'information et cybersécurité","Maintenance biomédicale à l'hôpital"],
+W:"Chaque intervention suit le protocole, à la lettre.",M:"Tu proposes une nouvelle méthode dès qu'elle fait gagner du temps.",
+cc:["Agent d'exploitation des routes, dans une direction interdépartementale des routes","Technicien supérieur du développement durable ou technicien de police technique et scientifique","Ingénieur des travaux publics de l'État (ENTPE) ou ingénieur territorial","Ingénieur des ponts, des eaux et des forêts (IPEF)"]},
+ISFP:{n:["Le Garde du Parc national","La Garde du Parc national"],tl:"Tu protèges ce qui est fragile, loin des bureaux.",
+p:"Tu as besoin d'espace, de sens et d'authenticité. Ta sensibilité à la beauté du monde et au vivant guide tes choix. Tu préfères agir que discourir, et tu mets ton savoir-faire au service de ce qui compte vraiment pour toi, avec douceur mais détermination.",
+fo:["Sens de l'observation et du concret","Sensibilité et respect des autres","Adaptabilité sur le terrain","Engagement discret mais profond"],
+vi:["Tu fuis les conflits et la politique de couloir","La planification à long terme n'est pas ton fort","Les cadres rigides t'étouffent"],
+re:"Tu n'interviens que si c'est utile. Et ça l'est toujours.",cr:"Tu agis calmement, en protégeant d'abord les plus vulnérables.",hi:"Tu respectes celles et ceux qui connaissent le terrain.",
+ci:"Je préfère être dehors.",ca:"Un bureau au sixième étage d'une administration centrale, aux fenêtres qui ne s'ouvrent pas.",ob:"Des jumelles, un carnet de terrain et de bonnes chaussures.",
+po:["Parcs nationaux et Office français de la biodiversité","Office national des forêts","Espaces naturels et environnement d'une collectivité","Soins et rééducation à l'hôpital","Métiers d'art et du patrimoine"],
+W:"Tu fais respecter la réglementation, avec calme et fermeté.",M:"Tu mesures les résultats de terrain et tu rends compte de l'impact.",
+cc:["Adjoint technique territorial, espaces naturels et espaces verts","Technicien de l'environnement (Office français de la biodiversité, parcs nationaux)","Ingénieur de l'agriculture et de l'environnement","Ingénieur des ponts, des eaux et des forêts (IPEF)"]},
+ESTP:{n:["Le Sapeur-pompier","La Sapeuse-pompière"],tl:"Quand ça brûle, tu y vas. Au propre comme au figuré.",
+p:"Tu vis dans l'action et l'instant présent. Réactivité, pragmatisme, goût de l'adrénaline : tu donnes le meilleur de toi quand il faut agir vite et bien. Tu lis une situation en un coup d'œil, tu prends des décisions concrètes et tu entraînes l'équipe avec toi. La théorie, c'est bien ; le terrain, c'est mieux.",
+fo:["Réactivité et sang-froid dans l'action","Sens pratique et débrouillardise","Esprit d'équipe et camaraderie","Talent pour convaincre et négocier sur le vif"],
+vi:["Tu peux foncer sans mesurer tous les risques","Les procédures écrites te semblent souvent superflues","La patience n'est pas ton fort"],
+re:"Tu proposes qu'on la fasse debout. Et courte.",cr:"Tu es déjà sur place pendant que les autres lisent la fiche réflexe.",hi:"Respect du grade, surtout quand le chef est le premier au feu.",
+ci:"On y va, on verra sur place.",ca:"Une journée entière de saisie dans un logiciel administratif.",ob:"Le casque, le bip, et la tenue de sport dans le casier.",
+po:["Sapeurs-pompiers et sécurité civile","Police et gendarmerie de terrain","Surveillance douanière","Urgences hospitalières (SAMU, SMUR)","Conduite de travaux et exploitation"],
+W:"Discipline, grade, règlement : la structure te rend plus efficace.",M:"Retour d'expérience, résultats, amélioration continue : tu veux que ça marche.",
+cc:["Sapeur-pompier professionnel (concours de sapeur, au service départemental d'incendie et de secours)","Lieutenant de sapeurs-pompiers professionnels ou gardien de la paix","Capitaine de sapeurs-pompiers professionnels ou officier de police","Commissaire de police ou officier supérieur de sapeurs-pompiers"]},
+ESFP:{n:["L'Animateur territorial","L'Animatrice territoriale"],tl:"Avec toi, même le pot de départ du chef de bureau devient une fête.",
+p:"Tu apportes la bonne humeur, l'énergie et le lien. Tu aimes les gens, l'action et l'instant présent, et tu as un talent rare pour rendre le service public vivant et chaleureux. Fête de quartier, accueil d'un public difficile, animation d'équipe : tu transformes chaque moment en expérience partagée.",
+fo:["Enthousiasme et sens du contact","Spontanéité et créativité concrète","Talent pour créer du lien et de la convivialité","Adaptabilité face à tous les publics"],
+vi:["Planification et échéances passent parfois au second plan","Les tâches répétitives te démotivent vite","Tu prends parfois les critiques trop personnellement"],
+re:"Tu brises la glace, tu fais rire, et tu proposes un afterwork.",cr:"Tu remontes le moral des troupes et tu trouves des solutions concrètes.",hi:"Tu tutoies le directeur général au bout de deux jours.",
+ci:"Allez, on fait un truc sympa !",ca:"Un service sans pot de départ, sans galette des rois et sans fête de fin d'année.",ob:"La sono portable et un stock de gobelets réutilisables.",
+po:["Animation, jeunesse et sport","Événementiel et vie associative d'une collectivité","Accueil du public et médiation","Communication et relations presse","Médiation culturelle et touristique"],
+W:"Tu tiens au cadre réglementaire des accueils collectifs de mineurs, et tu le fais respecter.",M:"Tu mesures la fréquentation, tu ajustes et tu relances les projets qui marchent.",
+cc:["Adjoint territorial d'animation","Animateur territorial, comme ton profil","Conseiller d'éducation populaire et de jeunesse, ou conseiller territorial des activités physiques et sportives","Direction de la culture, de la jeunesse ou des sports d'une grande collectivité"]}
+};
+/* nom court pour les profils hybrides, article, domaine de prédilection naturel */
+const HN={
+INTJ:[['Inspecteur','Inspectrice'],["L'","L'"],'jur'],INTP:[['Rapporteur','Rapporteure'],['Le ','La '],'jur'],
+ENTJ:[['Préfet','Préfète'],['Le ','La '],''],ENTP:[['Conseiller','Conseillère'],['Le ','La '],''],
+INFJ:[['Médiateur','Médiatrice'],['Le ','La '],'soc'],INFP:[['Conservateur','Conservatrice'],['Le ','La '],'edu'],
+ENFJ:[['Professeur','Professeure'],['Le ','La '],'edu'],ENFP:[['Intrapreneur','Intrapreneuse'],["L'","L'"],'num'],
+ISTJ:[['Comptable','Comptable'],['Le ','La '],'fin'],ISFJ:[['Secrétaire de mairie','Secrétaire de mairie'],['Le ','La '],''],
+ESTJ:[['DGS','DGS'],['Le ','La '],'rh'],ESFJ:[['Cadre de santé','Cadre de santé'],['Le ','La '],'soc'],
+ISTP:[['Démineur','Démineuse'],['Le ','La '],'sec'],ISFP:[['Garde','Garde'],['Le ','La '],'env'],
+ESTP:[['Pompier','Pompière'],['Le ','La '],'sec'],ESFP:[['Animateur','Animatrice'],["L'","L'"],'edu']
+};
+
+/* ---------- Dimensions et questions ---------- */
+const PERS=['EI','NS','TF','JP'],SERV=[...PERS,'ADM'],POL=['ECO','AUT','MOE','IMM','EUR','ECL','TER'],AXK=[...POL,'ADM'];
+const ORDER=['EI','ECO','NS','AUT','TF','IMM','JP','MOE','ADM','EUR','ECL','TER'];
+const AX={
+EI:{n:'Énergie',l:'Extraversion',r:'Introversion',L:'E',R:'I',d:"D'où tu tires ton énergie au travail : des échanges et du terrain, ou de la réflexion au calme."},
+NS:{n:'Perception',l:'Intuition',r:'Sensation',L:'N',R:'S',d:"Comment tu prends l'information : le sens et les possibles, ou les faits et le concret."},
+TF:{n:'Décision',l:'Analyse',r:'Empathie',L:'T',R:'F',d:"Comment tu tranches : par la logique et la cohérence, ou par les valeurs et l'impact humain."},
+JP:{n:'Organisation',l:'Méthode',r:'Flexibilité',L:'J',R:'P',d:"Comment tu travailles : en planifiant et en structurant, ou en gardant de la souplesse."},
+ADM:{n:'Doctrine',l:'Wébérien',r:'Managérial',L:'W',R:'M',d:"Comment l'administration devrait fonctionner : statut, règle et procédure, ou résultats, contrats et agilité."},
+ECO:{n:'Économie',l:'Redistribution',r:'Marché'},
+AUT:{n:'Autorité',l:'Libertés',r:'Ordre'},
+MOE:{n:'Mœurs',l:'Progrès',r:'Tradition'},
+IMM:{n:'Immigration',l:'Accueil',r:'Maîtrise'},
+EUR:{n:'Europe et monde',l:'Intégration',r:'Souveraineté'},
+ECL:{n:'Écologie',l:'Sobriété',r:'Croissance'},
+TER:{n:'Territoires',l:'Girondin',r:'Jacobin'}
+};
+/* [pôle (lettre) ou sens (−1 pôle de gauche, +1 pôle de droite), niveau (1 express, 2 rapide, 3 complète), situation, affirmation] */
+const QS={
+EI:[["E",1,"Réunion de service","En réunion de service, tu prends facilement la parole, même sans avoir rien préparé."],["I",1,"Fin de permanence","Après une journée de guichet ou de réunions, tu as besoin de calme pour retrouver ton énergie."],["E",2,"Pot de départ","Au pot de départ d'un collègue, tu vas volontiers vers les agents des autres services que tu ne connais pas."],["I",2,"Instruction d'un dossier","Pour faire avancer un dossier, tu préfères un échange écrit à une réunion."],["E",3,"Note au cabinet","Pour préparer une note délicate, tu réfléchis mieux en en parlant avec un collègue qu'en silence devant ton écran."],["I",3,"Télétravail","Une journée de télétravail au calme est pour toi la meilleure façon d'avancer sur les dossiers de fond."],["E",3,"Séminaire de service","Animer un atelier ou un séminaire de service te donne de l'énergie plutôt que de t'en prendre."],["I",3,"Comité de pilotage","En comité de pilotage, tu attends d'avoir bien réfléchi avant d'intervenir."],["E",3,"Bureau partagé","Un bureau partagé et animé te stimule plus qu'il ne te fatigue."]],
+NS:[["N",1,"Lecture d'un texte","Face à un texte réglementaire, tu t'intéresses davantage à son esprit qu'à sa lettre."],["S",1,"Nouveau dispositif","Quand un nouveau dispositif arrive, tu veux d'abord savoir concrètement comment l'appliquer, étape par étape."],["N",2,"Prospective","Tu te demandes souvent à quoi ressemblera ton administration dans vingt ans."],["S",2,"Retour du terrain","Tu fais davantage confiance à l'expérience des agents de terrain qu'aux grandes théories de la réforme de l'État."],["N",3,"Politique publique","Tu préfères concevoir la stratégie d'une politique publique plutôt que piloter sa mise en œuvre au quotidien."],["S",3,"Aide à la décision","Pour éclairer une décision, des chiffres précis et des faits vérifiés te rassurent plus qu'une intuition."],["N",3,"Travail interservices","Tu repères facilement des liens entre des dossiers que les services traitent chacun de leur côté."],["S",3,"Réforme","Une procédure qui a fait ses preuves vaut mieux qu'une réforme séduisante jamais testée."],["N",3,"Entretien annuel","On t'a déjà reproché d'être trop dans les idées et pas assez dans la mise en œuvre."]],
+TF:[["T",1,"Instruction d'un dossier","Pour trancher un dossier, la cohérence juridique compte plus que la situation personnelle de l'usager."],["F",1,"Vie d'équipe","Un conflit entre collègues de ton service t'affecte vraiment, même quand tu n'y es pour rien."],["T",2,"Relecture","Tu dis franchement à un collègue que sa note n'est pas au niveau, même au risque de le vexer."],["F",2,"Accueil du public","Quand tu appliques une règle à un usager, tu penses d'abord à ce qu'elle va changer dans sa vie."],["T",3,"Arbitrage","En arbitrage, un argument chiffré te convainc davantage qu'un témoignage émouvant."],["F",3,"Projet de service","Tu préfères construire un consensus dans l'équipe plutôt qu'imposer la solution la plus efficace."],["T",3,"Retour d'expérience","Après une erreur dans le service, ton premier réflexe est d'analyser le processus plutôt que de rassurer l'équipe."],["F",3,"Management","Remercier et encourager tes collègues fait pleinement partie de ton travail."],["T",3,"Réunion interservices","Les débats contradictoires entre services t'amusent plus qu'ils ne te mettent mal à l'aise."]],
+JP:[["J",1,"Agenda","Ton agenda professionnel est planifié plusieurs semaines à l'avance, et cela te rassure."],["P",1,"Échéance","Tu rends souvent tes dossiers au dernier moment, et c'est sous pression que tu donnes le meilleur."],["J",2,"Messagerie","Ta boîte mail professionnelle est rangée dans des dossiers soigneusement classés."],["P",2,"Changement de priorités","Quand le cabinet change les priorités du jour au lendemain, tu t'adaptes sans difficulté."],["J",3,"Plan de charge","Tu tiens une liste de tâches, et tu prends plaisir à cocher chaque dossier traité."],["P",3,"Procédures internes","Les procédures internes trop rigides t'ennuient : tu préfères garder des marges de manœuvre."],["J",3,"Conduite de projet","Pour toi, un rétroplanning bien construit est la clé de la réussite d'un projet de service."],["P",3,"Ton bureau","Ton bureau est un joyeux désordre de parapheurs et de dossiers, mais tu y retrouves toujours tout."],["J",3,"Réunion","Une réunion qui commence en retard ou sans ordre du jour t'agace profondément."]],
+ADM:[["W",1,"Statut","Le statut de fonctionnaire est une garantie indispensable d'indépendance face au pouvoir politique."],["M",1,"Rémunération","La rémunération des agents devrait davantage dépendre de leurs résultats."],["M",2,"Recrutement","Recruter plus de contractuels permet d'attirer plus vite des compétences rares."],["W",2,"Concours","Le concours reste le meilleur moyen de recruter les agents publics."],["W",3,"Indicateurs","Les indicateurs de performance déforment le travail plus qu'ils ne l'améliorent."],["M",3,"Relation aux usagers","L'usager devrait être considéré comme un client dont on mesure la satisfaction."],["W",3,"Procédure","Une procédure formelle protège l'usager davantage qu'elle ne le ralentit."],["M",3,"Organisation","L'administration gagnerait à fonctionner en mode projet, avec moins d'échelons hiérarchiques."]],
+ECO:[[-1,1,"Projet de loi de finances","Pour financer les services publics, l'État devrait taxer davantage les très hauts patrimoines."],[1,1,"Revue des dépenses","Pour réduire la dépense publique, il faut accepter de diminuer le nombre de fonctionnaires."],[-1,2,"Participations de l'État","L'État devrait reprendre le contrôle direct des secteurs stratégiques, comme l'énergie ou les autoroutes."],[1,3,"Politique économique","Ce sont les entreprises qui créent la richesse : l'administration doit d'abord leur simplifier la vie."],[-1,3,"Politique salariale","Le SMIC et les bas salaires de la fonction publique devraient être nettement revalorisés."],[1,3,"Transports régionaux","L'ouverture des lignes ferroviaires régionales à la concurrence améliore le service rendu aux usagers."],[1,3,"Retraites","Il faudra travailler plus longtemps pour garantir l'équilibre des retraites, fonctionnaires compris."],[-1,3,"Service public de l'emploi","Le versement du RSA ne devrait pas être conditionné à des heures d'activité."]],
+AUT:[[1,1,"Sécurité publique","Les forces de l'ordre devraient pouvoir généraliser la vidéosurveillance assistée par algorithmes."],[-1,1,"Libertés publiques","Une administration ne doit jamais sacrifier les libertés individuelles au nom de la sécurité."],[-1,2,"Déontologie","Face à une instruction qu'il juge injuste, un agent public peut légitimement désobéir."],[1,3,"Justice","La justice est trop laxiste : les peines devraient être plus systématiques et plus sévères."],[-1,3,"Santé publique","Le cannabis devrait être légalisé, et sa vente encadrée par l'État."],[1,3,"Jeunesse","Un service national, militaire ou civique, devrait être obligatoire pour tous les jeunes."],[1,3,"Fabrique de la loi","Un exécutif qui tranche vaut mieux qu'un Parlement qui débat sans fin, quitte à recourir au 49.3."],[-1,3,"Contrôle de la police","Les forces de l'ordre devraient être contrôlées par une instance indépendante plutôt que par leurs propres inspections."]],
+IMM:[[1,1,"Guichet des étrangers","Les préfectures devraient délivrer beaucoup moins de titres de séjour, y compris pour le travail et les études."],[-1,1,"Régularisation","L'administration devrait régulariser les travailleurs sans papiers employés dans les métiers en tension."],[1,2,"Éloignement","Les personnes déboutées du droit d'asile devraient être systématiquement reconduites à la frontière."],[-1,3,"Accueil des réfugiés","La France devrait accueillir davantage de réfugiés fuyant les guerres et les persécutions."],[1,3,"Nationalité","Le droit du sol devrait être supprimé ou fortement restreint."],[-1,3,"Élections municipales","Les étrangers non européens installés durablement devraient pouvoir voter aux élections municipales."],[1,3,"Prestations sociales","Certaines prestations sociales devraient être réservées aux Français."],[-1,3,"Services publics","L'immigration est globalement une chance pour la France et pour ses services publics."]],
+MOE:[[1,1,"Hall de la mairie","Une crèche de Noël dans le hall d'une mairie, c'est une tradition, pas une atteinte à la laïcité."],[-1,2,"Hôpital public","L'aide à mourir devrait être possible à l'hôpital public pour les malades incurables qui la demandent."],[1,2,"Politique familiale","La politique familiale devrait d'abord soutenir la famille traditionnelle."],[-1,3,"École publique","L'éducation à la sexualité et à l'égalité entre filles et garçons a toute sa place à l'école publique."],[-1,3,"État civil","La mention du sexe à l'état civil devrait pouvoir être modifiée sur simple déclaration en mairie."],[1,3,"Programmes scolaires","L'école a trop rompu avec la transmission des traditions et des repères."],[-1,3,"Filiation","Les couples de même sexe doivent avoir exactement les mêmes droits que les autres en matière de filiation."],[1,3,"Laïcité","Les pouvoirs publics devraient reconnaître davantage la place de la religion dans la société."]],
+EUR:[[-1,1,"Union européenne","Il faudrait aller vers une Europe fédérale, dotée d'un véritable gouvernement européen."],[1,2,"Droit européen","Quand une directive européenne contrarie l'intérêt national, l'administration française devrait pouvoir l'écarter."],[1,2,"Commande publique","Les marchés publics devraient réserver une préférence aux entreprises françaises, quitte à payer plus cher."],[-1,3,"Défense","Une défense européenne commune est préférable à des armées purement nationales."],[1,3,"Diplomatie","La France devrait quitter le commandement intégré de l'OTAN."],[-1,3,"Commerce extérieur","Les accords de libre-échange profitent globalement aux Français."],[1,3,"Monnaie","L'euro a fait plus de mal que de bien à l'économie française."],[-1,3,"Normes européennes","Les règles européennes protègent davantage qu'elles ne contraignent."]],
+ECL:[[1,1,"Arbitrage interministériel","Entre croissance et environnement, l'administration doit d'abord protéger l'activité économique et l'emploi."],[-1,2,"Infrastructures","Dans les projets financés par l'État, la biodiversité doit primer, quitte à abandonner certaines routes ou zones d'activité."],[-1,2,"Déplacements professionnels","Les agents publics ne devraient plus prendre l'avion dès que le train fait le trajet en moins de quatre heures."],[1,3,"Police de l'environnement","Les normes environnementales appliquées par les services de l'État freinent trop les agriculteurs et les entreprises."],[-1,3,"Restauration collective","Les cantines publiques devraient servir beaucoup moins de viande."],[1,3,"Innovation","L'innovation technologique suffira à régler l'essentiel du problème climatique."],[-1,3,"Sobriété","Pour le climat, les politiques publiques devront faire consommer moins, et pas seulement mieux."],[1,3,"Énergie","Il faut construire massivement de nouveaux réacteurs nucléaires."]],
+TER:[[-1,1,"Décentralisation","Les régions devraient pouvoir adapter certaines lois nationales à leurs spécificités."],[1,2,"Préfecture","Le préfet reste indispensable pour garantir l'unité de l'État dans les territoires."],[1,3,"Égalité territoriale","Les règles doivent être les mêmes partout, qu'il s'agisse d'école, de santé ou de transports."],[-1,3,"Finances locales","Les collectivités devraient pouvoir lever davantage leurs propres impôts."],[-1,3,"Statut particulier","Les territoires à forte identité, comme la Corse, la Bretagne, l'Alsace ou les outre-mer, devraient disposer d'une autonomie renforcée."],[1,3,"Organisation territoriale","La décentralisation a surtout créé des inégalités et des doublons."],[-1,3,"Langues régionales","L'école publique devrait pouvoir enseigner en immersion dans les langues régionales."],[1,3,"Services de l'État","Il faut renforcer les services de l'État dans les départements plutôt que confier de nouvelles compétences aux collectivités."]]
+};
+
+/* ---------- Orientation : domaines ---------- */
+/* g : métiers par tempérament ; cc : concours C, B, A, A+ ; ec : où servir selon l'échelle */
+const DOM={
+fin:{n:"Finances publiques et budget",s:"finances publiques",
+g:{NT:"Analyse budgétaire en administration centrale, contrôle de gestion, magistrature financière",NF:"Conciliation fiscale, accompagnement des usagers des impôts, budgets participatifs",SJ:"Comptabilité publique, gestion budgétaire, contrôle des dépenses",SP:"Contrôle fiscal sur place, brigades des douanes"},
+cc:["Agent administratif des finances publiques, ou adjoint administratif territorial au service des finances","Contrôleur des finances publiques, ou rédacteur territorial en direction financière","Inspecteur des finances publiques (ENFiP), ou attaché territorial en direction financière","Administrateur de l'État (INSP), ou magistrat des chambres régionales des comptes"],
+ec:{com:"Direction des finances d'une commune, ou service de gestion comptable des finances publiques",dep:"Direction départementale des finances publiques",reg:"Chambre régionale des comptes, ou direction régionale des finances publiques",nat:"Direction du budget, ou direction générale des finances publiques",int:"Commission européenne (budget de l'Union), ou Cour des comptes européenne"}},
+jur:{n:"Droit, contrôle et justice",s:"droit et contrôle",
+g:{NT:"Direction des affaires juridiques, légistique, magistrature administrative",NF:"Accès au droit, insertion et probation, défense des droits",SJ:"Greffe, contrôle de légalité, commande publique",SP:"Enquêtes de terrain : concurrence et fraudes, inspection du travail"},
+cc:["Adjoint administratif au ministère de la Justice, ou en préfecture","Greffier des services judiciaires, ou secrétaire administratif au contrôle de légalité","Attaché (IRA), inspecteur de la concurrence, de la consommation et de la répression des fraudes, ou conseiller pénitentiaire d'insertion et de probation","Magistrat judiciaire (ENM) ou administratif"],
+ec:{com:"Service juridique et de la commande publique d'une commune",dep:"Préfecture (contrôle de légalité), ou tribunal judiciaire",reg:"Tribunal administratif, ou cour d'appel",nat:"Direction des affaires juridiques d'un ministère, ou Conseil d'État",int:"Cour de justice de l'Union européenne, ou Conseil de l'Europe"}},
+soc:{n:"Social, emploi et santé",s:"social et santé",
+g:{NT:"Pilotage de politiques sociales ou de santé, inspection de l'action sanitaire et sociale",NF:"Travail social, insertion, médiation en santé",SJ:"Instruction des prestations, encadrement hospitalier ou médico-social",SP:"Urgence sociale, maraudes, soins et urgences hospitalières"},
+cc:["Agent social territorial, ou agent de service hospitalier qualifié","Moniteur-éducateur territorial, ou aide-soignant","Assistant socio-éducatif, infirmier, ou inspecteur de l'action sanitaire et sociale (EHESP)","Directeur d'hôpital, ou d'établissement sanitaire, social et médico-social (EHESP)"],
+ec:{com:"Centre communal d'action sociale",dep:"Département (solidarités, protection de l'enfance)",reg:"Agence régionale de santé",nat:"Direction générale de la cohésion sociale, ou de l'offre de soins",int:"Coopération sanitaire internationale, avec Expertise France"}},
+edu:{n:"Éducation, culture et jeunesse",s:"éducation et culture",
+g:{NT:"Inspection pédagogique, ingénierie de formation, programmation culturelle",NF:"Enseignement, éducation populaire, médiation culturelle",SJ:"Gestion d'établissement scolaire ou universitaire, archives et bibliothèques",SP:"Animation, sport, accueil des publics et régie de spectacle"},
+cc:["Adjoint territorial d'animation ou du patrimoine, ou ATSEM","Animateur territorial, assistant de conservation, ou secrétaire administratif de l'éducation nationale","Professeur (CRPE, CAPES), conseiller principal d'éducation, ou attaché d'administration de l'État","Personnel de direction, inspecteur, ou conservateur du patrimoine ou des bibliothèques"],
+ec:{com:"École, médiathèque ou service jeunesse d'une commune",dep:"Collège, ou services départementaux de l'éducation nationale",reg:"Lycée, rectorat, ou direction régionale des affaires culturelles",nat:"Direction générale de l'enseignement scolaire, ou ministère de la Culture",int:"Lycée français à l'étranger, ou Institut français"}},
+env:{n:"Environnement, agriculture et territoires",s:"environnement",
+g:{NT:"Planification écologique, aménagement du territoire, transition énergétique",NF:"Éducation à l'environnement, concertation, animation d'un parc naturel régional",SJ:"Autorisations environnementales, inspection des installations classées, police de l'eau",SP:"Police de la nature, gestion forestière, prévention des inondations"},
+cc:["Adjoint technique territorial, espaces naturels et espaces verts","Technicien de l'environnement, ou technicien supérieur du développement durable","Ingénieur de l'agriculture et de l'environnement, ingénieur des travaux publics de l'État, ou ingénieur territorial","Ingénieur des ponts, des eaux et des forêts (IPEF)"],
+ec:{com:"Service environnement ou espaces verts d'une commune",dep:"Direction départementale des territoires",reg:"DREAL, ou région (biodiversité, climat)",nat:"Direction générale de l'aménagement, du logement et de la nature, ou de l'énergie et du climat",int:"Négociations climatiques, ou Agence européenne pour l'environnement"}},
+sec:{n:"Sécurité, défense et secours",s:"sécurité et secours",
+g:{NT:"Planification de crise, renseignement, état-major",NF:"Prévention, aide aux victimes, formation aux premiers secours",SJ:"Administration de la sécurité civile, police judiciaire, gestion des moyens",SP:"Intervention : sapeurs-pompiers, police, gendarmerie, déminage"},
+cc:["Sapeur-pompier professionnel, ou adjoint administratif de l'intérieur","Gardien de la paix, sous-officier de gendarmerie, ou lieutenant de sapeurs-pompiers","Officier de police, officier de gendarmerie, ou capitaine de sapeurs-pompiers","Commissaire de police, ou administrateur de l'État"],
+ec:{com:"Police municipale",dep:"Service départemental d'incendie et de secours, ou cabinet du préfet",reg:"État-major de zone de défense et de sécurité",nat:"Direction générale de la sécurité civile et de la gestion des crises, ou de la police nationale",int:"Défense européenne, ou attaché de sécurité intérieure en ambassade"}},
+num:{n:"Numérique, données et innovation",s:"numérique",
+g:{NT:"Architecture des systèmes d'information, science des données, cybersécurité",NF:"Médiation et inclusion numériques, conception de services avec les usagers",SJ:"Conduite de projets informatiques, protection des données personnelles",SP:"Support, réseaux, intervention en cas d'incident"},
+cc:["Adjoint technique, au support informatique","Technicien des systèmes d'information et de communication, ou technicien territorial (informatique)","Ingénieur des systèmes d'information et de communication, ou ingénieur territorial","Ingénieur en chef territorial, ou programmes d'entrepreneurs d'intérêt général"],
+ec:{com:"Direction du numérique d'une ville ou d'une métropole",dep:"Département (inclusion numérique)",reg:"Région (aménagement numérique, données ouvertes)",nat:"Direction interministérielle du numérique, ou ANSSI",int:"Commission européenne (politique numérique)"}},
+inf:{n:"Transports, infrastructures et logement",s:"transports et logement",
+g:{NT:"Planification des mobilités, contrats de plan État-région, grands projets",NF:"Concertation sur les projets, mobilité solidaire, lutte contre le mal-logement",SJ:"Instruction des autorisations, contrôle des transports, gestion du logement social",SP:"Exploitation des routes, chantiers, viabilité hivernale"},
+cc:["Agent d'exploitation des routes, ou adjoint technique territorial","Technicien supérieur du développement durable, ou technicien territorial","Ingénieur des travaux publics de l'État (ENTPE), attaché (IRA), ou ingénieur territorial","Ingénieur des ponts, des eaux et des forêts, ou administrateur de l'État"],
+ec:{com:"Services techniques d'une commune (voirie, urbanisme)",dep:"Direction départementale des territoires, ou département (routes)",reg:"Région (trains régionaux), ou DREAL",nat:"Direction générale des infrastructures, des transports et des mobilités",int:"Commission européenne (politique des transports)"}},
+int:{n:"Europe et international",s:"international",
+g:{NT:"Diplomatie, négociations européennes, analyse stratégique",NF:"Coopération internationale, aide au développement, action culturelle à l'étranger",SJ:"Consulats (état civil, visas), gestion des fonds européens",SP:"Gestion de crise à l'étranger, sécurité des ambassades"},
+cc:["Adjoint administratif de chancellerie","Secrétaire de chancellerie","Secrétaire des affaires étrangères","Administrateur de l'État (INSP), ou concours des institutions européennes"],
+ec:{com:"Coopération décentralisée et jumelages d'une ville",dep:"Département (coopération transfrontalière)",reg:"Région (fonds européens, coopération internationale)",nat:"Ministère de l'Europe et des Affaires étrangères, ou Secrétariat général des affaires européennes",int:"Ambassade, représentation permanente, ou institutions européennes"}},
+rh:{n:"Management, ressources humaines et organisation",s:"management et RH",
+g:{NT:"Direction des ressources humaines, conseil en organisation, transformation publique",NF:"Accompagnement des carrières, formation, prévention des risques psychosociaux",SJ:"Gestion administrative et paie, secrétariat général, contrôle de gestion sociale",SP:"Logistique, moyens généraux, coordination des services techniques"},
+cc:["Adjoint administratif, en gestion du personnel","Secrétaire administratif, ou rédacteur territorial (ressources humaines)","Attaché d'administration de l'État (IRA), ou attaché territorial","Administrateur de l'État (INSP), ou administrateur territorial (INET)"],
+ec:{com:"Direction des ressources humaines d'une commune",dep:"Centre de gestion de la fonction publique territoriale",reg:"Plateforme régionale d'appui à la gestion des ressources humaines",nat:"Direction générale de l'administration et de la fonction publique",int:"Institutions européennes, ou OCDE"}}
+};
+const DOMK=Object.keys(DOM);
+/* [clé, niveau, situation, question, options] */
+const OQ=[
+['dom',1,'Orientation',"Dans quels domaines aimerais-tu le plus servir ?",DOMK.map(k=>[k,DOM[k].n])],
+['dip',1,'Ton parcours',"Quel est ton plus haut diplôme, ou celui que tu obtiendras bientôt ?",[['none','Aucun diplôme, CAP ou BEP'],['bac','Baccalauréat'],['bac2','Bac +2 (BTS, BUT…)'],['lic','Licence (bac +3)'],['mas',"Master ou diplôme d'école (bac +5)"],['doc','Doctorat']]],
+['sit',1,'Ton parcours',"Quelle est ta situation aujourd'hui ?",[['etu',"En études ou en fin d'études"],['tit','Agent public titulaire'],['con','Agent public contractuel'],['pri','En emploi dans le privé, à ton compte ou en mandat électif'],['rec',"En recherche d'emploi ou en reconversion"]]],
+['ech',2,'Orientation',"À quelle échelle préfères-tu agir ?",[['com','La commune, au plus près des habitants'],['dep',"Le département ou l'intercommunalité"],['reg','La région'],['nat',"L'État central, dans un ministère"],['int',"L'Europe et l'international"]]],
+['lieu',2,'Ton cadre de travail',"Où te sens-tu le plus à ta place ?",[['bur','Au bureau, sur des dossiers de fond'],['ter','Sur le terrain, au contact du réel'],['pub',"Face au public, à l'accueil ou au guichet"],['mix','Un peu de tout cela']]],
+['avoid',2,'Orientation',"Et les domaines qui t'ennuieraient le plus ?",DOMK.map(k=>[k,DOM[k].n]).concat([['non',"Aucun, tout m'intéresse"]])],
+['fp',3,'Ton parcours',"Quelle fonction publique t'attire le plus ?",[['etat',"La fonction publique d'État"],['terr','La fonction publique territoriale'],['hosp','La fonction publique hospitalière'],['ind','Peu importe, tant que je sers']]],
+['pub',3,'Ton cadre de travail',"Avec qui préfères-tu travailler au quotidien ?",[['usa','Les usagers'],['elu','Les élus et les décideurs'],['ent','Les entreprises et les partenaires'],['exp','Les collègues et les experts']]],
+['enc',3,'Ta trajectoire',"Encadrer une équipe, pour toi, c'est…",[['vite','Un objectif à court terme'],['tard','Pour plus tard, une fois le métier maîtrisé'],['exp',"Pas vraiment : je préfère l'expertise"]]],
+['mob',3,'Ta trajectoire',"Côté géographie, qu'est-ce qui te conviendrait ?",[['idf',"Paris et l'Île-de-France, pourquoi pas"],['reg','Une grande ville en région'],['loin',"L'outre-mer ou l'étranger"],['pres','Rester près de chez moi']]]
+];
+const DIP={none:['C',"Vise d'abord la catégorie C : de nombreux concours y sont ouverts sans diplôme, et certains recrutements s'y font même sans concours."],bac:['B',"Ton baccalauréat t'ouvre les concours de catégorie B, et bien sûr ceux de catégorie C."],bac2:['B',"Avec un bac +2, vise la catégorie B, y compris les concours de B principal réservés à ce niveau."],lic:['A',"Ta licence t'ouvre les concours de catégorie A : instituts régionaux d'administration, attachés, inspecteurs, professeurs."],mas:['A',"Avec un master, vise la catégorie A ; l'encadrement supérieur (INSP, INET, EHESP) est à ta portée."],doc:['A+',"Avec un doctorat, vise la catégorie A et l'encadrement supérieur : l'INSP et plusieurs corps ont des concours réservés aux docteurs."]};
+const SIT={etu:"le concours externe, dès la fin de tes études. Les classes Prépa Talents aident les étudiants boursiers à le préparer, et l'apprentissage dans le public est une autre porte d'entrée.",tit:"le concours interne, l'examen professionnel ou la promotion interne : ton expérience compte. Le détachement te permet aussi de changer de versant.",con:"le concours interne, ouvert aux contractuels selon leur ancienneté de services publics : ton expérience est un atout.",pri:"le troisième concours, ouvert aux personnes ayant une expérience professionnelle dans le privé, un mandat électif ou une responsabilité associative.",rec:"le concours externe, le troisième concours si tu as déjà une expérience professionnelle, ou le PACTE, un recrutement sans concours en catégorie C réservé à certains publics."};
+const ECH={com:'la commune',dep:"le département ou l'intercommunalité",reg:'la région',nat:"l'État central",int:"l'Europe et l'international"};
+const LIEU={bur:"Au bureau, sur des dossiers de fond : études, instruction, pilotage.",ter:"Sur le terrain : contrôle, intervention, chantier ou inspection.",pub:"Face au public : accueil, guichet, accompagnement des usagers.",mix:"Un peu de tout : les services déconcentrés offrent souvent cet équilibre entre bureau et terrain."};
+const PUB={usa:"Les usagers : là où le service public se voit et se vit.",elu:"Les élus et les décideurs : cabinets, directions générales, préfectures, là où se préparent les arbitrages.",ent:"Les entreprises et les partenaires : développement économique, contrôle, commande publique.",exp:"Les collègues et les experts : fonctions support, études, inspection, expertise."};
+const FPV={etat:"La fonction publique d'État : concours nationaux ou ministériels, et une mobilité possible dans toute la France.",terr:"La fonction publique territoriale : concours des centres de gestion et du CNFPT. Attention, la réussite t'inscrit sur une liste d'aptitude : à toi ensuite de trouver ton poste.",hosp:"La fonction publique hospitalière : recrutements souvent organisés par les établissements eux-mêmes et, pour l'encadrement supérieur, concours nationaux suivis d'une formation à l'EHESP.",ind:"Peu importe le versant : passe les concours des trois, et profite de la mobilité entre eux au fil de ta carrière."};
+const ENC={vite:"Encadrer vite : vise les postes de chef de bureau ou de service, et les formations au management public.",tard:"Encadrer plus tard : commence par l'expertise métier, puis prends une équipe quand le moment viendra.",exp:"Rester dans l'expertise : des parcours existent, de chargé de mission à expert de haut niveau."};
+const MOB={idf:"Paris et l'Île-de-France : c'est là que se trouvent la plupart des administrations centrales, et beaucoup de premières affectations à la sortie des instituts régionaux d'administration.",reg:"Une grande ville en région : services déconcentrés, collectivités et hôpitaux y recrutent largement.",loin:"L'outre-mer ou l'étranger : réseau diplomatique, lycées français, collectivités et services de l'État ultramarins.",pres:"Près de chez toi : privilégie les concours territoriaux et hospitaliers, qui recrutent localement ; les concours nationaux imposent souvent une mobilité."};
+
+const Q=[];
+for(const ax of ORDER) QS[ax].forEach((q,i)=>Q.push({id:ax+(i+1),ax,k:typeof q[0]==='string'?(q[0]===AX[ax].L?-1:1):q[0],lv:q[1],c:q[2],t:q[3]}));
+const MULTI={dom:3,avoid:9};
+OQ.forEach(o=>Q.push({id:'O'+o[0],ax:'OR',o:o[0],lv:o[1],c:o[2],t:o[3],opts:o[4],multi:MULTI[o[0]]||0}));
+const LV=['','Express','Rapide','Complète'];
+const NQ=[0,1,2,3].map(l=>Q.filter(q=>q.lv<=l).length);
+
+/* ---------- Les 13 variantes politiques ---------- */
+/* v : ECO, AUT, MOE, IMM, EUR, ECL, TER (−100 pôle de gauche, +100 pôle de droite) ; ad : administrations de cœur */
+const ADL=['Administration centrale',"Service de l'État",'Collectivité','Établissement public','Autorité ou institution'];
+const FAM=[
+{n:'Gauche radicale',sh:'Gauche radicale',ep:['anticapitaliste','anticapitaliste'],v:[-85,-40,-70,-70,25,-50,15],th:'Karl Marx · Rosa Luxemburg',kw:['Égalité','Planification','Biens communs','Droits sociaux'],st:"L'État bouclier social et levier de transformation.",d:"Pour toi, l'égalité réelle passe par une transformation profonde de l'économie : services publics étendus, redistribution forte, contrôle démocratique des secteurs clés. Tu te méfies du marché comme des traités qui le protègent, et tu places les droits sociaux au cœur du projet politique.",va:"de l'égalité réelle : des services publics étendus, des droits sociaux protégés et des secteurs clés sous contrôle démocratique.",ad:["Direction générale du travail (DGT)","Une unité de contrôle de l'inspection du travail","Commune populaire et son centre communal d'action sociale","Hôpital public, en centre hospitalier universitaire","Défenseur des droits"]},
+{n:'Social-démocratie',sh:'Sociaux-démocrates',ep:['social-démocrate','sociale-démocrate'],v:[-45,-5,-50,-35,-55,-25,-10],th:'Jean Jaurès · Léon Blum',kw:['Redistribution','Dialogue social','Réformisme','Europe sociale'],st:"L'État providence, garant de la cohésion sociale.",d:"Tu crois à un capitalisme régulé et corrigé par l'État social : impôt progressif, protection sociale, dialogue social et services publics de qualité. Réformiste plutôt que révolutionnaire, tu cherches le progrès par la négociation et la construction européenne.",va:"d'un État social qui corrige le marché par l'impôt, la protection sociale et le dialogue social.",ad:["Direction générale de la cohésion sociale (DGCS)","Direction départementale de l'emploi, du travail et des solidarités","Département, chef de file des solidarités","France Travail","Conseil économique, social et environnemental"]},
+{n:'Écologie politique',sh:'Écologistes',ep:['écologiste','écologiste'],v:[-45,-40,-65,-60,-55,-90,-65],th:'André Gorz · Ivan Illich',kw:['Sobriété','Vivant','Démocratie locale','Justice climatique'],st:"L'État planificateur de la transition, au plus près des territoires.",d:"Pour toi, les limites planétaires changent tout : il faut repenser la production, la consommation et la démocratie elle-même. Tu défends la sobriété, la décentralisation, les libertés et la justice sociale, avec la conviction que l'avenir se joue maintenant.",va:"de la transition : sobriété, protection du vivant, démocratie locale et justice climatique.",ad:["Direction générale de l'aménagement, du logement et de la nature (DGALN)","Direction régionale de l'environnement, de l'aménagement et du logement (DREAL)","Intercommunalité, pour le plan climat et les mobilités","Office français de la biodiversité ou ADEME","Commission nationale du débat public"]},
+{n:'Courant libertaire',sh:'Libertaires',ep:['libertaire','libertaire'],v:[-65,-90,-80,-85,0,-60,-90],th:'Élisée Reclus · Pierre Kropotkine',kw:['Autogestion','Fédéralisme','Libertés','Entraide'],st:"Le moins d'État possible, et des communes libres fédérées.",d:"Tu te méfies de toutes les dominations, celles de l'État comme celles du marché. Tu crois à l'autogestion, à la coopération et à la libre association des individus et des communes. L'administration idéale ? La plus horizontale possible, voire… aucune.",va:"de l'autonomie : moins de hiérarchie, plus de coopération, et des décisions prises au plus près des gens.",ad:["Direction interministérielle du numérique, pour les communs numériques","Délégation régionale académique à la jeunesse, à l'engagement et aux sports, pour l'éducation populaire","Petite commune rurale, au plus près des habitants","Parc naturel régional","Commission nationale de l'informatique et des libertés (CNIL)"]},
+{n:'Républicanisme jacobin',sh:'Jacobins',ep:['jacobin','jacobine'],v:[-35,35,-15,20,50,25,85],th:'Jean-Jacques Rousseau · Condorcet',kw:['République','Laïcité','Égalité','Souveraineté'],st:"L'État incarnation de la volonté générale.",d:"Tu tiens à une République une et indivisible, à l'égalité devant la loi, à l'école et à la laïcité. Tu défends un État fort et stratège, garant de l'intérêt général face aux intérêts particuliers, aux féodalités locales et aux contraintes extérieures.",va:"de la République une et indivisible : la même règle pour tous, l'école, la laïcité et un État stratège.",ad:["Direction générale de l'enseignement scolaire (DGESCO)","Préfecture de département","Commune, où le maire agit aussi au nom de l'État","Lycée public","Conseil d'État"]},
+{n:'Technocratie modernisatrice',sh:'Technocrates',ep:['saint-simonien','saint-simonienne'],v:[-5,20,-30,-10,-55,50,50],th:'Henri de Saint-Simon · Paul Delouvrier',kw:['Plan','Expertise','Grands projets','Modernisation'],st:"L'État aménageur et ingénieur, qui prépare l'avenir.",d:"Tu crois au progrès par l'expertise, la planification et les grands projets. L'État doit voir loin et voir grand : infrastructures, recherche, industrie, aménagement du territoire. Les querelles partisanes t'intéressent moins que l'efficacité des solutions.",va:"du progrès par l'expertise : planifier, aménager, moderniser, voir loin et voir grand.",ad:["Direction générale des infrastructures, des transports et des mobilités (DGITM)","Secrétariat général pour les affaires régionales, pour le contrat de plan État-région","Métropole, pour les grands projets urbains","Société des grands projets (ex-Société du Grand Paris)","Autorité de sûreté nucléaire et de radioprotection (ASNR)"]},
+{n:'Libéralisme progressiste',sh:'Centre libéral',ep:['centriste','centriste'],v:[35,10,-45,-15,-80,0,-10],th:'Jean Monnet · Simone Veil',kw:['Europe','Réforme','Pragmatisme','Ouverture'],st:"L'État régulateur et investisseur, qui accompagne plus qu'il ne dirige.",d:"Tu cherches l'équilibre entre efficacité économique et progrès social, ouverture au monde et protection. L'Europe est ton horizon naturel, et tu fais confiance à l'innovation, au dialogue et au pragmatisme plutôt qu'aux grandes idéologies.",va:"de l'équilibre : réformer avec pragmatisme, ouvrir la France à l'Europe et au monde, dialoguer plutôt que cliver.",ad:["Secrétariat général des affaires européennes (SGAE)","Représentation permanente de la France auprès de l'Union européenne, à Bruxelles","Collectivité européenne d'Alsace, pour la coopération transfrontalière","Business France","Haute Autorité pour la transparence de la vie publique (HATVP)"]},
+{n:'Démocratie chrétienne',sh:'Démocrates-chrétiens',ep:['démocrate-chrétien','démocrate-chrétienne'],v:[5,10,35,-20,-65,-20,-45],th:'Marc Sangnier · Robert Schuman',kw:['Personne','Subsidiarité','Solidarité','Europe'],st:"L'État subsidiaire, qui s'appuie sur les corps intermédiaires et protège les plus fragiles.",d:"Tu places la dignité de la personne au centre : solidarité, famille, corps intermédiaires et subsidiarité. Tu crois à une économie sociale de marché, à la construction européenne et à une société de responsabilité, attachée à ses repères.",va:"de la personne : solidarité, subsidiarité, corps intermédiaires et sens de la responsabilité.",ad:["Délégation interministérielle à l'hébergement et à l'accès au logement (DIHAL)","Service pénitentiaire d'insertion et de probation (SPIP)","Département, pour la protection de l'enfance et l'autonomie","Établissement médico-social ou EHPAD public","Commission nationale consultative des droits de l'homme (CNCDH)"]},
+{n:'Libéralisme classique',sh:'Libéraux',ep:['libéral','libérale'],v:[85,-45,-25,-15,-15,45,-55],th:'Frédéric Bastiat · Benjamin Constant',kw:['Liberté','Initiative','Concurrence','Responsabilité'],st:"L'État minimal, recentré sur ses missions régaliennes.",d:"Pour toi, la liberté individuelle est la valeur cardinale, en économie comme dans la vie privée. Tu te méfies de l'État omniprésent, de la dépense publique et de l'inflation normative, et tu fais confiance à la responsabilité individuelle, à la concurrence et à l'initiative.",va:"de la liberté : un État recentré sur ses missions, moins de normes et davantage de confiance dans l'initiative.",ad:["Direction générale des entreprises (DGE)","Direction départementale de la protection des populations, pour des marchés loyaux","Région, compétente pour le développement économique","Institut national de la propriété industrielle (INPI)","Autorité de la concurrence"]},
+{n:'Gaullisme',sh:'Gaullistes',ep:['gaulliste','gaulliste'],v:[20,55,25,40,45,40,55],th:'Charles de Gaulle · André Malraux',kw:['Indépendance','Autorité','Nation','Participation'],st:"L'État fort et stratège, au service de l'indépendance nationale.",d:"Tu as « une certaine idée de la France » : un État fort, une nation indépendante, une autorité qui tranche. Ni tout à fait de droite ni tout à fait de gauche en économie, tu crois à la grandeur nationale, à la participation et à un exécutif capable de décider.",va:"d'un État fort et d'une nation indépendante : une administration qui tranche, qui protège et qui voit loin.",ad:["Direction générale de l'armement (DGA)","Préfecture de zone de défense et de sécurité","Région : le référendum de 1969 voulait déjà en faire une collectivité","Commissariat à l'énergie atomique (CEA), créé en 1945","Conseil constitutionnel"]},
+{n:'Conservatisme',sh:'Conservateurs',ep:['conservateur','conservatrice'],v:[50,45,75,50,5,25,-15],th:'Edmund Burke · Alexis de Tocqueville',kw:['Transmission','Ordre','Famille','Enracinement'],st:"L'État garant de l'ordre et des institutions, mais économe.",d:"Tu crois à la transmission : celle de la famille, des institutions, des traditions et du patrimoine. Sans refuser le changement, tu te méfies des ruptures brutales et des utopies. L'ordre, la responsabilité et la liberté d'entreprendre forment ton socle.",va:"de la transmission : des institutions solides, des repères préservés et une gestion économe.",ad:["Direction générale des patrimoines et de l'architecture","Direction régionale des affaires culturelles (DRAC)","Département rural, attaché à ses cantons","Centre des monuments nationaux","Cour des comptes, gardienne des deniers publics depuis 1807"]},
+{n:'Souverainisme national',sh:'Souverainistes',ep:['souverainiste','souverainiste'],v:[-5,75,50,90,85,30,40],th:'Jean Bodin · Ernest Renan',kw:['Souveraineté','Frontières','Protection','Identité'],st:"L'État-nation souverain, protecteur et maître de ses frontières.",d:"Pour toi, la nation est le cadre naturel de la démocratie et de la protection. Tu veux reprendre la maîtrise des frontières, du droit et de l'économie face à l'Union européenne et à la mondialisation, et tu fais de l'identité et de la sécurité des priorités.",va:"de la nation : maîtrise des frontières, primauté du droit national et protection de l'économie.",ad:["Direction générale des douanes et droits indirects (DGDDI)","Service des étrangers d'une préfecture","Commune, avec sa police municipale","Office français de l'immigration et de l'intégration (OFII)","Viginum, contre les ingérences numériques étrangères"]},
+{n:'La Plaine',sh:'La Plaine',ep:['modéré','modérée'],v:[0,0,0,0,0,0,0],th:'Montaigne · Montesquieu',kw:['Nuance','Équilibre','Pragmatisme','Mesure'],st:"Un État ni minimal ni maximal : à sa juste place, selon les sujets.",d:"Comme les députés de la Plaine à la Convention, assis entre la Montagne et la Gironde, tu te méfies des positions tranchées. Tu juges sur pièces, dossier par dossier, et tu préfères l'équilibre à l'idéologie. Certains y verront de l'indécision ; toi, tu appelles ça la nuance.",va:"de la mesure : tu juges sur pièces, dossier par dossier, loin des dogmes.",ad:["Insee, pour des chiffres plutôt que des slogans","Sous-préfecture, la proximité sans le tapage","Intercommunalité, l'art du compromis entre communes","Cerema, l'expertise publique tous terrains","Commission d'accès aux documents administratifs (CADA)"]}
+];
+const DOC=[
+{a:'wébérienne orthodoxe',d:"La bureaucratie au sens noble est pour toi une conquête démocratique : règles impersonnelles, carrière, statut et neutralité. L'administration n'est pas une entreprise, et l'usager n'est pas un client."},
+{a:'néo-wébérienne',d:"Le statut, le droit et l'éthique du service public restent tes repères, mais tu acceptes de moderniser les outils : numérique, évaluation, simplification, sans sacrifier l'essentiel."},
+{a:'pragmatique',d:"Ni culte de la procédure, ni religion de l'indicateur : tu choisis l'outil selon le problème. Ta réponse préférée à une question de doctrine ? « Ça dépend du contexte. »"},
+{a:'managériale',d:"Tu crois à la culture du résultat, au pilotage par objectifs et à la responsabilisation des encadrants, dans le respect du cadre juridique et des garanties des agents."},
+{a:'du nouveau management public',d:"Indicateurs, contrats d'objectifs, agences, agilité : pour toi, l'administration doit s'inspirer des meilleures pratiques du privé pour gagner en efficacité."}
+];
+const VOIE={W:"le concours avant tout, pour un corps, une carrière et des garanties statutaires.",M:"le concours, mais pas seulement, car contrats, détachements, établissements publics et agences t'ouvriront aussi des portes.",x:"le concours d'abord, sans t'interdire les contrats ni les détours par les agences."};
+const BADGES=[
+{t:"Funambule",ok:R=>R.bal.length>=2,d:"Tu marches sur le fil entre plusieurs profils : une souplesse rare, et un vrai casse-tête pour les tests de personnalité."},
+{t:"Couteau suisse",ok:R=>PERS.every(k=>Math.abs(R.s[k])<=20),d:"Tes quatre dimensions de tempérament frôlent l'équilibre : un profil généraliste, à l'aise partout. La définition même de l'attaché d'administration."},
+{t:"Hussard noir de la République",ok:R=>R.g==='NF'&&R.s.TER>=25,d:"Comme les instituteurs de la IIIe République, tu crois à l'émancipation par l'école et par la République."},
+{t:"Grand commis de l'État",ok:R=>(R.g==='NT'||R.g==='SJ')&&R.s.ADM<=-20&&R.s.TER>=20,d:"Tu as l'étoffe des serviteurs de l'État qui ont bâti les grandes administrations."},
+{t:"Électron libre",ok:R=>R.code[3]==='P'&&R.s.AUT<=-35,d:"Les circuits de validation n'ont jamais vraiment été ta tasse de thé."},
+{t:"{Girondin|Girondine} dans l'âme",ok:R=>R.s.TER<=-50,d:"Pour toi, la France se gouverne d'abord depuis ses territoires."},
+{t:"{Jacobin|Jacobine} de cœur",ok:R=>R.s.TER>=50,d:"La République une et indivisible, et le préfet au milieu du village."},
+{t:"Cœur européen",ok:R=>R.s.EUR<=-55,d:"Pour toi, l'avenir de la France s'écrit à vingt-sept."},
+{t:"Souveraineté d'abord",ok:R=>R.s.EUR>=55,d:"Pour toi, la démocratie s'exerce d'abord dans le cadre national."},
+{t:"Fibre verte",ok:R=>R.s.ECL<=-55,d:"Les limites planétaires sont ton premier critère de décision."},
+{t:"{Gardien|Gardienne} du statut",ok:R=>R.s.ADM<=-50,d:"Le statut de 1946 et la loi Le Pors de 1983 n'ont pas de meilleur défenseur."},
+{t:"Start-upper de la République",ok:R=>R.s.ADM>=45&&R.code[1]==='N',d:"Indicateurs, itérations, ateliers : tu as déjà proposé un sprint à ton chef de bureau."}
+];
+
+/* ---------- Outils ---------- */
+const HY=12;
+const VALS=[-3,-2,-1,0,1,2,3];
+const LBL=["Pas du tout d'accord","Pas d'accord","Plutôt pas d'accord","Neutre","Plutôt d'accord","D'accord","Tout à fait d'accord"];
+const SZ=['clamp(32px,7vw,54px)','clamp(27px,5.8vw,44px)','clamp(22px,4.6vw,35px)','clamp(18px,3.6vw,26px)','clamp(22px,4.6vw,35px)','clamp(27px,5.8vw,44px)','clamp(32px,7vw,54px)'];
+const W7=[1.2,1,1,1,.9,.9,.6],WS=W7.reduce((a,b)=>a+b,0);
+const KEY='quel-agent-public-v2';
+const S={lvl:1,gen:'m',ans:{},pos:0,view:'quiz',cx:'ECO',cy:'AUT',ref:null,dsel:0};
+let seq=[],lastR=null,resumed=false,tm=0,rst=0,DL=null,blob=null;
+const app=document.getElementById('app'),dlg=document.getElementById('dlg'),dbody=document.getElementById('dbody');
+const fr=s=>s.replace(/ ([:;?!%»])/g,' $1').replace(/« /g,'« ');
+const gi=()=>S.gen==='f'?1:0;
+const gx=t=>t.replace(/\{([^|}]*)\|([^}]*)\}/g,(m,a,b)=>gi()?b:a);
+const lc=s=>/^[A-ZÀ-Ý][a-zà-ÿ'’ ]/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s;
+const uc=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const et=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+const grp=c=>c[1]==='N'?(c[2]==='T'?'NT':'NF'):(c[3]==='J'?'SJ':'SP');
+const nm=c=>AR[c].n[gi()];
+const sh=c=>(AR[c].s||AR[c].n)[gi()];
+const hnm=c=>HN[c][0][gi()];
+const de=c=>{const n=nm(c);return n.startsWith('Le ')?'du '+n.slice(3):n.startsWith('La ')?'de la '+n.slice(3):n.startsWith("L'")?"de l'"+n.slice(2):'de '+n;};
+const gst=k=>`--gc:${GR[k].c[0]};--gc2:${GR[k].c[1]}`;
+const ico=(c,cls='')=>`<span class="ico ${cls}" style="${gst(grp(c))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[c]}"/></svg></span>`;
+const duo=c=>(c[0]==='E'?'I':'E')+c[1]+c[2]+(c[3]==='J'?'P':'J');
+const opp=c=>c.split('').map(ch=>({E:'I',I:'E',N:'S',S:'N',T:'F',F:'T',J:'P',P:'J'})[ch]).join('');
+const flip=(c,k)=>{const i=PERS.indexOf(k),A=AX[k];return c.slice(0,i)+(c[i]===A.L?A.R:A.L)+c.slice(i+1);};
+const base=R=>R.near?`${HN[R.code][1][gi()]}${hnm(R.code)}-${hnm(R.near)}`:sh(R.code);
+const title=R=>`${base(R)} ${R.fams[0].f.ep[gi()]}`;
+const grpN=R=>GR[R.g].n+(R.near&&grp(R.near)!==R.g?' et '+lc(GR[grp(R.near)].n):'');
+const pct=v=>Math.round(50+Math.abs(v)/2);
+const hyk=(k,v)=>SERV.includes(k)&&Math.abs(v)<=HY;
+const pl=(k,v)=>v===0?'pile au milieu':`${hyk(k,v)?'entre-deux, ':''}${pct(v)} % ${v<0?AX[k].l:AX[k].r}`;
+const docOf=v=>DOC[v<=-50?0:v<-HY?1:v<=HY?2:v<50?3:4];
+const isA=q=>q.ax==='OR'?(q.multi?Array.isArray(S.ans[q.id])&&S.ans[q.id].length>0:typeof S.ans[q.id]==='string'):typeof S.ans[q.id]==='number';
+const arr=v=>Array.isArray(v)?v:typeof v==='string'?[v]:[];
+const favs=()=>arr(S.ans.Odom).filter(k=>DOM[k]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toStage=()=>document.getElementById('stage').scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});
+
+/* ---------- Questionnaire ---------- */
+function buildSeq(){
+  const out=[];
+  for(let l=1;l<=S.lvl;l++){
+    const lists=ORDER.map(a=>Q.filter(q=>q.ax===a&&q.lv===l)),lik=[];
+    for(let i=0;lists.some(x=>x[i]);i++) lists.forEach(x=>{if(x[i])lik.push(x[i]);});
+    const ors=Q.filter(q=>q.ax==='OR'&&q.lv===l),n=lik.length,m=ors.length;
+    let k=0;
+    for(let i=0;i<n;i++){out.push(lik[i]);while(k<m&&i+1===Math.round((k+.5)*n/m)){out.push(ors[k]);k++;}}
+    while(k<m){out.push(ors[k]);k++;}
+  }
+  return out;
+}
+const firstOpen=()=>seq.findIndex(q=>!isA(q));
+function reached(){let r=0;for(let l=1;l<=3;l++){if(Q.every(q=>q.lv>l||isA(q)))r=l;else break;}return r;}
+function renderStep(){
+  const it=seq[S.pos];
+  if(!it){S.view='results';renderResults();return;}
+  const tot=seq.length,done=seq.filter(isA).length,v=S.ans[it.id],first=seq.findIndex(q=>q.lv===it.lv),or=it.ax==='OR';
+  let note='';
+  if(resumed)note=`Reprise de ton questionnaire : ${done} réponses déjà enregistrées.`;
+  else if(S.pos===0&&done===0)note="Réponds en pensant à ta vie d'agent public, ou à celle que tu imagines. Il n'y a pas de bonne réponse, seulement la tienne.";
+  else if(it.lv>1&&S.pos===first)note=`Version ${LV[it.lv].toLowerCase()} : ${NQ[it.lv]-NQ[it.lv-1]} questions de plus pour affiner ton profil.`;
+  else if(or&&seq.indexOf(it)===seq.findIndex(q=>q.ax==='OR'))note="Quelques questions d'orientation se glissent dans le test : elles ne jugent pas ton tempérament, elles affinent tes pistes de carrière.";
+  resumed=false;
+  const ticks=[1,2].filter(l=>l<S.lvl).map(l=>`<b style="left:${NQ[l]/tot*100}%"></b>`).join('');
+  const mu=or&&it.multi,fv=it.o==='avoid'?favs():[];
+  const end=mu?`<span class="kb">Clavier : 1 à 9 et 0, Entrée pour valider</span><button type="button" class="btn" id="okM">Valider</button>`:firstOpen()<0?'<button type="button" class="btn" id="toRes">Voir mon résultat</button>':`<span class="kb">Clavier : touches 1 à ${or?Math.min(9,it.opts.length):7}, retour arrière pour revenir</span>`;
+  const hint=!mu?'':it.o==='dom'?`<p class="mhint">Jusqu'à ${it.multi} choix, dans l'ordre de tes préférences : le premier sera ton option principale.</p>`:`<p class="mhint">Autant de choix que tu veux${fv.length?' ; tes domaines préférés sont grisés':''}.</p>`;
+  const body=or?`${hint}<div class="opts" role="group" aria-label="Choix possibles">${it.opts.map(([k,l],j)=>`<button type="button" class="opt" data-o="${k}" aria-pressed="${mu?arr(v).includes(k):v===k}"${fv.includes(k)?' disabled':''}><b>${j+1}</b>${l}${mu?'<i class="rk"></i>':''}</button>`).join('')}</div>`
+    :`<div class="scl"><span class="no">Pas d'accord</span><span class="mid">Neutre</span><span class="yes">D'accord</span></div><div class="dots" role="group" aria-label="Ton degré d'accord">${VALS.map((x,j)=>`<button type="button" class="dot" data-v="${x}" aria-label="${LBL[j]}" aria-pressed="${v===x}" style="--s:${SZ[j]};--c:var(${x<0?'--red':x>0?'--acc':'--mute'})"><span></span></button>`).join('')}</div>`;
+  const h=`<div class="sheet step" tabindex="-1"><div class="qh"><span>Version <b>${LV[S.lvl].toLowerCase()}</b></span><span>Question ${S.pos+1} / ${tot}</span></div><div class="pg" aria-hidden="true"><i style="width:${done/tot*100}%"></i>${ticks}</div>${note?`<p class="note">${note}</p>`:''}<p class="ctx${or?' or':''}">${it.c}</p><h2 class="qt${or?' short':''}">${it.t}</h2>${body}<div class="qf"><button type="button" class="ghost" id="prev"${S.pos===0?' disabled':''}>← Précédente</button>${end}</div></div>`;
+  const had=app.contains(document.activeElement);
+  app.innerHTML=fr(h);
+  if(had){const s=app.querySelector('.step');if(s)s.focus({preventScroll:true});}
+  if(mu)syncM(it);
+}
+function syncM(it){
+  const a=arr(S.ans[it.id]),fv=it.o==='avoid'?favs():[];
+  app.querySelectorAll('.opt').forEach(b=>{const k=b.dataset.o,i=a.indexOf(k);b.setAttribute('aria-pressed',String(i>=0));const r=b.querySelector('.rk');if(r)r.textContent=fr(fv.includes(k)?'dans tes choix':it.o==='dom'&&i>=0?`choix ${i+1}`:'');});
+  const ok=document.getElementById('okM');if(ok){ok.disabled=!a.length;ok.textContent=a.length?`Valider (${a.length})`:'Choisis au moins une réponse';}
+}
+function toggle(k){
+  const it=seq[S.pos];if(!it||!it.multi)return;
+  const fv=it.o==='avoid'?favs():[];if(fv.includes(k))return;
+  if(k==='non'){S.ans[it.id]=['non'];save();syncM(it);advance(260);return;}
+  let a=arr(S.ans[it.id]).filter(x=>x!=='non'&&!fv.includes(x));
+  const i=a.indexOf(k);
+  if(i>=0)a.splice(i,1);else if(a.length<it.multi)a.push(k);else return;
+  if(a.length)S.ans[it.id]=a;else delete S.ans[it.id];
+  save();syncM(it);
+}
+function advance(ms){
+  clearTimeout(tm);
+  tm=setTimeout(()=>{
+    S.pos++;
+    if(S.pos>=seq.length){const f=firstOpen();if(f>=0)S.pos=f;else{S.view='results';go();toStage();return;}}
+    go();
+  },ms);
+}
+function pick(v){
+  const it=seq[S.pos];if(!it)return;
+  S.ans[it.id]=v;save();
+  app.querySelectorAll('.dot,.opt').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v!==undefined?+b.dataset.v:b.dataset.o)===v)));
+  advance(170);
+}
+function prev(){if(S.pos>0){S.pos--;go();}}
+function setLvl(l){
+  S.lvl=l;seq=buildSeq();
+  const f=firstOpen();
+  if(f<0)S.view='results';else{S.view='quiz';S.pos=f;}
+  go();
+}
+
+/* ---------- Calcul ---------- */
+function compute(){
+  const sum={},cnt={};
+  for(const q of Q){if(q.ax==='OR'||!isA(q))continue;sum[q.ax]=(sum[q.ax]||0)+q.k*S.ans[q.id];cnt[q.ax]=(cnt[q.ax]||0)+1;}
+  const s={};for(const k in AX)s[k]=cnt[k]?Math.round(sum[k]/(3*cnt[k])*100):0;
+  const code=PERS.map(k=>s[k]<=0?AX[k].L:AX[k].R).join('');
+  const bal=PERS.filter(k=>Math.abs(s[k])<=HY).sort((a,b)=>Math.abs(s[a])-Math.abs(s[b]));
+  let set=[code];for(const k of bal)set=set.concat(set.map(c=>flip(c,k)));
+  const fams=FAM.map(f=>{let d=0;POL.forEach((k,i)=>{d+=W7[i]*(s[k]-f.v[i])**2;});d=Math.sqrt(d/WS);return {f,d,aff:Math.max(0,Math.round(100-d))};}).sort((x,y)=>x.d-y.d);
+  const o={};OQ.forEach(x=>{const v=S.ans['O'+x[0]];if(typeof v==='string')o[x[0]]=v;});
+  o.doms=favs().slice(0,3);o.dom=o.doms[0];o.avoids=arr(S.ans.Oavoid).filter(k=>DOM[k]&&!o.doms.includes(k));delete o.avoid;
+  return {s,code,bal,mates:set.slice(1),near:bal.length?flip(code,bal[0]):null,shown:PERS.map((k,i)=>bal.includes(k)?'x':code[i]).join(''),d:Math.abs(s.ADM)<=HY?'x':(s.ADM<0?'W':'M'),g:grp(code),a:AR[code],fams,doc:docOf(s.ADM),rc:reached(),o};
+}
+const prox=(s,c)=>{let d=0;PERS.forEach((k,i)=>{d+=Math.abs(s[k]-(c[i]===AX[k].L?-100:100));});return Math.round(100-d/8);};
+
+/* ---------- Rendu du profil ---------- */
+function bar(k,v,col,desc){
+  const A=AX[k],pos=(v+100)/2,lo=Math.min(50,pos),w=Math.abs(pos-50);
+  return `<div class="bar"><div class="bh"><span class="${v<0?'on':''}">${A.l}${A.L?' ('+A.L+')':''}</span><b>${A.n}</b><span class="${v>0?'on':''}">${A.r}${A.R?' ('+A.R+')':''}</span></div><div class="tr${hyk(k,v)?' hy':''}"><i style="left:${lo}%;width:${w}%;background:${col}"></i><u style="left:${pos}%;border-color:${col}"></u></div><div class="bv">${pl(k,v)}</div>${desc&&A.d?`<p class="bd">${A.d}</p>`:''}</div>`;
+}
+function blocks(c,R){
+  const a=AR[c],mc=R&&R.near?R.near:null,m=mc?AR[mc]:null,d=duo(c),o=opp(c);
+  const tg=(x,cc)=>m?`${x} <small class="og">côté ${hnm(cc)}</small>`:x;
+  const ul=x=>`<ul>${x.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+  const fo=m?[tg(a.fo[0],c),tg(a.fo[1],c),tg(m.fo[0],mc),tg(m.fo[1],mc)]:a.fo;
+  const vi=m?[tg(a.vi[0],c),tg(a.vi[1],c),tg(m.vi[0],mc)]:a.vi;
+  const wm=['W','M'].map(x=>{const mine=R&&(R.d===x||R.d==='x');return `<p class="${mine?'me':''}"><b>Version ${x}${R&&R.d===x?', la tienne':R&&R.d==='x'?', toi aussi':''} :</b> ${a[x]}</p>`;}).join('');
+  return `<div class="blocks"><div class="blk"><h3>${m?'Tes forces, des deux côtés':'Tes forces'}</h3>${ul(fo)}</div><div class="blk"><h3>Tes points de vigilance</h3>${ul(vi)}</div><div class="blk"><h3>Au quotidien</h3><dl><dt>En réunion</dt><dd>${tg(a.re,c)}</dd><dt>Face à une crise</dt><dd>${m?tg(m.cr,mc):a.cr}</dd><dt>Avec ta hiérarchie</dt><dd>${tg(a.hi,c)}</dd></dl></div><div class="blk"><h3>Signes particuliers</h3><dl><dt>Ta phrase culte</dt><dd>« ${a.ci} »</dd><dt>Ton cauchemar administratif</dt><dd>${m?tg(m.ca,mc):a.ca}</dd><dt>Ton objet fétiche</dt><dd>${a.ob}</dd></dl></div><div class="blk"><h3>Wébérien ou managérial</h3>${wm}</div><div class="blk"><h3>Tes relations de travail</h3><p><b>Ton binôme idéal</b><br><button type="button" class="lnk" data-prof="${d}">${nm(d)}</button> (${d}) : même regard sur le monde, énergies complémentaires.</p><p><b>Ton opposé, et meilleur professeur</b><br><button type="button" class="lnk" data-prof="${o}">${nm(o)}</button> (${o}) : tout vous sépare, c'est pour cela que vous avez tant à vous apprendre.</p></div></div>`;
+}
+function whereBase(c){
+  const a=AR[c],cats=['C','B','A','Évolution'];
+  return `<div class="three"><div class="blk"><h3>Les métiers du profil</h3><ul>${a.po.map(i=>`<li>${i}</li>`).join('')}</ul></div><div class="blk"><h3>Ses concours, de C à A</h3><dl class="cc">${a.cc.map((x,i)=>`<div><dt>${cats[i]}</dt><dd>${x}</dd></div>`).join('')}</dl><p class="voie"><b>En version W :</b> ${VOIE.W}<br><b>En version M :</b> ${VOIE.M}</p></div><div class="blk"><h3>Son administration de cœur</h3><p>Elle dépend de ta variante politique&nbsp;; les concours conseillés, eux, dépendent de ton domaine et de ton diplôme. Fais le test pour les découvrir, ou parcours les treize variantes plus bas.</p></div></div>`;
+}
+function whereR(R){
+  const o=R.o,ds=o.doms,di=Math.max(0,Math.min(S.dsel||0,ds.length-1)),D=DOM[ds[di]]||null,a=R.a,g=R.g,mg=R.near?grp(R.near):null;
+  const nat=HN[R.code][2],allergic=!!nat&&o.avoids.includes(nat),oth=o.avoids.filter(k=>k!==nat);
+  const cat=o.dip&&DIP[o.dip]?DIP[o.dip][0]:null,CI=['C','B','A','A+'],f=R.fams[0].f;
+  let b1=`<div class="blk"><h3>${D?`${ds.length>1?(di?`Ton option n° ${di+1}`:'Ton option principale'):'Ton option'} : ${D.s}`:'Tes métiers'}</h3>`;
+  if(D){
+    b1+=`<p><b>${GR[g].n} :</b> ${lc(D.g[g])}.</p>`;
+    if(mg&&mg!==g)b1+=`<p><b>${GR[mg].n} :</b> ${lc(D.g[mg])}.</p>`;
+  }
+  if(allergic)b1+=`<p class="me"><b>${nm(R.code)}, version sans ${DOM[nat].s}.</b> Ton profil s'exerce d'habitude dans ce domaine, que tu préfères éviter : ces recommandations s'en écartent.</p>`;
+  else{const po=R.near?a.po.slice(0,3).concat(AR[R.near].po.slice(0,2)):a.po;b1+=`<p class="kick">Les classiques de ton profil</p><ul>${po.map(i=>`<li>${i}</li>`).join('')}</ul>`;}
+  if(oth.length)b1+=`<p class="cap">Domaine${oth.length>1?'s':''} écarté${oth.length>1?'s':''} : ${oth.map(k=>lc(DOM[k].n)).join(' ; ')}.</p>`;
+  b1+='</div>';
+  const rows=D?D.cc:a.cc,labs=D?CI:['C','B','A','Évolution'];
+  let b2=`<div class="blk"><h3>Tes concours${D?', '+D.s:''}</h3><dl class="cc">${rows.map((x,i)=>{const t=cat&&labs[i]===cat;return `<div class="${t?'tgt':''}"><dt>${labs[i]}</dt><dd>${x}${t?' <small class="og">ton niveau</small>':''}</dd></div>`;}).join('')}</dl>`;
+  const dl=(rows,cls)=>rows.length?`<dl class="ad${cls?' '+cls:''}">${rows.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`:'';
+  const r2=[];
+  if(D&&cat&&!allergic){const pr=a.cc[CI.indexOf(cat)];if(pr&&!D.cc.includes(pr))r2.push(['Le classique de ton profil',pr]);}
+  if(cat)r2.push(['Ton diplôme',DIP[o.dip][1]]);
+  r2.push(["Ta voie d'accès",uc(o.sit&&SIT[o.sit]?SIT[o.sit]:'le concours externe ou interne, selon ton parcours.')]);
+  r2.push([`Avec ta doctrine ${R.doc.a}`,uc(VOIE[R.d])]);
+  b2+=dl(r2,'voie')+'</div>';
+  const r3=[];
+  if(D&&o.ech&&D.ec[o.ech])r3.push([`À ton échelle, ${ECH[o.ech]}, en ${D.s}`,D.ec[o.ech]]);
+  if(o.fp&&FPV[o.fp])r3.push(['Ta fonction publique',FPV[o.fp]]);
+  const b3=`<div class="blk"><h3>Ton administration de cœur</h3><p class="cap">Selon ta variante ${f.ep[1]}</p>${dl(f.ad.map((x,i)=>[ADL[i],x]))}${dl(r3,'voie')}</div>`;
+  const TRJ=[['lieu','Ton cadre de travail',LIEU,'ton cadre de travail'],['pub','Ton public',PUB,'ton public'],['enc','Encadrer',ENC,"ton envie d'encadrer"],['mob','Ta géographie',MOB,'ta géographie']];
+  const tr=TRJ.filter(x=>o[x[0]]&&x[2][o[x[0]]]),miss=TRJ.filter(x=>!(o[x[0]]&&x[2][o[x[0]]]));
+  const b4=`<div class="blk"><h3>Ta trajectoire</h3>${dl(tr.map(x=>[x[1],x[2][o[x[0]]]]))}${miss.length?`<p class="cap">Passe à la version ${R.rc>=2?'complète':'supérieure'} pour préciser ${et(miss.map(x=>x[3]))}.</p>`:''}</div>`;
+  return `<div class="four">${b1}${b2}${b3}${b4}</div>`;
+}
+function renderResults(){
+  const R=lastR=compute(),a=R.a,G=GR[R.g],F=R.fams[0],f=F.f,g=gi(),rc=R.rc,o=R.o,D=DOM[o.dom]||null,ds=o.doms,dss=ds.map(k=>DOM[k].s).join(', ');
+  const nat=HN[R.code][2],av=nat&&o.avoids.includes(nat)?nat:null,allergic=!!av,cat=o.dip&&DIP[o.dip]?DIP[o.dip][0]:null;
+  if(!(S.dsel<ds.length))S.dsel=0;
+  const sw=ds.length>1?`<div class="dsw" role="group" aria-label="Tes domaines"><span>Tes domaines :</span>${ds.map((k,i)=>`<button type="button" class="dch" data-dsel="${i}" aria-pressed="${i===S.dsel}">${i+1}. ${DOM[k].s}</button>`).join('')}</div>`:'';
+  const bd=BADGES.filter(b=>b.ok(R)).slice(0,3);
+  const opts=sel=>AXK.map(k=>`<option value="${k}"${k===sel?' selected':''}>${AX[k].n}</option>`).join('');
+  const up=[2,3].filter(l=>l>rc).map(l=>`<button type="button" class="btn2" data-lvl="${l}">Passer en version ${LV[l].toLowerCase()} (+${Q.filter(q=>q.lv<=l&&!isA(q)).length} questions)</button>`).join('');
+  const ptxt=rc>=3?`Précision maximale : tu as répondu aux ${NQ[3]} questions.`:`Précision ${rc===1?'indicative':'bonne'} : version ${LV[rc].toLowerCase()}, ${NQ[rc]} questions. Continue pour affiner ton profil et ton orientation ; tes réponses sont conservées.`;
+  const lr=k=>{const l=Math.round(50-R.s[k]/2);return `${l} % contre ${100-l} %`;};
+  const hyb=R.near?`<p class="me"><b>Profil hybride.</b> ${R.bal.map(k=>`Sur la dimension ${AX[k].n.toLowerCase()}, tu es à l'équilibre entre ${AX[k].l.toLowerCase()} et ${AX[k].r.toLowerCase()} (${lr(k)}).`).join(' ')} Tu tiens donc à la fois ${et([de(R.code),...R.mates.map(de)])}. Ta part ${de(R.near)} : « ${AR[R.near].tl} »</p>`:'';
+  const optP=D?`<p><b>${ds.length>1?`Tes options : ${D.s} d'abord, puis ${ds.slice(1).map(k=>DOM[k].s).join(', ')}`:`Ton option ${D.s}`}.</b> ${allergic?`Ton profil s'exerce d'habitude en ${lc(DOM[av].n)}, que tu préfères fuir : cette version met ses qualités au service d'autre chose. `:''}Dans ce domaine, ${lc(G.n)} s'épanouissent surtout dans ces métiers : ${lc(D.g[R.g])}.</p>`:'';
+  const h=`<div class="res" style="${gst(R.g)}">
+<article class="sheet"><div class="stamp" aria-hidden="true">Certifié<br>conforme</div>
+<div class="idt"><span class="duo">${ico(R.code,'big')}${R.near?ico(R.near,'mini'):''}</span><div><p class="kick">Tu es</p><h2 class="rt">${title(R)}</h2><p class="rs">${!R.near&&sh(R.code)!==nm(R.code)?nm(R.code)+' · ':''}<b>${R.shown}-${R.d}</b> · ${grpN(R)} · variante ${f.ep[1]}${D?` · option${ds.length>1?'s':''} ${dss}`:''}</p><p class="tl">« ${a.tl} »</p></div></div>
+<div class="legend"><div><b>${R.shown}</b><span>${R.near?'Ton tempérament, hybride : le x marque l\'entre-deux':'Ton tempérament, chez '+lc(G.n)}</span></div><div><b>${R.d}</b><span>Ta doctrine, ${R.doc.a}</span></div><div><b>${f.ep[g]}</b><span>Ta variante politique, affinité ${F.aff} %</span></div>${D?`<div><b>${D.s}</b><span>${ds.length>1?`Ton option principale, avec ${ds.slice(1).map(k=>DOM[k].s).join(', ')}`:'Ton option'}${cat?' ; catégorie '+cat+' en vue':''}</span></div>`:''}</div>
+<div class="prec"><div class="pm">${[1,2,3].map(l=>`<span class="${l<=rc?'on':''}">${LV[l]}</span>`).join('')}</div><p>${ptxt}</p>${up?`<div class="acts">${up}</div>`:''}</div>
+<div class="acts"><button type="button" class="btn" id="bCopy">Copier mon résultat</button><button type="button" class="btn" id="bCard">Ma carte en image</button><button type="button" class="ghost" id="bEdit">Modifier mes réponses</button><button type="button" class="ghost" id="bReset">Recommencer</button></div>
+<p class="msg" id="msg" role="status"></p></article>
+<nav class="rnav" aria-label="Parties du profil"><a href="#r-por">Ton portrait</a><a href="#r-dim">Tes 12 dimensions</a><a href="#r-quo">Au quotidien</a><a href="#r-ou">Où t'épanouir</a><a href="#profils">Ta place parmi les 16</a></nav>
+<section class="sheet rsec" id="r-por"><h2>Ton portrait</h2><div class="two"><div class="txt3"><p class="lead2">${gx(a.p)}</p>${hyb}<p><b>Ta variante ${f.ep[1]}.</b> Elle met ce tempérament au service ${f.va}</p><p><b>Ta doctrine ${R.doc.a} (${R.d}).</b> ${R.doc.d} ${R.d==='W'?a.W:R.d==='M'?a.M:''}</p>${optP}</div>
+<div><p class="kick">Tes autres variantes possibles</p>${R.fams.slice(1,4).map(x=>`<div class="frow"><b>${base(R)} ${x.f.ep[g]}</b><span>${x.aff} %</span><p>${x.f.n} : ${lc(x.f.st)}</p></div>`).join('')}<p class="grp"><b>${G.n}.</b> ${G.d} Ton principe du service public : <i>${G.pr}</i></p></div></div></section>
+<section class="sheet rsec" id="r-dim"><h2>Tes 12 dimensions</h2><div class="two"><div><h3 class="sh">Ta manière de servir</h3><div class="bars">${SERV.map(k=>bar(k,R.s[k],k==='ADM'?'var(--red)':'light-dark(var(--gc),var(--gc2))',1)).join('')}</div><h3 class="sh sh2">Ce que tu défends</h3><div class="bars">${POL.map(k=>bar(k,R.s[k],'var(--acc)')).join('')}</div></div>
+<div><div class="axsel"><div><label for="sx">Axe horizontal</label><select id="sx">${opts(S.cx)}</select></div><div><label for="sy">Axe vertical</label><select id="sy">${opts(S.cy)}</select></div></div><div class="fig sq"><svg id="cmp" role="img" aria-label="Ta position sur la boussole, parmi les treize variantes politiques"></svg></div><p class="cap">Point rouge : toi. Points gris : les treize variantes, en gras les trois plus proches. Change les axes pour explorer.</p>
+<div class="fbig"><p class="kick">Ta variante : ${f.n}, affinité ${F.aff} %</p><p>${f.d}</p><p><b>Ta vision de l'État :</b> ${f.st}</p><p><b>Penseurs de chevet :</b> ${f.th}</p><div class="kw">${f.kw.map(k=>`<span>${k}</span>`).join('')}</div></div></div></div></section>
+<section class="sheet rsec" id="r-quo"><h2>Au quotidien</h2>${blocks(R.code,R)}${bd.length?`<h3 class="sh sh2">Tes distinctions honorifiques</h3><div class="badges">${bd.map(b=>`<div class="badge"><b>${gx(b.t)}</b>${b.d}</div>`).join('')}</div>`:''}</section>
+<section class="sheet rsec" id="r-ou"><h2>Où tu t'épanouirais</h2>${sw}<div id="ouBody">${whereR(R)}</div></section></div>`;
+  app.innerHTML=fr(h);
+  const svg=document.getElementById('cmp');
+  roR.disconnect();if(svg){roR.observe(svg);drawRes();}
+}
+
+/* ---------- Boussole ---------- */
+function compass(svg,xa,ya,me,hi){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const fs=W<420?12:13,L=10,T=10,R=W-10,B=H-10,cx=(L+R)/2,cy=(T+B)/2;
+  const X=v=>L+(v+100)/200*(R-L),Y=v=>B-(v+100)/200*(B-T);
+  const box=[],tx=[],tw=t=>t.length*fs*.54+6;
+  const hit=b=>b.x0<L+2||b.x1>R-2||b.y0<T+2||b.y1>B-2||box.some(o=>b.x0<o.x1&&b.x1>o.x0&&b.y0<o.y1&&b.y1>o.y0);
+  const put=(x,y,t,an,cl)=>{const w=tw(t),x0=an==='start'?x:an==='end'?x-w:x-w/2;box.push({x0,y0:y-fs,x1:x0+w,y1:y+3});tx.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" class="${cl}">${t}</text>`);};
+  const tag=(x,y,t,cl,force)=>{for(const [px,py,an] of [[x+10,y+fs*.36,'start'],[x-10,y+fs*.36,'end'],[x,y-10,'middle'],[x,y+fs+8,'middle'],[x-4,y-10,'start'],[x-4,y+fs+8,'start'],[x+4,y-10,'end'],[x+4,y+fs+8,'end']]){const w=tw(t),x0=an==='start'?px:an==='end'?px-w:px-w/2;if(!hit({x0,y0:py-fs,x1:x0+w,y1:py+3})){put(px,py,t,an,cl);return;}}if(force)put(x+10,y+fs*.36,t,'start',cl);};
+  let h=`<rect x="${L}" y="${T}" width="${R-L}" height="${B-T}" class="cbg"/><rect x="${L}" y="${T}" width="${cx-L}" height="${cy-T}" class="cq"/><rect x="${cx}" y="${cy}" width="${R-cx}" height="${B-cy}" class="cq"/>`;
+  for(let v=-75;v<=75;v+=25){if(v===0)continue;h+=`<line x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${B}" class="cg"/><line x1="${L}" y1="${Y(v)}" x2="${R}" y2="${Y(v)}" class="cg"/>`;}
+  h+=`<line x1="${cx}" y1="${T}" x2="${cx}" y2="${B}" class="ca"/><line x1="${L}" y1="${cy}" x2="${R}" y2="${cy}" class="ca"/>`;
+  put(L+8,cy-8,AX[xa].l,'start','cl');put(R-8,cy-8,AX[xa].r,'end','cl');put(cx,T+fs+5,AX[ya].r,'middle','cl');put(cx,B-8,AX[ya].l,'middle','cl');
+  if(xa==='ECO'&&ya==='AUT'&&W>=400){put(L+8,T+fs+5,'Gauche autoritaire','start','cn');put(R-8,T+fs+5,'Droite autoritaire','end','cn');put(L+8,B-8,'Gauche libertaire','start','cn');put(R-8,B-8,'Droite libérale','end','cn');}
+  const ix=POL.indexOf(xa),iy=POL.indexOf(ya);
+  const pts=ix>=0&&iy>=0?FAM.map(f=>({f,x:X(f.v[ix]),y:Y(f.v[iy])})):[];
+  pts.forEach(p=>{box.push({x0:p.x-5,y0:p.y-5,x1:p.x+5,y1:p.y+5});h+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" class="cf"><title>${p.f.n}</title></circle>`;});
+  if(me){const mx=X(me[xa]),my=Y(me[ya]);h+=`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="9" class="cm"><title>Toi</title></circle>`;box.push({x0:mx-9,y0:my-9,x1:mx+9,y1:my+9});tag(mx,my,'Toi','ct',true);}
+  pts.filter(p=>hi.includes(p.f)).concat(pts.filter(p=>!hi.includes(p.f))).forEach(p=>tag(p.x,p.y,p.f.sh,hi.includes(p.f)?'cfl ch':'cfl'));
+  svg.setAttribute('font-size',fs);
+  svg.innerHTML=h+tx.join('');
+}
+function drawRes(){const svg=document.getElementById('cmp');if(svg&&lastR)compass(svg,S.cx,S.cy,lastR.s,lastR.fams.slice(0,3).map(x=>x.f));}
+function drawFam(){const svg=document.getElementById('famSvg');if(svg)compass(svg,'ECO','AUT',null,[]);}
+const roR=new ResizeObserver(()=>drawRes());
+const roF=new ResizeObserver(()=>drawFam());
+
+/* ---------- Carte des 16 agents ---------- */
+const ROWS=['IN','EN','ES','IS'],COLS=['TJ','TP','FP','FJ'];
+const RL={IN:'Introversion et intuition',EN:'Extraversion et intuition',ES:'Extraversion et sensation',IS:'Introversion et sensation'};
+const CL={TJ:'Analyse et méthode',TP:'Analyse et flexibilité',FP:'Empathie et flexibilité',FJ:'Empathie et méthode'};
+function renderMap(){
+  const R=S.view==='results'&&lastR?lastR:null,sel=document.getElementById('ref');
+  let ref=S.ref;
+  if(ref===null||ref===undefined)ref=R?'me':'';
+  if(ref==='me'&&!R)ref='';
+  if(ref&&ref!=='me'&&!AR[ref])ref='';
+  sel.innerHTML=(R?`<option value="me">Toi, d'après tes réponses</option>`:'')+`<option value="">Aucune, vue d'ensemble</option>`+Object.keys(AR).map(c=>`<option value="${c}">${c}, ${nm(c)}</option>`).join('');
+  sel.value=ref;
+  document.getElementById('mapT').textContent=R?'Ta place parmi les 16 agents':'Les 16 agents côte à côte';
+  let h=`<div class="mh" aria-hidden="true"></div>`+COLS.map(c=>`<div class="mh">${CL[c]} (${c})</div>`).join('');
+  const P={};ROWS.forEach(r=>COLS.forEach(cl=>{const c=r+cl;P[c]=ref==='me'?prox(R.s,c):ref?[...c].filter((x,i)=>x===ref[i]).length*25:null;}));
+  const pv=Object.values(P).filter(v=>v!==null),lo=Math.min(...pv),hi=Math.max(...pv);
+  ROWS.forEach(r=>{
+    h+=`<div class="mh mr">${RL[r]} (${r})</div>`;
+    COLS.forEach(cl=>{
+      const c=r+cl,p=P[c];let tag='',cls='',lab='';
+      if(ref==='me'){lab=`${p} %<span class="tpx"> de proximité</span>`;if(c===R.code){cls='me';tag='Toi';}else if(R.mates.includes(c)){cls='mate';tag='Toi aussi';}}
+      else if(ref){const n=p/25;lab=n===0?`0/4<span class="tpx"> : à l'opposé</span>`:`${n}/4<span class="tpx"> lettre${n>1?'s':''} en commun</span>`;if(c===ref){cls='ref';tag='Référence';lab='';}}
+      const t=p===null?7:Math.round(4+36*(hi>lo?(p-lo)/(hi-lo):.5));
+      h+=`<button type="button" class="tile ${cls}" data-prof="${c}" style="${gst(grp(c))};--t:${t}%">${ico(c)}<span class="tn">${sh(c)}</span><span class="tn2">${hnm(c)}</span><span class="tc">${c}</span>${lab?`<span class="tp">${lab}</span>`:''}${tag?`<span class="tg">${tag}</span>`:''}</button>`;
+    });
+  });
+  document.getElementById('map').innerHTML=fr(h);
+  document.getElementById('mapCap').textContent=fr(ref==='me'?`Proximité : 100 % si tes quatre scores de tempérament étaient au maximum du côté de ce profil, 0 % s'ils étaient tous à l'opposé.${R.mates.length?' Le pointillé marque les profils dont tu tiens aussi, à cause de tes dimensions à l\'équilibre.':''}`:ref?`Lettres en commun avec ${lc(nm(ref))} (${ref}). Les cases les plus foncées sont les plus proches.`:'');
+}
+
+/* ---------- Variantes, fiche profil ---------- */
+function renderStatic(){
+  document.getElementById('glg').innerHTML=fr(Object.keys(GR).map(k=>`<span style="${gst(k)}"><span><b>${GR[k].n} (${k})</b> : ${lc(GR[k].d)}</span></span>`).join(''));
+  document.getElementById('flist').innerHTML=fr(FAM.map(f=>`<article class="fc"><h3>${f.n}</h3><span class="ep">variante ${f.ep[1]}</span><p>${f.d}</p><p><b>Vision de l'État :</b> ${f.st}</p><p class="th">${f.th}</p><p><b>Où servir :</b></p><ul>${f.ad.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join(''));
+  renderMap();
+}
+function openProfile(c){
+  if(!AR[c])return;
+  const a=AR[c],k=grp(c),G=GR[k];
+  dbody.innerHTML=fr(`<div class="ph">${ico(c,'big')}<div><p class="kick">${G.n} · ${c}-W ou ${c}-M</p><h2 id="dttl">${nm(c)}</h2><p class="tl">« ${a.tl} »</p></div></div><p class="lead2">${gx(a.p)}</p><p class="grp"><b>${G.n}.</b> ${G.d} Principe du service public : <i>${G.pr}</i></p><p class="cap">Ce profil existe en treize variantes politiques, par exemple ${lc(sh(c))} ${FAM[1].ep[gi()]} ou ${lc(sh(c))} ${FAM[9].ep[gi()]}, et peut se mêler à un profil voisin quand une dimension est à l'équilibre : c'est le test qui choisit la tienne.</p><h3 class="sh sh2">Au quotidien</h3>${blocks(c)}<h3 class="sh sh2">Où ce profil s'épanouit</h3>${whereBase(c)}`);
+  if(!dlg.open)dlg.showModal();
+  dlg.scrollTop=0;
+}
+function showProfile(c){openProfile(c);try{const h='profil-'+c.toLowerCase();if(location.hash!=='#'+h)location.hash=h;}catch(e){}}
+function route(){const m=/^#profil-([a-z]{4})$/.exec(location.hash);if(m)openProfile(m[1].toUpperCase());}
+
+/* ---------- Partage ---------- */
+function resultText(R){
+  const f=R.fams[0],o=R.o,D=DOM[o.dom];
+  const L=['Quel agent public es-tu ? Mon résultat :',`${title(R)} (${R.shown}-${R.d}, ${grpN(R)})`,`« ${R.a.tl} »`];
+  if(R.near)L.push(`Profil hybride : ${et([nm(R.code),...R.mates.map(nm)].map(lc))}`);
+  L.push(`Variante politique : ${f.f.n} (affinité ${f.aff} %) ; doctrine ${R.doc.a}`,'Manière de servir : '+SERV.map(k=>`${AX[k].n} ${pl(k,R.s[k])}`).join(' ; '),'Convictions : '+POL.map(k=>`${AX[k].n} ${pl(k,R.s[k])}`).join(' ; '));
+  if(D)L.push(`Orientation : ${o.doms.map(k=>lc(DOM[k].n)).join(' ; ')}${o.dip&&DIP[o.dip]?' ; catégorie '+DIP[o.dip][0]:''}`);
+  if(o.avoids.length)L.push(`Domaines à éviter : ${o.avoids.map(k=>lc(DOM[k].n)).join(' ; ')}`);
+  L.push(`Précision : version ${LV[R.rc].toLowerCase()} (${NQ[R.rc]} questions)`);
+  return fr(L.join('\n'));
+}
+async function copyTxt(t){
+  try{await navigator.clipboard.writeText(t);return true;}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch(e){return false;}
+}
+async function doCopy(){
+  const t=resultText(lastR),m=document.getElementById('msg');
+  if(await copyTxt(t)){m.textContent=fr('Résultat copié : colle-le dans un message ou sur ton réseau préféré.');return;}
+  dbody.innerHTML=fr(`<h2 class="dh" id="dttl">Ton résultat en texte</h2><p class="cap">La copie automatique est bloquée ici : sélectionne le texte ci-dessous et copie-le.</p><textarea class="txt" id="rtxt" readonly></textarea>`);
+  document.getElementById('rtxt').value=t;
+  if(!dlg.open)dlg.showModal();
+}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
+function wrapT(x,t,X,Y,mw,lh){let line='';for(const wd of t.split(' ')){const test=line?line+' '+wd:wd;if(x.measureText(test).width>mw&&line){x.fillText(line,X,Y);line=wd;Y+=lh;}else line=test;}x.fillText(line,X,Y);return Y;}
+function iconAt(x,c,cx,cy,r,bw){x.fillStyle=GR[grp(c)].c[0];x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill();if(bw){x.lineWidth=bw;x.strokeStyle='#fff';x.stroke();}const s=r*1.3/24;x.save();x.translate(cx-12*s,cy-12*s);x.scale(s,s);x.strokeStyle='#fff';x.lineWidth=1.6;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(ICON[c]));x.restore();}
+async function cardCanvas(R){
+  try{await Promise.all([document.fonts.load('700 54px Spectral'),document.fonts.load('600 26px "Source Sans 3"'),document.fonts.load('italic 400 30px "Source Sans 3"')]);}catch(e){}
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;
+  const x=cv.getContext('2d'),NV='#002060',SK='#deebf7',RD='#c8102e',IK='#0b1424',MU='#5b6880',gc=GR[R.g].c[0],f=R.fams[0],D=DOM[R.o.dom];
+  const SE='Spectral, Georgia, serif',SA='"Source Sans 3", "Segoe UI", Arial, sans-serif',T=s=>fr(s);
+  x.fillStyle=NV;x.fillRect(0,0,1080,1350);
+  x.fillStyle='#fff';x.font=`700 58px ${SE}`;x.fillText(T('Quel agent public es-tu ?'),72,116);
+  x.fillStyle='#b8cdea';x.font=`400 27px ${SA}`;x.fillText('Tempérament, doctrine, convictions et orientation : un seul profil',72,160);
+  rr(x,48,200,984,1090,30);x.fillStyle='#fff';x.fill();
+  iconAt(x,R.code,170,336,80,0);
+  if(R.near)iconAt(x,R.near,232,398,34,7);
+  x.save();x.translate(890,262);x.rotate(-0.2);x.strokeStyle=RD;x.lineWidth=4;rr(x,-96,-36,192,72,10);x.stroke();x.fillStyle=RD;x.font=`700 22px ${SA}`;x.textAlign='center';x.fillText('CERTIFIÉ',0,-6);x.fillText('CONFORME',0,22);x.restore();
+  x.textAlign='left';
+  x.fillStyle=MU;x.font=`600 26px ${SA}`;x.fillText('Tu es',290,298);
+  const tt=title(R),wid=t=>Math.max(...t.split(' ').map(w=>x.measureText(w).width));
+  const nl=(t,mw)=>{let n=1,line='';for(const wd of t.split(' ')){const test=line?line+' '+wd:wd;if(x.measureText(test).width>mw&&line){n++;line=wd;}else line=test;}return n;};
+  let tf=54;for(;tf>38;tf-=2){x.font=`700 ${tf}px ${SE}`;if(wid(tt)<=690&&nl(tt,690)<=3)break;}
+  x.fillStyle=NV;let y=wrapT(x,tt,290,298+Math.round(tf*1.1),690,Math.round(tf*1.1));
+  x.fillStyle=gc;x.font=`700 25px ${SA}`;y=wrapT(x,`${R.shown}-${R.d} · ${grpN(R)} · variante ${f.f.ep[1]}${D?' · option '+D.s+(R.o.doms.length>1?' et '+(R.o.doms.length-1)+(R.o.doms.length>2?' autres':' autre'):''):''}`,290,y+46,690,33);
+  x.fillStyle=IK;x.font=`italic 400 29px ${SA}`;y=wrapT(x,T(`« ${R.a.tl} »`),90,Math.max(y+66,516),900,39);
+  const by=y+80;
+  x.strokeStyle='#e3ebf6';x.lineWidth=2;x.beginPath();x.moveTo(90,by-42);x.lineTo(990,by-42);x.stroke();
+  SERV.forEach((k,i)=>{
+    const v=R.s[k],A=AX[k],yy=by+i*54,p=pct(v),col=k==='ADM'?RD:gc,hy=Math.abs(v)<=HY;
+    x.font=`600 24px ${SA}`;x.textAlign='left';x.fillStyle=v<0?IK:MU;x.fillText(T(A.l+(v<0?` ${p} %`:'')),90,yy);
+    x.textAlign='right';x.fillStyle=v>0?IK:MU;x.fillText(T((v>0?`${p} % `:'')+A.r),990,yy);
+    if(hy){x.textAlign='center';x.fillStyle=RD;x.font=`700 20px ${SA}`;x.fillText('entre-deux',540,yy);}
+    rr(x,90,yy+12,900,12,6);x.fillStyle='#e6eef8';x.fill();
+    const px=90+(v+100)/200*900,a=Math.min(540,px),b=Math.max(540,px);
+    if(b-a>1){rr(x,a,yy+12,b-a,12,6);x.fillStyle=col;x.fill();}
+    x.beginPath();x.arc(px,yy+18,11,0,Math.PI*2);x.fillStyle='#fff';x.fill();x.lineWidth=5;x.strokeStyle=col;x.stroke();
+  });
+  x.textAlign='left';
+  const y0=by+SERV.length*54+18,cs=Math.max(160,Math.min(260,1214-y0)),X0=90;
+  rr(x,X0,y0,cs,cs,14);x.fillStyle=SK;x.fill();
+  x.strokeStyle='#b9cbe4';x.lineWidth=2;x.beginPath();x.moveTo(X0+cs/2,y0+8);x.lineTo(X0+cs/2,y0+cs-8);x.moveTo(X0+8,y0+cs/2);x.lineTo(X0+cs-8,y0+cs/2);x.stroke();
+  const MX=v=>X0+12+(v+100)/200*(cs-24),MY=v=>y0+cs-12-(v+100)/200*(cs-24);
+  FAM.forEach(q=>{x.beginPath();x.arc(MX(q.v[0]),MY(q.v[1]),5,0,Math.PI*2);x.fillStyle='#9aabc4';x.fill();});
+  x.beginPath();x.arc(MX(R.s.ECO),MY(R.s.AUT),11,0,Math.PI*2);x.fillStyle=RD;x.fill();x.lineWidth=4;x.strokeStyle='#fff';x.stroke();
+  x.fillStyle=MU;x.font=`600 17px ${SA}`;x.textAlign='center';x.fillText('Ordre',X0+cs/2,y0+26);x.fillText('Libertés',X0+cs/2,y0+cs-12);
+  x.textAlign='left';x.fillText('Redistrib.',X0+10,y0+cs/2-10);x.textAlign='right';x.fillText('Marché',X0+cs-10,y0+cs/2-10);x.textAlign='left';
+  const RX=X0+cs+44,RW=990-RX;let ry=y0+26;
+  x.fillStyle=MU;x.font=`600 22px ${SA}`;x.fillText('Variante politique',RX,ry);
+  x.fillStyle=NV;x.font=`700 32px ${SE}`;ry=wrapT(x,T(`${f.f.n}, ${f.aff} %`),RX,ry+38,RW,36);
+  ry+=50;x.fillStyle=MU;x.font=`600 22px ${SA}`;x.fillText('Doctrine administrative',RX,ry);
+  x.fillStyle=RD;x.font=`700 30px ${SE}`;ry=wrapT(x,`${R.d}, ${R.doc.a}`,RX,ry+36,RW,34);
+  x.textAlign='center';x.fillStyle=MU;x.font=`600 20px ${SA}`;x.fillText(T(`Version ${LV[R.rc].toLowerCase()} : ${NQ[R.rc]} questions${R.o.dip&&DIP[R.o.dip]?' · concours de catégorie '+DIP[R.o.dip][0]+' en vue':''}`),540,1244);
+  x.fillStyle='#8a97ab';x.font=`400 19px ${SA}`;x.fillText('Test ludique, sans valeur scientifique ni lien avec une administration',540,1271);
+  return cv;
+}
+async function openShare(){
+  const R=lastR;if(!R)return;
+  dbody.innerHTML=`<h2 class="dh" id="dttl">Ta carte d'agent public</h2><p class="cap">Fabrication de l'image…</p>`;
+  if(!dlg.open)dlg.showModal();
+  const cv=await cardCanvas(R);
+  blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  dbody.innerHTML=fr(`<h2 class="dh" id="dttl">Ta carte d'agent public</h2><img class="shot" id="shot" alt="Carte de résultat : ${title(R)}"><div class="acts c"><button type="button" class="btn" id="bImg">Copier l'image</button>${DL?'<button type="button" class="btn" id="bDl">Télécharger (PNG)</button>':''}</div><p class="cap c">Tu peux aussi enregistrer l'image par un clic droit, ou un appui long sur téléphone.</p><p class="msg c" id="msg2" role="status"></p>`);
+  document.getElementById('shot').src=cv.toDataURL('image/png');
+}
+async function copyImg(){
+  const m=document.getElementById('msg2');
+  try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);m.textContent=fr('Image copiée : colle-la où tu veux.');}
+  catch(e){m.textContent="Ton navigateur refuse la copie d'image ici : utilise le clic droit ou l'appui long sur l'image.";}
+}
+async function dlImg(){
+  const m=document.getElementById('msg2');
+  try{await DL.save({filename:`agent-public-${lastR.shown}-${lastR.d}.png`,data:blob});m.textContent='Image enregistrée.';}
+  catch(e){m.textContent=e&&e.code==='declined'?'Téléchargement annulé.':"Le téléchargement n'est pas disponible ici : utilise le clic droit ou l'appui long sur l'image.";}
+}
+function doReset(t){
+  if(t.dataset.arm){S.ans={};S.pos=0;S.view='quiz';S.ref=null;resumed=false;seq=buildSeq();go();toStage();return;}
+  t.dataset.arm='1';t.textContent='Confirmer : tout effacer';
+  clearTimeout(rst);rst=setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent='Recommencer';}},4000);
+}
+
+/* ---------- Pilotage ---------- */
+function setBtns(){
+  document.querySelectorAll('#segMode button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.lvl===S.lvl)));
+  document.querySelectorAll('#segGen button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gen===S.gen)));
+}
+function go(){
+  setBtns();
+  if(S.view==='results'&&firstOpen()>=0){S.view='quiz';S.pos=firstOpen();}
+  if(S.view==='results')renderResults();else{lastR=null;renderStep();}
+  renderMap();
+  save();
+}
+document.getElementById('segMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||+b.dataset.lvl===S.lvl)return;setLvl(+b.dataset.lvl);});
+document.getElementById('segGen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.gen===S.gen)return;S.gen=b.dataset.gen;renderStatic();go();});
+document.getElementById('ref').addEventListener('change',e=>{S.ref=e.target.value;save();renderMap();});
+app.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.classList.contains('dot')){pick(+t.dataset.v);return;}
+  if(t.classList.contains('opt')){const it=seq[S.pos];if(it&&it.multi)toggle(t.dataset.o);else pick(t.dataset.o);return;}
+  if(t.id==='okM'){const it=seq[S.pos];if(it&&isA(it))advance(0);return;}
+  if(t.dataset.dsel!==undefined){S.dsel=+t.dataset.dsel;save();app.querySelectorAll('.dch').forEach(b=>b.setAttribute('aria-pressed',String(b===t)));const ob=document.getElementById('ouBody');if(ob&&lastR)ob.innerHTML=fr(whereR(lastR));return;}
+  if(t.dataset.lvl){setLvl(+t.dataset.lvl);toStage();return;}
+  if(t.id==='prev')prev();
+  else if(t.id==='toRes'){S.view='results';go();toStage();}
+  else if(t.id==='bCopy')doCopy();
+  else if(t.id==='bCard')openShare();
+  else if(t.id==='bEdit'){S.view='quiz';S.pos=0;go();toStage();}
+  else if(t.id==='bReset')doReset(t);
+});
+app.addEventListener('change',e=>{
+  if(e.target.id==='sx'){S.cx=e.target.value;drawRes();save();}
+  if(e.target.id==='sy'){S.cy=e.target.value;drawRes();save();}
+});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-prof]');if(p)showProfile(p.dataset.prof);});
+dbody.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='bImg')copyImg();if(t.id==='bDl')dlImg();});
+document.getElementById('dclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+dlg.addEventListener('close',()=>{if(/^#profil-/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}});
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{
+  if(dlg.open||S.view!=='quiz'||e.altKey||e.ctrlKey||e.metaKey)return;
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='select'||tag==='input'||tag==='textarea')return;
+  if(e.key==='Backspace'||e.key==='ArrowLeft'){e.preventDefault();prev();return;}
+  const it=seq[S.pos];if(!it)return;
+  if(it.multi&&e.key==='Enter'){e.preventDefault();if(isA(it))advance(0);return;}
+  let n=parseInt(e.key,10);if(it.multi&&n===0)n=10;if(!(n>=1))return;
+  if(it.ax==='OR'){if(n<=it.opts.length){e.preventDefault();it.multi?toggle(it.opts[n-1][0]):pick(it.opts[n-1][0]);}}
+  else if(n<=7){e.preventDefault();pick(VALS[n-1]);}
+});
+
+/* ---------- Démarrage ---------- */
+document.querySelectorAll('#segMode button').forEach(b=>{b.textContent=`${LV[+b.dataset.lvl]} (${NQ[+b.dataset.lvl]})`;});
+try{const p=window.claude&&window.claude.use&&window.claude.use('downloads');if(p&&p.then)p.then(d=>{DL=d||null;}).catch(()=>{});}catch(e){}
+try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>S);}catch(e){}
+function boot(d){
+  const sv=d&&d.ans?d:load();
+  if(sv&&typeof sv==='object'){
+    S.lvl=[1,2,3].includes(sv.lvl)?sv.lvl:1;S.gen=sv.gen==='f'?'f':'m';
+    S.ans=sv.ans&&typeof sv.ans==='object'?sv.ans:{};S.pos=Number.isInteger(sv.pos)?sv.pos:0;
+    S.view=sv.view==='results'?'results':'quiz';S.cx=sv.cx;S.cy=sv.cy;S.ref=typeof sv.ref==='string'?sv.ref:null;
+  }
+  const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+  for(const k in S.ans){const v=S.ans[k],q=byId[k];if(!q){delete S.ans[k];continue;}if(q.multi){const a=[...new Set(arr(v))].filter(x=>q.opts.some(y=>y[0]===x)).slice(0,q.multi);if(a.length)S.ans[k]=a.includes('non')?['non']:a;else delete S.ans[k];continue;}if(q.ax==='OR'?!(typeof v==='string'&&q.opts.some(x=>x[0]===v)):(typeof v!=='number'||v<-3||v>3))delete S.ans[k];}
+  S.dsel=Number.isInteger(sv&&sv.dsel)?sv.dsel:0;
+  if(!AXK.includes(S.cx))S.cx='ECO';
+  if(!AXK.includes(S.cy))S.cy='AUT';
+  seq=buildSeq();
+  if(S.view==='quiz'&&(S.pos<0||S.pos>=seq.length))S.pos=Math.max(0,firstOpen());
+  resumed=Object.keys(S.ans).length>0&&(S.view==='quiz'||firstOpen()>=0);
+  renderStatic();
+  const fs=document.getElementById('famSvg');if(fs)roF.observe(fs);
+  go();route();
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+<script src="../../assets/js/outil.js" data-root="../../" data-pos="br" data-off="12"></script>
+<script src="../../assets/js/stats.js" defer></script>
+</body>
+</html>
