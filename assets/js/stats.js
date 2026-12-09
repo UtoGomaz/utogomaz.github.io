@@ -3,7 +3,7 @@
    Pour l'activer : créer un compte gratuit sur https://www.goatcounter.com,
    puis écrire entre les apostrophes le « code » choisi (ex. 'utogomaz'). */
 (function () {
-  const CODE_GOATCOUNTER = '';
+  const CODE_GOATCOUNTER = 'utogomaz';
   if (!CODE_GOATCOUNTER || location.protocol !== 'https:') return;   // pas activé, ou site ouvert en local
   const s = document.createElement('script');
   s.async = true;
